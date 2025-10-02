@@ -1,4 +1,6 @@
 import { _decorator, Component, MeshRenderer, Node, Material } from 'cc';
+import { BoxContainer } from './BoxContainer';
+import { ShelfContainer } from './ShelfContainer';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'Item' )
@@ -6,7 +8,7 @@ export class Item extends Component
 {
     //#region Field
     @property()
-    private id: number;
+    private id: number = 0;
     //#endregion
 
     //#region Property
@@ -25,10 +27,30 @@ export class Item extends Component
             meshRenderer.material = material;
         }
     }
-    //#region Move
 
-    //#endregion
+    public onPick (): void
+    {
+        // Thử tìm BoxSlot phù hợp trong BoxContainer
+        const boxContainer = BoxContainer.Instance;
+        const availableBoxSlot = boxContainer.findSlotForItem( this.id );
+        if ( availableBoxSlot )
+        {
+            availableBoxSlot.addItem( this );
+            return;
+        }
 
+        // Nếu không tìm thấy BoxSlot phù hợp, thử tìm ShelfSlot
+        const shelfContainer = ShelfContainer.Instance;
+        if ( shelfContainer )
+        {
+            const availableShelfSlot = shelfContainer.findShelfSlot();
+            if ( availableShelfSlot )
+            {
+                availableShelfSlot.addItem( this );
+                return;
+            }
+        }
+    }
     //#endregion
 }
 

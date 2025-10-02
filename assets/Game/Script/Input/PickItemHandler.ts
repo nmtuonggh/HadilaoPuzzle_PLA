@@ -43,6 +43,8 @@ export class PickItemHandler extends Component
 
     private onTouchEnd ( event: EventTouch ): void
     {
+        if ( !this.currentItem ) return;
+        this.currentItem.getComponent( Item )?.onPick();
         this.turnOffOutline( this.currentItem );
         this.currentItem = null;
     }
