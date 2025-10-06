@@ -2,7 +2,59 @@
 
 Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại trong file này.
 
-## [Unreleased] - 2025-10-01
+## [Unreleased] - 2025-10-06
+
+### Added
+- Thêm Tiling & Offset support cho `TableShader.effect`:
+  - Thêm property `tilingOffset` với format [tileX, tileY, offsetX, offsetY]
+  - Thêm `mainTex_ST` uniform trong shared-ubos để lưu tiling/offset values
+  - Implement UV transformation trong vertex shader: `v_uv = a_texCoord * mainTex_ST.xy + mainTex_ST.zw`
+  - Tương đương với Unity's `TRANSFORM_TEX` macro
+- Convert Unity FakeShadow shader sang Cocos Creator format trong `FakeShadow.effect`:
+  - Chuyển đổi từ Unity HLSL sang Cocos GLSL syntax
+  - Convert properties: `_MainTex` thành `mainTexture`, `_ColorSha` thành `shadowColor`
+  - Implement multiply blending với `blendSrc: zero, blendDst: src_color`
+  - Convert vertex shader: simple position transform và UV pass-through
+  - Convert fragment shader: texture sampling, shadow color mixing với clamp và mix functions
+  - Giữ nguyên logic fake shadow từ Unity shader gốc
+- Convert Unity Unlit_Assets shader sang Cocos Creator format trong `UnlitAsset.effect`:
+  - Chuyển đổi từ Unity HLSL sang Cocos GLSL syntax
+  - Convert properties: `_MainTex` thành `mainTexture`, `_Depth` thành `depthValue`
+  - Thêm `mainColor` property để tint màu
+  - Convert vertex shader: transform matrices, UV mapping, world normals, view direction, depth modification
+  - Convert fragment shader: texture sampling, custom lighting, specular reflection với reflect và pow functions
+  - Enable specular highlights (khác với TableShader có comment specular code)
+  - Giữ nguyên tất cả logic lighting và specular từ Unity shader gốc
+- Convert Unity ShaderGraph Pot sang Cocos Creator format trong `Pot.effect`:
+  - Chuyển đổi từ Unity ShaderGraph generated code sang Cocos GLSL syntax
+  - Convert properties: `_Texture` thành `mainTexture`, `_Matcap` thành `matcapTexture`
+  - Thêm `mainColor` property để tint màu
+  - Implement matcap technique với view space normal calculation
+  - Convert vertex shader: position transform, UV mapping, world normal, view space normal cho matcap
+  - Convert fragment shader: texture sampling, matcap UV calculation, blending logic (matcap + texture) * texture
+  - Sử dụng macro system với USE_MAIN_TEXTURE và USE_MATCAP để conditional rendering
+  - Giữ nguyên logic blending từ Unity ShaderGraph: Add node + Multiply node
+
+### Changed
+- Convert Unity shader "Hotpot/Table" sang Cocos Creator 3.8.7 format trong `TableShader.effect`:
+  - Chuyển đổi từ Unity HLSL sang Cocos GLSL syntax
+  - Convert properties: `_MainTex` thành `mainTexture`, `_Depth` thành `depth`
+  - Thêm `mainColor` property để tint màu
+  - Convert vertex shader: transform matrices, UV mapping, world normals, view direction
+  - Convert fragment shader: texture sampling, custom lighting với dot product và smoothstep
+  - Giữ nguyên logic lighting và color blending từ Unity shader gốc
+  - Thêm comment cho specular reflection code (đã comment trong Unity gốc)
+
+### Fixed
+- Sửa lỗi compile shader trong `TableShader.effect`:
+  - Loại bỏ `uniform sampler2D mainTex` khỏi vertex shader (không cần thiết)
+  - Thêm macro system với `USE_TEXTURE` để quản lý texture sampling
+  - Thêm `#include <macro-remapping>` trong fragment shader
+  - Thêm `embeddedMacros: { USE_TEXTURE: true }` cho cả opaque và transparent techniques
+  - Sửa property name từ `depth` thành `depthValue` để tránh conflict với built-in
+  - Thay thế `gl_FragColor` bằng `layout(location = 0) out vec4 fragColor` để tương thích GLSL ES 3.0+
+
+## [1.0.0] - 2025-10-01
 
 ### Added
 - Implement Singleton pattern cho `BoxContainer.ts`:

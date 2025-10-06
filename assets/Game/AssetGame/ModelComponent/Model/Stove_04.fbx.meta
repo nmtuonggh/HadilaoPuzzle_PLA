@@ -1,0 +1,115 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "c1f26332-6365-46c5-b6cb-deaf3962e22a",
+  "files": [],
+  "subMetas": {
+    "a62fe": {
+      "importer": "gltf-mesh",
+      "uuid": "c1f26332-6365-46c5-b6cb-deaf3962e22a@a62fe",
+      "displayName": "",
+      "id": "a62fe",
+      "name": "Scene.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 758
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "774a8": {
+      "importer": "gltf-material",
+      "uuid": "c1f26332-6365-46c5-b6cb-deaf3962e22a@774a8",
+      "displayName": "",
+      "id": "774a8",
+      "name": "Pot01.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "074eb": {
+      "importer": "gltf-scene",
+      "uuid": "c1f26332-6365-46c5-b6cb-deaf3962e22a@074eb",
+      "displayName": "",
+      "id": "074eb",
+      "name": "Stove_04.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "c1f26332-6365-46c5-b6cb-deaf3962e22a@a62fe"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "c1f26332-6365-46c5-b6cb-deaf3962e22a@774a8"
+      ],
+      "scenes": [
+        "c1f26332-6365-46c5-b6cb-deaf3962e22a@074eb"
+      ]
+    },
+    "tangents": 1,
+    "meshOptimize": {
+      "enable": true,
+      "vertexCache": true,
+      "vertexFetch": true,
+      "overdraw": true
+    },
+    "meshCompress": {
+      "enable": true,
+      "encode": true,
+      "compress": true,
+      "quantize": true
+    },
+    "meshCluster": {
+      "enable": true
+    },
+    "meshSimplify": {
+      "enable": false
+    }
+  }
+}

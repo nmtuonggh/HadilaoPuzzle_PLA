@@ -1,0 +1,96 @@
+// FakeShadow Shader - Converted from Unity to Cocos Creator 3.8.7
+// Effect Syntax Guide: https://docs.cocos.com/creator/manual/zh/shader/index.html
+
+CCEffect %{
+  techniques:
+  - name: transparent
+    passes:
+    - vert: fakeshadow-vs
+      frag: fakeshadow-fs
+      properties: &props
+        mainTexture:              { value: grey, target: mainTex, editor: { displayName: "Main Texture", parent: USE_TEXTURE } }
+        shadowColor:              { value: [0.0, 0.0, 0.0, 1.0], target: shadowColor, linear: true, editor: { displayName: "Shadow Color", type: color } }
+      embeddedMacros: { USE_TEXTURE: true }
+      depthStencilState:
+        depthTest: true
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: zero
+          blendDst: src_color
+          blendSrcAlpha: zero
+          blendDstAlpha: one
+      rasterizerState:
+        cullMode: back
+}%
+
+
+CCProgram shared-ubos %{
+  uniform Constants {
+    vec4 shadowColor;
+  };
+}%
+
+CCProgram macro-remapping %{
+  // ui displayed macros
+  #pragma define-meta USE_TEXTURE
+  #define CC_USE_TEXTURE USE_TEXTURE
+}%
+
+
+
+
+CCProgram fakeshadow-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <builtin/uniforms/cc-local>
+  #include <shared-ubos>
+
+  in vec3 a_position;
+  in vec2 a_texCoord;
+
+  out vec2 v_uv;
+
+  void main () {
+    vec4 pos = vec4(a_position, 1.0);
+    
+    // Transform to clip space
+    gl_Position = cc_matViewProj * cc_matWorld * pos;
+    
+    // UV coordinates
+    v_uv = a_texCoord;
+  }
+}%
+
+CCProgram fakeshadow-fs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <macro-remapping>
+  #include <shared-ubos>
+
+  in vec2 v_uv;
+
+  #if USE_TEXTURE
+    uniform sampler2D mainTex;
+  #endif
+
+  layout(location = 0) out vec4 fragColor;
+
+  void main () {
+    float col = 1.0;
+    
+    #if USE_TEXTURE
+      // Sample main texture (equivalent to Unity's tex2D(_MainTex, i.uv))
+      col = texture(mainTex, v_uv).r;
+    #endif
+    
+    // Equivalent to Unity's: col = saturate(col + 1 - _ColorSha.a)
+    col = clamp(col + 1.0 - shadowColor.a, 0.0, 1.0);
+    
+    // Equivalent to Unity's: final.rgb = lerp(_ColorSha.rgb, 1, col)
+    vec3 final = mix(shadowColor.rgb, vec3(1.0), col);
+    
+    fragColor = vec4(final, 1.0);
+  }
+}%

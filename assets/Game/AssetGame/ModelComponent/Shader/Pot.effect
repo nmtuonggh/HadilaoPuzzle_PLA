@@ -1,0 +1,131 @@
+// Pot Shader - Converted from Unity ShaderGraph to Cocos Creator 3.8.7
+// Effect Syntax Guide: https://docs.cocos.com/creator/manual/zh/shader/index.html
+
+CCEffect %{
+  techniques:
+  - name: opaque
+    passes:
+    - vert: pot-vs
+      frag: pot-fs
+      properties: &props
+        mainTexture:              { value: white, target: mainTex, editor: { displayName: "Main Texture", parent: USE_MAIN_TEXTURE } }
+        matcapTexture:            { value: white, target: matcapTex, editor: { displayName: "Matcap Texture", parent: USE_MATCAP } }
+        mainColor:                { value: [1.0, 1.0, 1.0, 1.0], target: mainColor, editor: { displayName: "Main Color", type: color } }
+      embeddedMacros: { USE_MAIN_TEXTURE: true, USE_MATCAP: true }
+      depthStencilState:
+        depthTest: true
+        depthWrite: true
+      rasterizerState:
+        cullMode: back
+  - name: transparent
+    passes:
+    - vert: pot-vs
+      frag: pot-fs
+      embeddedMacros: { USE_MAIN_TEXTURE: true, USE_MATCAP: true }
+      depthStencilState:
+        depthTest: true
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      properties: *props
+}%
+
+
+CCProgram shared-ubos %{
+  uniform Constants {
+    vec4 mainColor;
+  };
+}%
+
+CCProgram macro-remapping %{
+  // ui displayed macros
+  #pragma define-meta USE_MAIN_TEXTURE
+  #pragma define-meta USE_MATCAP
+  #define CC_USE_MAIN_TEXTURE USE_MAIN_TEXTURE
+  #define CC_USE_MATCAP USE_MATCAP
+}%
+CCProgram pot-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <builtin/uniforms/cc-local>
+  #include <shared-ubos>
+
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec3 a_normal;
+
+  out vec2 v_uv;
+  out vec3 v_worldNormal;
+  out vec3 v_viewSpaceNormal;
+
+  void main () {
+    vec4 pos = vec4(a_position, 1.0);
+    
+    // Transform to clip space
+    gl_Position = cc_matViewProj * cc_matWorld * pos;
+    
+    // UV coordinates
+    v_uv = a_texCoord;
+    
+    // World normal
+    v_worldNormal = normalize((cc_matWorldIT * vec4(a_normal, 0.0)).xyz);
+    
+    // View space normal (for matcap)
+    v_viewSpaceNormal = normalize((cc_matView * cc_matWorld * vec4(a_normal, 0.0)).xyz);
+  }
+}%
+
+
+
+
+CCProgram pot-fs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <macro-remapping>
+  #include <shared-ubos>
+
+  in vec2 v_uv;
+  in vec3 v_worldNormal;
+  in vec3 v_viewSpaceNormal;
+
+  #if USE_MAIN_TEXTURE
+    uniform sampler2D mainTex;
+  #endif
+
+  #if USE_MATCAP
+    uniform sampler2D matcapTex;
+  #endif
+
+  layout(location = 0) out vec4 fragColor;
+
+  void main () {
+    vec4 mainTexColor = vec4(1.0);
+    vec4 matcapColor = vec4(1.0);
+    
+    #if USE_MAIN_TEXTURE
+      // Sample main texture
+      mainTexColor = texture(mainTex, v_uv);
+    #endif
+    
+    #if USE_MATCAP
+      // Matcap UV calculation (equivalent to Unity ShaderGraph logic)
+      // ViewSpaceNormal * 0.5 + 0.5
+      vec2 matcapUV = v_viewSpaceNormal.xy * 0.5 + 0.5;
+      matcapColor = texture(matcapTex, matcapUV);
+    #endif
+    
+    // Blend logic: (matcap + mainTex) * mainTex
+    // Equivalent to Unity ShaderGraph: Add then Multiply
+    vec4 addResult = matcapColor + mainTexColor;
+    vec4 final = addResult * mainTexColor;
+    
+    // Apply main color tint
+    final *= mainColor;
+    
+    fragColor = final;
+  }
+}%

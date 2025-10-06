@@ -1,0 +1,115 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "b3f20c76-46d1-47a0-948d-d174e72d5812",
+  "files": [],
+  "subMetas": {
+    "25124": {
+      "importer": "gltf-scene",
+      "uuid": "b3f20c76-46d1-47a0-948d-d174e72d5812@25124",
+      "displayName": "",
+      "id": "25124",
+      "name": "Pot_05.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a62fe": {
+      "importer": "gltf-mesh",
+      "uuid": "b3f20c76-46d1-47a0-948d-d174e72d5812@a62fe",
+      "displayName": "",
+      "id": "a62fe",
+      "name": "Scene.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 1494
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "774a8": {
+      "importer": "gltf-material",
+      "uuid": "b3f20c76-46d1-47a0-948d-d174e72d5812@774a8",
+      "displayName": "",
+      "id": "774a8",
+      "name": "Pot01.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "b3f20c76-46d1-47a0-948d-d174e72d5812@a62fe"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "b3f20c76-46d1-47a0-948d-d174e72d5812@774a8"
+      ],
+      "scenes": [
+        "b3f20c76-46d1-47a0-948d-d174e72d5812@25124"
+      ]
+    },
+    "tangents": 1,
+    "meshOptimize": {
+      "enable": true,
+      "vertexCache": true,
+      "vertexFetch": true,
+      "overdraw": true
+    },
+    "meshCompress": {
+      "enable": true,
+      "encode": true,
+      "compress": true,
+      "quantize": true
+    },
+    "meshCluster": {
+      "enable": true
+    },
+    "meshSimplify": {
+      "enable": false
+    }
+  }
+}
