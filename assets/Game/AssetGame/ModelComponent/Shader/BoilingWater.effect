@@ -27,6 +27,21 @@ CCEffect %{
         glowAnimSpeed:            { value: 1.0, editor: { displayName: "Glow Animation Speed", slide: true, range: [0.0, 3.0], step: 0.1 } }
         radialSpeed:              { value: 0.5, editor: { displayName: "Radial Movement Speed", slide: true, range: [0.0, 2.0], step: 0.1 } }
         centerDimming:            { value: 0.5, editor: { displayName: "Center Dimming", slide: true, range: [0.0, 1.0], step: 0.01 } }
+        # Steam Effect Settings
+        steamIntensity:           { value: 0.3, editor: { displayName: "Steam Intensity", slide: true, range: [0.0, 1.0], step: 0.01 } }
+        steamSpeed:               { value: 1.5, editor: { displayName: "Steam Speed", slide: true, range: [0.0, 3.0], step: 0.1 } }
+        # Heat Shimmer Settings
+        shimmerIntensity:         { value: 0.02, editor: { displayName: "Heat Shimmer Intensity", slide: true, range: [0.0, 0.1], step: 0.001 } }
+        shimmerSpeed:             { value: 2.0, editor: { displayName: "Shimmer Speed", slide: true, range: [0.0, 5.0], step: 0.1 } }
+        # Bubble Burst Settings
+        burstIntensity:           { value: 0.4, editor: { displayName: "Bubble Burst Intensity", slide: true, range: [0.0, 1.0], step: 0.01 } }
+        burstFrequency:           { value: 3.0, editor: { displayName: "Burst Frequency", slide: true, range: [1.0, 10.0], step: 0.1 } }
+        # Temperature Zone Settings
+        hotSpotIntensity:         { value: 0.6, editor: { displayName: "Hot Spot Intensity", slide: true, range: [0.0, 2.0], step: 0.01 } }
+        hotSpotColor:             { value: [1.0, 0.3, 0.1, 1.0], editor: { displayName: "Hot Spot Color", type: color } }
+        # Oil Layer Settings
+        oilIntensity:             { value: 0.2, editor: { displayName: "Oil Layer Intensity", slide: true, range: [0.0, 1.0], step: 0.01 } }
+        oilSpeed:                 { value: 0.8, editor: { displayName: "Oil Movement Speed", slide: true, range: [0.0, 2.0], step: 0.1 } }
       depthStencilState:
         depthTest: true
         depthWrite: false
@@ -59,6 +74,7 @@ CCProgram shared-ubos %{
     vec4 colorDepth;
     vec4 noiseControl;
     vec4 glowColor;
+    vec4 hotSpotColor;
     float depth;
     float foamWidth;
     float foamEdge;
@@ -68,6 +84,16 @@ CCProgram shared-ubos %{
     float glowAnimSpeed;
     float radialSpeed;
     float centerDimming;
+    // New effect parameters
+    float steamIntensity;
+    float steamSpeed;
+    float shimmerIntensity;
+    float shimmerSpeed;
+    float burstIntensity;
+    float burstFrequency;
+    float hotSpotIntensity;
+    float oilIntensity;
+    float oilSpeed;
   };
 }%
 
@@ -81,6 +107,18 @@ CCProgram boiling-water-common %{
     float radius = length(delta) * 2.0;
     float angle = atan(delta.x, delta.y) * 1.0/6.28 * LengthScale;
     return vec2(radius, angle);
+  }
+  
+  // Random function for effects
+  float random(vec2 st) {
+    return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
+  }
+  
+  // HSV to RGB conversion for oil layer effect
+  vec3 hsv2rgb(vec3 c) {
+    vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+    vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+    return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
   }
   
   // Time uniform for animation
@@ -259,6 +297,94 @@ CCProgram boiling-water-fs %{
     // Apply final glow
     vec3 glowContribution = combinedGlow * surfaceGlowIntensity * glowColor.rgb * final.rgb;
     final.rgb += glowContribution;
+    
+    // === ADVANCED EFFECTS ===
+    
+    // 1. STEAM/VAPOR EFFECT
+    if (steamIntensity > 0.0) {
+        vec2 steamUV = v_uv + vec2(0.0, time * steamSpeed * 0.1);
+        float steamNoise1 = texture(noiseTex, steamUV * 2.0).r;
+        float steamNoise2 = texture(noiseTex, steamUV * 1.3 + vec2(time * 0.05, 0.0)).g;
+        
+        float steamMask = steamNoise1 * steamNoise2;
+        steamMask *= (1.0 - distanceFromCenter * 0.8); // More steam at center
+        steamMask *= steamIntensity;
+        
+        // Add steam as subtle white overlay
+        final.rgb = mix(final.rgb, final.rgb + vec3(0.3, 0.3, 0.4), steamMask * 0.3);
+        final.a = mix(final.a, min(final.a + 0.1, 1.0), steamMask);
+    }
+    
+    // 2. HEAT SHIMMER/DISTORTION EFFECT
+    if (shimmerIntensity > 0.0) {
+        vec2 shimmerOffset = vec2(
+            sin(time * shimmerSpeed + v_uv.x * 10.0) * shimmerIntensity,
+            cos(time * shimmerSpeed * 1.3 + v_uv.y * 8.0) * shimmerIntensity
+        );
+        
+        // Apply subtle color shift to simulate heat distortion
+        vec3 shimmerColor = texture(noiseTex, v_uv + shimmerOffset).rgb;
+        final.rgb += shimmerColor * 0.1 * shimmerIntensity * 10.0;
+    }
+    
+    // 3. BUBBLE BURST EFFECT
+    if (burstIntensity > 0.0) {
+        float burstEffect = 0.0;
+        
+        // Create multiple burst points
+        for(int i = 0; i < 4; i++) {
+            vec2 burstCenter = vec2(
+                0.3 + 0.4 * sin(time * burstFrequency * 0.7 + float(i) * 1.57),
+                0.3 + 0.4 * cos(time * burstFrequency * 0.5 + float(i) * 1.57)
+            );
+            
+            float distToBurst = length(v_uv - burstCenter);
+            float burstTime = fract(time * burstFrequency + float(i) * 0.25);
+            
+            // Create expanding circle (smaller size)
+            float burstRing = abs(distToBurst - burstTime * 0.15); // Reduced from 0.3 to 0.15
+            burstRing = 1.0 - smoothstep(0.0, 0.02, burstRing); // Reduced from 0.05 to 0.02 for sharper rings
+            burstRing *= (1.0 - burstTime); // Fade out over time
+            
+            burstEffect += burstRing;
+        }
+        
+        burstEffect *= burstIntensity;
+        final.rgb += burstEffect * vec3(0.2, 0.3, 0.4);
+    }
+    
+    // 4. TEMPERATURE ZONES (HOT SPOTS)
+    if (hotSpotIntensity > 0.0) {
+        float hotSpotEffect = 0.0;
+        
+        // Create hot zones using noise
+        float hotNoise1 = texture(noiseTex, v_uv * 1.5 + vec2(time * 0.1, 0.0)).r;
+        float hotNoise2 = texture(noiseTex, v_uv * 2.3 + vec2(0.0, time * 0.08)).g;
+        
+        hotSpotEffect = hotNoise1 * hotNoise2;
+        hotSpotEffect = smoothstep(0.6, 1.0, hotSpotEffect); // Only bright areas
+        hotSpotEffect *= (1.0 - distanceFromCenter * 0.5); // More hot spots at center
+        
+        // Apply hot color
+        final.rgb = mix(final.rgb, final.rgb * hotSpotColor.rgb, hotSpotEffect * hotSpotIntensity);
+    }
+    
+    // 5. OIL/FAT LAYER EFFECT (Iridescent)
+    if (oilIntensity > 0.0) {
+        vec2 oilUV = v_uv + vec2(time * oilSpeed * 0.05, time * oilSpeed * 0.03);
+        float oilNoise = texture(noiseTex, oilUV * 3.0).a;
+        
+        // Create thin film interference colors
+        float hue = fract(oilNoise * 3.0 + time * 0.1);
+        vec3 oilColor = hsv2rgb(vec3(hue, 0.8, 0.6));
+        
+        float oilMask = smoothstep(0.3, 0.7, oilNoise);
+        oilMask *= oilIntensity;
+        oilMask *= (1.0 - distanceFromCenter * 0.3); // More oil at center
+        
+        // Apply oil layer
+        final.rgb = mix(final.rgb, final.rgb + oilColor * 0.3, oilMask);
+    }
     
     // Apply global transparency control
     final.a *= transparency;

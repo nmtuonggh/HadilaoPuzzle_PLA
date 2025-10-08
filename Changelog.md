@@ -51,12 +51,14 @@ Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại 
   - Implement surface ripples với normal map và simple lighting
   - Thêm edge foam effect với animated noise
   - Tối ưu hóa performance và tránh color overflow
-- Thêm Radial Spots Effect cho `BoilingWater.effect`:
-  - Thêm properties: `spotColor` (màu spot vàng), `spotSpeed` (tốc độ), `spotDensity` (mật độ), `spotSize` (kích thước), `spotIntensity` (cường độ)
-  - Implement continuous radial spots moving từ center outward giống Unity
-  - Tạo multiple spot layers (8 main + 6 secondary) với timing offset khác nhau
-  - Spots liên tục spawn ở center và di chuyển ra ngoài với fade effect
-  - Combine với noise texture để tạo organic spot variation
+- Thêm Advanced Effects System cho `BoilingWater.effect`:
+  - **Steam/Vapor Effect**: Hơi nước bay lên từ surface với `steamIntensity`, `steamSpeed`
+  - **Heat Shimmer**: Distortion effect như không khí nóng với `shimmerIntensity`, `shimmerSpeed`  
+  - **Bubble Burst Effect**: Bọt nước nổ tạo expanding ripples với `burstIntensity`, `burstFrequency`
+  - **Temperature Zones**: Hot spots với màu đỏ cam sử dụng `hotSpotIntensity`, `hotSpotColor`
+  - **Oil/Fat Layer**: Iridescent rainbow colors với `oilIntensity`, `oilSpeed`
+  - Tất cả effects có conditional rendering để tối ưu performance
+  - Combine multiple noise layers và time-based animation cho realistic look
 - Convert Unity shader "Hotpot/Table" sang Cocos Creator 3.8.7 format trong `TableShader.effect`:
   - Chuyển đổi từ Unity HLSL sang Cocos GLSL syntax
   - Convert properties: `_MainTex` thành `mainTexture`, `_Depth` thành `depth`

@@ -40,6 +40,7 @@
         "b": 34,
         "a": 255
       },
+      "transparency": 0.6,
       "foamWidth": 14.48,
       "foamEdge": 10,
       "noiseTex": {
@@ -67,7 +68,9 @@
       "glowNoiseScale": 3,
       "glowAnimSpeed": 1.7,
       "radialSpeed": 0.2,
-      "centerDimming": 0
+      "centerDimming": 0,
+      "burstIntensity": 0.67,
+      "oilSpeed": 1.4
     }
   ]
 }
