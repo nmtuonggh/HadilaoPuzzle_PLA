@@ -54,9 +54,20 @@
         "__type__": "cc.Vec4",
         "x": 0.5,
         "y": 0.5,
-        "z": -1.5,
+        "z": 1.5,
         "w": 1
-      }
+      },
+      "glowColor": {
+        "__type__": "cc.Color",
+        "r": 255,
+        "g": 223,
+        "b": 141,
+        "a": 255
+      },
+      "glowNoiseScale": 3,
+      "glowAnimSpeed": 1.7,
+      "radialSpeed": 0.2,
+      "centerDimming": 0
     }
   ]
 }

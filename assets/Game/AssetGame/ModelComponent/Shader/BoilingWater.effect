@@ -20,6 +20,13 @@ CCEffect %{
         noiseTex:                 { value: white, editor: { displayName: "Noise Texture Pack" } }
         noiseBump:                { value: normal, editor: { displayName: "Noise Bump" } }
         noiseControl:             { value: [1.0, 0.0, 1.0, 0.0], editor: { displayName: "Noise Control" } }
+        # Surface Glow Settings (like Unity)
+        glowColor:                { value: [1.0, 0.8, 0.3, 1.0], editor: { displayName: "Glow Color", type: color } }
+        surfaceGlowIntensity:     { value: 2.0, editor: { displayName: "Surface Glow Intensity", slide: true, range: [0.0, 5.0], step: 0.1 } }
+        glowNoiseScale:           { value: 1.0, editor: { displayName: "Glow Noise Scale", slide: true, range: [0.5, 3.0], step: 0.1 } }
+        glowAnimSpeed:            { value: 1.0, editor: { displayName: "Glow Animation Speed", slide: true, range: [0.0, 3.0], step: 0.1 } }
+        radialSpeed:              { value: 0.5, editor: { displayName: "Radial Movement Speed", slide: true, range: [0.0, 2.0], step: 0.1 } }
+        centerDimming:            { value: 0.5, editor: { displayName: "Center Dimming", slide: true, range: [0.0, 1.0], step: 0.01 } }
       depthStencilState:
         depthTest: true
         depthWrite: false
@@ -51,10 +58,16 @@ CCProgram shared-ubos %{
     vec4 colorWater;
     vec4 colorDepth;
     vec4 noiseControl;
+    vec4 glowColor;
     float depth;
     float foamWidth;
     float foamEdge;
     float transparency;
+    float surfaceGlowIntensity;
+    float glowNoiseScale;
+    float glowAnimSpeed;
+    float radialSpeed;
+    float centerDimming;
   };
 }%
 
@@ -195,6 +208,57 @@ CCProgram boiling-water-fs %{
     edgeFoam *= foamNoise;
     final.rgb = mix(final.rgb, final.rgb + vec3(0.4, 0.3, 0.2), edgeFoam);
     final.a = mix(final.a, min(final.a + 0.3, 1.0), edgeFoam); // Foam makes it more opaque
+    
+    // Combined Surface Glow Effect: Unity-style + Radial Movement
+    
+    // Part 1: Unity-style surface glow (static based on normals)
+    vec3 worldNorm;
+    worldNorm.x = dot(v_tSpace0, normals);
+    worldNorm.y = dot(v_tSpace1, normals);
+    worldNorm.z = dot(v_tSpace2, normals);
+    worldNorm = normalize(worldNorm);
+    
+    vec2 glowUV = worldNorm.xy * 0.5 + 0.5;
+    glowUV *= glowNoiseScale;
+    float staticGlow = texture(noiseTex, glowUV + vec2(time * 0.1 * glowAnimSpeed, 0.0)).a;
+    
+    // Part 2: Radial movement glow (moving from center outward)
+    float distanceFromCenter = length(v_uv - 0.5) * 2.0;
+    
+    // Create multiple radial waves moving outward
+    float radialGlow = 0.0;
+    for(int i = 0; i < 3; i++) {
+        float waveOffset = float(i) * 0.33; // Offset each wave
+        float wavePhase = time * radialSpeed + waveOffset;
+        
+        // Create wave that moves from center (0) to edge (1)
+        float waveDistance = fract(wavePhase); // 0 to 1, repeating
+        
+        // Calculate how close current pixel is to the wave front
+        float waveMask = 1.0 - abs(distanceFromCenter - waveDistance);
+        waveMask = smoothstep(0.7, 1.0, waveMask); // Sharp wave front
+        
+        // Fade wave as it moves away from center
+        float waveFade = 1.0 - smoothstep(0.3, 1.2, waveDistance);
+        waveMask *= waveFade;
+        
+        radialGlow += waveMask * (0.5 + float(i) * 0.2); // Different intensities
+    }
+    
+    // Add noise variation to radial glow
+    float radialNoise = texture(noiseTex, v_uv * 3.0 + vec2(time * 0.2 * glowAnimSpeed, 0.0)).r;
+    radialGlow *= (0.7 + radialNoise * 0.6);
+    
+    // Combine static and radial glow
+    float combinedGlow = staticGlow * 0.6 + radialGlow * 0.4;
+    
+    // Apply center dimming
+    float centerFade = mix(centerDimming, 1.0, smoothstep(0.0, 0.6, distanceFromCenter));
+    combinedGlow *= centerFade;
+    
+    // Apply final glow
+    vec3 glowContribution = combinedGlow * surfaceGlowIntensity * glowColor.rgb * final.rgb;
+    final.rgb += glowContribution;
     
     // Apply global transparency control
     final.a *= transparency;
