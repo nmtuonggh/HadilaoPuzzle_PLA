@@ -1,51 +1,37 @@
-// Effect Syntax Guide: https://docs.cocos.com/creator/manual/zh/shader/index.html
+// Boiling Water Shader for Cocos Creator 3.8.7
+// Converted from Unity URP Shader
 
 CCEffect %{
   techniques:
   - name: opaque
     passes:
-    - vert: standard-vs
-      frag: standard-fs
+    - vert: boiling-water-vs
+      frag: boiling-water-fs
       properties: &props
-        mainTexture:              { value: grey, target: albedoMap, editor: { displayName: AlbedoMap } }
-        mainColor:                { value: [1.0, 1.0, 1.0, 1.0], target: albedo, linear: true, editor: { displayName: Albedo, type: color } }
-        albedoScale:              { value: [1.0, 1.0, 1.0], target: albedoScaleAndCutoff.xyz }
-        alphaThreshold:           { value: 0.5, target: albedoScaleAndCutoff.w, editor: { parent: USE_ALPHA_TEST, slide: true, range: [0, 1.0], step: 0.001 } }
-        roughness:                { value: 0.8, target: pbrParams.y, editor: { slide: true, range: [0, 1.0], step: 0.001 } }
-        metallic:                 { value: 0.6, target: pbrParams.z, editor: { slide: true, range: [0, 1.0], step: 0.001 } }
-    - &forward-add
-      vert: standard-vs
-      frag: standard-fs
-      phase: forward-add
-      propertyIndex: 0
-      embeddedMacros: { CC_FORWARD_ADD: true }
+        # Visual Settings
+        colorWater:               { value: [0.8, 0.4, 0.2, 0.6], editor: { displayName: "Color Water", type: color } }
+        depth:                    { value: 2.0, editor: { displayName: "Depth Water", slide: true, range: [0, 5.0], step: 0.01 } }
+        colorDepth:               { value: [0.4, 0.1, 0.05, 0.8], editor: { displayName: "Color Depth Water", type: color } }
+        transparency:             { value: 0.7, editor: { displayName: "Transparency", slide: true, range: [0.0, 1.0], step: 0.01 } }
+        # Foam Settings
+        foamWidth:                { value: 1.0, editor: { displayName: "Foam Width", slide: true, range: [0.1, 20.0], step: 0.01 } }
+        foamEdge:                 { value: 1.0, editor: { displayName: "Foam Edge", slide: true, range: [0.1, 20.0], step: 0.01 } }
+        # Texture Settings
+        noiseTex:                 { value: white, editor: { displayName: "Noise Texture Pack" } }
+        noiseBump:                { value: normal, editor: { displayName: "Noise Bump" } }
+        noiseControl:             { value: [1.0, 0.0, 1.0, 0.0], editor: { displayName: "Noise Control" } }
       depthStencilState:
-        depthFunc: equal
         depthTest: true
         depthWrite: false
       blendState:
         targets:
         - blend: true
-          blendSrc: one
-          blendDst: one
-          blendSrcAlpha: zero
-          blendDstAlpha: one
-    - &shadow-caster
-      vert: shadow-caster-vs
-      frag: shadow-caster-fs
-      phase: shadow-caster
-      propertyIndex: 0
-      rasterizerState:
-        cullMode: front
-      properties:
-        mainColor:      { value: [1.0, 1.0, 1.0, 1.0], target: albedo, editor: { displayName: Albedo, type: color } }
-        albedoScale:    { value: [1.0, 1.0, 1.0], target: albedoScaleAndCutoff.xyz }
-        alphaThreshold: { value: 0.5, target: albedoScaleAndCutoff.w, editor: { parent: USE_ALPHA_TEST } }
-        mainTexture:    { value: grey, target: albedoMap, editor: { displayName: AlbedoMap } }
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
   - name: transparent
     passes:
-    - vert: standard-vs
-      frag: standard-fs
+    - vert: boiling-water-vs
+      frag: boiling-water-fs
       embeddedMacros: { CC_FORCE_FORWARD_SHADING: true }
       depthStencilState:
         depthTest: true
@@ -57,183 +43,170 @@ CCEffect %{
           blendDst: one_minus_src_alpha
           blendDstAlpha: one_minus_src_alpha
       properties: *props
-    - *forward-add
-    - *shadow-caster
 }%
 
 
 CCProgram shared-ubos %{
   uniform Constants {
-    vec4 albedo;
-    vec4 albedoScaleAndCutoff;
-    vec4 pbrParams;
+    vec4 colorWater;
+    vec4 colorDepth;
+    vec4 noiseControl;
+    float depth;
+    float foamWidth;
+    float foamEdge;
+    float transparency;
   };
 }%
 
-CCProgram macro-remapping %{
-  // ui displayed macros
-  #pragma define-meta USE_TWOSIDE
-  #pragma define-meta USE_VERTEX_COLOR
-
-  #define CC_SURFACES_USE_TWO_SIDED USE_TWOSIDE
-  #define CC_SURFACES_USE_VERTEX_COLOR USE_VERTEX_COLOR
-}%
-CCProgram surface-vertex %{
-  #define CC_SURFACES_VERTEX_MODIFY_WORLD_POS
-  vec3 SurfacesVertexModifyWorldPos(in SurfacesStandardVertexIntermediate In)
-  {
-    return In.worldPos;
+CCProgram boiling-water-common %{
+  uniform sampler2D noiseTex;
+  uniform sampler2D noiseBump;
+  
+  // PolarCoordinates function converted from Unity
+  vec2 PolarCoordinates(vec2 UV, float LengthScale) {
+    vec2 delta = UV - 0.5;
+    float radius = length(delta) * 2.0;
+    float angle = atan(delta.x, delta.y) * 1.0/6.28 * LengthScale;
+    return vec2(radius, angle);
   }
   
-  #define CC_SURFACES_VERTEX_MODIFY_WORLD_NORMAL
-  vec3 SurfacesVertexModifyWorldNormal(in SurfacesStandardVertexIntermediate In)
-  {
-    return In.worldNormal.xyz;
-  }
-  
-  #define CC_SURFACES_VERTEX_MODIFY_UV
-  void SurfacesVertexModifyUV(inout SurfacesStandardVertexIntermediate In)
-  {
-  }
+  // Time uniform for animation
+  #include <builtin/uniforms/cc-global>
 }%
 
 
-CCProgram surface-fragment %{
-  #if USE_ALBEDO_MAP
-    uniform sampler2D albedoMap;
-    #pragma define-meta ALBEDO_UV options([v_uv, v_uv1])
-  #endif
-
-  #if USE_ALPHA_TEST
-    #pragma define-meta ALPHA_TEST_CHANNEL options([a, r])
-  #endif
-
-  #define CC_SURFACES_FRAGMENT_MODIFY_BASECOLOR_AND_TRANSPARENCY
-  vec4 SurfacesFragmentModifyBaseColorAndTransparency()
-  {
-    vec4 baseColor = albedo;
+CCProgram boiling-water-vs %{
+  precision highp float;
+  
+  #include <builtin/uniforms/cc-global>
+  #include <builtin/uniforms/cc-local>
+  #include <shared-ubos>
+  #include <boiling-water-common>
+  
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec3 a_normal;
+  in vec4 a_tangent;
+  
+  out vec2 v_uv;
+  out vec4 v_scrPos;
+  out vec3 v_tSpace0;
+  out vec3 v_tSpace1;
+  out vec3 v_tSpace2;
+  out vec3 v_worldPos;
+  
+  void main() {
+    // Height displacement using noise texture
+    vec4 uvPos = vec4(0.0, 0.0, 0.0, 1.0);
+    uvPos.xy = PolarCoordinates(a_texCoord, 2.0) * noiseControl.z;
+    uvPos.x -= noiseControl.w * fract(cc_time.x) * 0.5;
     
-    #if USE_ALBEDO_MAP
-      vec4 texColor = texture(albedoMap, ALBEDO_UV);
-      texColor.rgb = SRGBToLinear(texColor.rgb);
-      baseColor *= texColor;
-    #endif
-
-    #if USE_ALPHA_TEST
-      if (baseColor.ALPHA_TEST_CHANNEL < albedoScaleAndCutoff.w) discard;
-    #endif
-
-    baseColor.rgb *= albedoScaleAndCutoff.xyz;
-    return baseColor;
+    float pos = texture(noiseTex, uvPos.xy).b;
+    vec3 modifiedPos = a_position;
+    modifiedPos.y += pos * 0.2;
+    
+    // Transform to clip space
+    vec4 worldPos = cc_matWorld * vec4(modifiedPos, 1.0);
+    gl_Position = cc_matViewProj * worldPos;
+    
+    // Pass data to fragment shader
+    v_uv = a_texCoord;
+    v_scrPos = gl_Position;
+    v_scrPos.z = worldPos.y;
+    v_worldPos = worldPos.xyz;
+    
+    // Calculate tangent space vectors
+    vec3 worldNormal = normalize((cc_matWorldIT * vec4(a_normal, 0.0)).xyz);
+    vec3 worldTangent = normalize((cc_matWorld * vec4(a_tangent.xyz, 0.0)).xyz);
+    vec3 worldBitangent = cross(worldNormal, worldTangent) * a_tangent.w;
+    
+    v_tSpace0 = vec3(worldTangent.x, worldBitangent.x, worldNormal.x);
+    v_tSpace1 = vec3(worldTangent.y, worldBitangent.y, worldNormal.y);
+    v_tSpace2 = vec3(worldTangent.z, worldBitangent.z, worldNormal.z);
   }
+}%
 
-  #define CC_SURFACES_FRAGMENT_ALPHA_CLIP_ONLY
-  void SurfacesFragmentAlphaClipOnly()
-  {
-    #if USE_ALPHA_TEST
-      float alpha = albedo.ALPHA_TEST_CHANNEL;
-      #if USE_VERTEX_COLOR
-        alpha *= FSInput_vertexColor.a;
-      #endif
-      #if USE_ALBEDO_MAP
-        alpha = texture(albedoMap, ALBEDO_UV).ALPHA_TEST_CHANNEL;
-      #endif
+
+
+
+CCProgram boiling-water-fs %{
+  precision highp float;
   
-      if (alpha < albedoScaleAndCutoff.w) discard;
-    #endif
-  }
-
-  #define CC_SURFACES_FRAGMENT_MODIFY_WORLD_NORMAL
-  vec3 SurfacesFragmentModifyWorldNormal()
-  {
-    return normalize(FSInput_worldNormal);
-  }
-
-  #define CC_SURFACES_FRAGMENT_MODIFY_EMISSIVE
-  vec3 SurfacesFragmentModifyEmissive()
-  {
-    return vec3(0.0, 0.0, 0.0);
-  }
-
-  #define CC_SURFACES_FRAGMENT_MODIFY_PBRPARAMS
-  vec4 SurfacesFragmentModifyPBRParams()
-  {
-    // ao, roughness, metallic, specularIntensity
-    return vec4(1.0, pbrParams.y, pbrParams.z, 0.5);
-  }
-}%
-
-
-
-
-CCProgram standard-vs %{
-  precision highp float;
-
-  // 1. surface internal macros, for technique usage or remapping some user (material) macros to surface internal macros
-  #include <macro-remapping>
-  #include <surfaces/effect-macros/common-macros>
-
-  // 2. common include with corresponding shader stage, include before surface functions
-  #include <surfaces/includes/common-vs>
-
-  // 3. user surface functions that can use user (effect) parameters (ubo Constants)
-  //    see surfaces/default-functions/xxx.chunk
+  #include <builtin/uniforms/cc-global>
   #include <shared-ubos>
-  #include <surface-vertex>
-
-  // 4. surface include with corresponding shader stage and shading-model (optional)
-  #include <surfaces/includes/standard-vs>
-
-  // 5. shader entry with corresponding shader stage and technique usage/type
-  #include <shading-entries/main-functions/render-to-scene/vs>
-}%
-
-
-CCProgram shadow-caster-vs %{
-  precision highp float;
-  #include <surfaces/effect-macros/render-to-shadowmap>
-  #include <surfaces/includes/common-vs>
-  #include <shared-ubos>
-  #include <surface-vertex>
-  #include <shading-entries/main-functions/render-to-shadowmap/vs>
-}%
-
-
-
-CCProgram standard-fs %{
-  // shading-model : standard
-  // lighting-model : standard (isotropy / anisotropy pbr)
-  // shader stage : fs
-  // technique usage/type : render-to-scene
-
-  precision highp float;
-  // 1. surface internal macros, for technique usage or remapping some user (material) macros to surface internal macros
-  #include <macro-remapping>
-  #include <surfaces/effect-macros/common-macros>
-
-  // 2. common include with corresponding shader stage, include before surface functions
-  #include <surfaces/includes/common-fs>
-
-  // 3. user surface functions that can use user (effect) parameters (ubo Constants)
-  //    see surfaces/default-functions/xxx.chunk
-  #include <shared-ubos>
-  #include <surface-fragment>
-
-  // 4. lighting-model (optional)
-  #include <lighting-models/includes/standard>
-
-  // 5. surface include with corresponding shader stage and shading-model (optional)
-  #include <surfaces/includes/standard-fs>
-
-  // 6. shader entry with corresponding shader stage and technique usage/type
-  #include <shading-entries/main-functions/render-to-scene/fs>
-}%
-
-CCProgram shadow-caster-fs %{
-  precision highp float;
-  #include <surfaces/effect-macros/render-to-shadowmap>
-  #include <surfaces/includes/common-fs>
-  #include <shared-ubos>
-  #include <surface-fragment>
-  #include <shading-entries/main-functions/render-to-shadowmap/fs>
+  #include <boiling-water-common>
+  
+  in vec2 v_uv;
+  in vec4 v_scrPos;
+  in vec3 v_tSpace0;
+  in vec3 v_tSpace1;
+  in vec3 v_tSpace2;
+  in vec3 v_worldPos;
+  
+  layout(location = 0) out vec4 fragColor;
+  
+  void main() {
+    vec2 uvNoise = PolarCoordinates(v_uv, 2.0);
+    
+    // Base water color
+    vec4 final = colorWater;
+    
+    // Create bubble/boiling pattern using multiple noise layers
+    float time = cc_time.x;
+    
+    // Layer 1: Large bubbles (slow movement)
+    vec2 uv1 = uvNoise * noiseControl.x - vec2(noiseControl.y * fract(time * 0.3), 0.0);
+    float bubble1 = texture(noiseTex, uv1).r;
+    
+    // Layer 2: Medium bubbles (medium movement)  
+    vec2 uv2 = uvNoise * noiseControl.z - vec2(noiseControl.w * fract(time * 0.8), 0.0);
+    float bubble2 = texture(noiseTex, uv2).g;
+    
+    // Layer 3: Small bubbles (fast movement)
+    vec2 uv3 = v_uv * 3.0 - vec2(fract(time * 1.5), 0.0);
+    float bubble3 = texture(noiseTex, uv3).b;
+    
+    // Combine bubble layers
+    float bubblePattern = bubble1 * 0.6 + bubble2 * 0.3 + bubble3 * 0.1;
+    bubblePattern = smoothstep(0.3, 0.8, bubblePattern);
+    
+    // Create depth variation from center to edge
+    float distFromCenter = length(v_uv - 0.5) * 2.0;
+    float depthMask = smoothstep(0.0, depth * 0.5, distFromCenter);
+    
+    // Mix water colors based on depth
+    final.rgb = mix(colorWater.rgb, colorDepth.rgb, depthMask);
+    final.a = mix(colorWater.a, colorDepth.a, depthMask);
+    
+    // Add bubble highlights
+    final.rgb += bubblePattern * vec3(0.3, 0.2, 0.1);
+    
+    // Add surface ripples using normal map
+    vec3 normals = texture(noiseBump, uvNoise * 2.0 - vec2(time * 0.1, 0.0)).xyz;
+    normals = normalize(normals * 2.0 - 1.0);
+    
+    // Simple lighting effect from normals
+    float lighting = dot(normals, vec3(0.0, 0.0, 1.0)) * 0.5 + 0.5;
+    final.rgb *= (0.8 + lighting * 0.4);
+    
+    // Add foam at edges - foam should be more opaque
+    float edgeFoam = smoothstep(0.8, 1.0, distFromCenter);
+    float foamNoise = texture(noiseTex, v_uv * 4.0 + vec2(time * 0.5, 0.0)).a;
+    edgeFoam *= foamNoise;
+    final.rgb = mix(final.rgb, final.rgb + vec3(0.4, 0.3, 0.2), edgeFoam);
+    final.a = mix(final.a, min(final.a + 0.3, 1.0), edgeFoam); // Foam makes it more opaque
+    
+    // Apply global transparency control
+    final.a *= transparency;
+    
+    // Create refraction-like effect by varying alpha based on bubbles
+    float refractionAlpha = 1.0 - (bubblePattern * 0.2);
+    final.a *= refractionAlpha;
+    
+    // Ensure proper range
+    final.rgb = clamp(final.rgb, 0.0, 1.0);
+    final.a = clamp(final.a, 0.0, 1.0);
+    
+    fragColor = final;
+  }
 }%

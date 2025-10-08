@@ -2,7 +2,7 @@
 
 Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại trong file này.
 
-## [Unreleased] - 2025-10-06
+## [Unreleased] - 2025-10-08
 
 ### Added
 - Thêm Tiling & Offset support cho `TableShader.effect`:
@@ -34,8 +34,23 @@ Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại 
   - Convert fragment shader: texture sampling, matcap UV calculation, blending logic (matcap + texture) * texture
   - Sử dụng macro system với USE_MAIN_TEXTURE và USE_MATCAP để conditional rendering
   - Giữ nguyên logic blending từ Unity ShaderGraph: Add node + Multiply node
+- Convert Unity Boiling Water shader sang Cocos Creator format trong `BoilingWater.effect`:
+  - Chuyển đổi từ Unity URP HLSL sang Cocos GLSL syntax
+  - Convert properties: `_ColorWater` thành `colorWater`, `_Depth` thành `depth`, `_FoamWidth` thành `foamWidth`, etc.
+  - Implement PolarCoordinates function để tạo hiệu ứng circular wave
+  - Convert vertex shader: height displacement với noise texture, tangent space calculation
+  - Convert fragment shader: foam effects, water color blending, normal mapping
+  - Giữ nguyên logic water simulation từ Unity shader gốc
+  - Thêm comment về limitation: không có access đến camera opaque texture trong Cocos
 
 ### Changed
+- Cải thiện `BoilingWater.effect` để gần giống Unity hơn:
+  - Thay đổi default colors: colorWater thành màu cam nâu [0.8, 0.4, 0.2], colorDepth thành nâu đậm [0.4, 0.1, 0.05]
+  - Implement multi-layer bubble pattern với 3 layers noise (large, medium, small bubbles)
+  - Thêm depth variation từ center ra edge để tạo hiệu ứng 3D
+  - Implement surface ripples với normal map và simple lighting
+  - Thêm edge foam effect với animated noise
+  - Tối ưu hóa performance và tránh color overflow
 - Convert Unity shader "Hotpot/Table" sang Cocos Creator 3.8.7 format trong `TableShader.effect`:
   - Chuyển đổi từ Unity HLSL sang Cocos GLSL syntax
   - Convert properties: `_MainTex` thành `mainTexture`, `_Depth` thành `depth`

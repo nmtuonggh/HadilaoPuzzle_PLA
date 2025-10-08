@@ -2,11 +2,61 @@
   "__type__": "cc.Material",
   "_name": "",
   "_objFlags": 0,
+  "__editorExtras__": {},
   "_native": "",
   "_effectAsset": {
-    "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4"
+    "__uuid__": "4f5507d7-65fc-4892-a536-bb6675a2b0c1",
+    "__expectedType__": "cc.EffectAsset"
   },
-  "_techIdx": 0,
-  "_defines": [],
-  "_props": []
+  "_techIdx": 1,
+  "_defines": [
+    {}
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "colorWater": {
+        "__type__": "cc.Color",
+        "r": 238,
+        "g": 193,
+        "b": 163,
+        "a": 255
+      },
+      "depth": 0.35,
+      "colorDepth": {
+        "__type__": "cc.Color",
+        "r": 146,
+        "g": 45,
+        "b": 34,
+        "a": 255
+      },
+      "foamWidth": 14.48,
+      "foamEdge": 10,
+      "noiseTex": {
+        "__uuid__": "4833a49d-3074-428b-9f86-bfd338a868d1@6c48a",
+        "__expectedType__": "cc.Texture2D"
+      },
+      "noiseBump": {
+        "__uuid__": "d1e14dd2-cf3e-4dae-b474-103069372236@6c48a",
+        "__expectedType__": "cc.Texture2D"
+      },
+      "noiseControl": {
+        "__type__": "cc.Vec4",
+        "x": 0.5,
+        "y": 0.5,
+        "z": -1.5,
+        "w": 1
+      }
+    }
+  ]
 }
