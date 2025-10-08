@@ -28,15 +28,15 @@
   "_props": [
     {
       "mainTexture": {
-        "__uuid__": "cecada2a-03fc-47ab-8ac1-724dfd52c3bb@6c48a",
+        "__uuid__": "6bd40584-0349-4846-b756-51f5c3c09fef@6c48a",
         "__expectedType__": "cc.Texture2D"
       },
       "tilingOffset": {
         "__type__": "cc.Vec4",
         "x": 1,
         "y": 1,
-        "z": -0.333333,
-        "w": 0.666667
+        "z": 0,
+        "w": -0.666667
       }
     }
   ]
