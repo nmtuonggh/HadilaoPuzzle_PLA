@@ -1,6 +1,7 @@
 import { _decorator, Component, MeshRenderer, Node, Material } from 'cc';
 import { BoxContainer } from './BoxContainer';
 import { ShelfContainer } from './ShelfContainer';
+import { GameConfig } from '../Core/GameConfig';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'Item' )
@@ -35,7 +36,7 @@ export class Item extends Component
         const availableBoxSlot = boxContainer.findSlotForItem( this.id );
         if ( availableBoxSlot )
         {
-            availableBoxSlot.addItem( this );
+            availableBoxSlot.addItem( this, GameConfig.ITEM_MOVE_HEIGHT, GameConfig.ItemMovingScaleMulti );
             return;
         }
 
@@ -46,7 +47,7 @@ export class Item extends Component
             const availableShelfSlot = shelfContainer.findShelfSlot();
             if ( availableShelfSlot )
             {
-                availableShelfSlot.addItem( this );
+                availableShelfSlot.addItem( this, GameConfig.ITEM_MOVE_HEIGHT, GameConfig.ItemMovingScaleMulti );
                 return;
             }
         }

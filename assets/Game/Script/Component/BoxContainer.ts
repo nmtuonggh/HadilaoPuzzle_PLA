@@ -1,6 +1,12 @@
-import { _decorator, Component, Node } from 'cc';
+import { _decorator, Component, instantiate, Node, Prefab } from 'cc';
 import { ContainSlot } from './ContainSlot';
 import { BoxSlot } from './BoxSlot';
+import { Box } from './Box';
+import { GameConfig } from '../Core/GameConfig';
+import { tweenUtils } from '../Utils/TweenUtils';
+import { EventListener } from '../Utils/EventListener';
+import { GameEvent } from '../Utils/GameEvent';
+import { ShelfContainer } from './ShelfContainer';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'BoxContainer' )
@@ -9,7 +15,7 @@ export class BoxContainer extends Component
     //#region Singleton
     private static _instance: BoxContainer | null = null;
 
-    public static get Instance(): BoxContainer | null
+    public static get Instance (): BoxContainer | null
     {
         return BoxContainer._instance;
     }
@@ -18,34 +24,40 @@ export class BoxContainer extends Component
     //#region Field
     @property( [ ContainSlot ] )
     private containSlots: ContainSlot[] = [];
+    @property( Prefab )
+    private boxPrefab: Prefab | null = null;
+    @property( Node )
+    private spawnPosition: Node | null = null;
     //#endregion
 
     //#region Property
-    public get ContainSlots(): ContainSlot[]
+    public get ContainSlots (): ContainSlot[]
     {
         return this.containSlots;
     }
     //#endregion
 
     //#region Lifecycle
-    protected onLoad(): void
+    protected onLoad (): void
     {
         if ( BoxContainer._instance === null )
         {
             BoxContainer._instance = this;
         }
-        else
-        {
-            console.warn( "Multiple BoxContainer instances detected. Only one should exist." );
-        }
     }
 
-    protected onDestroy(): void
+    protected onDestroy (): void
     {
+
         if ( BoxContainer._instance === this )
         {
             BoxContainer._instance = null;
         }
+    }
+
+    protected start (): void
+    {
+        this.initContainSlot();
     }
     //#endregion
 
@@ -55,9 +67,9 @@ export class BoxContainer extends Component
      * @param itemId ID của item cần tìm slot
      * @returns BoxSlot trống nếu tìm thấy, null nếu không tìm thấy
      */
-    public findSlotForItem( itemId: number ): BoxSlot | null
+    public findSlotForItem ( itemId: number ): BoxSlot | null
     {
-        // Duyệt qua tất cả các ContainSlot
+        // Duyệt tuwf dau den cuoi
         for ( const containSlot of this.containSlots )
         {
             const box = containSlot.Box;
@@ -74,8 +86,77 @@ export class BoxContainer extends Component
                     }
                 }
             }
-        }   
-        return null; 
+        }
+        return null;
+    }
+
+    public findContainSlotForBox (): ContainSlot | null
+    {
+        for ( const containSlot of this.containSlots )
+        {
+            if ( containSlot.Box === null )
+            {
+                return containSlot;
+            }
+        }
+        return null;
+    }
+    //#endregion
+
+    //#region Private Method
+
+    public onBoxComplete ( containSlot: ContainSlot ): void
+    {
+        containSlot.Box = null;
+        this.createBox();
+    }
+
+    //#region Create Box
+    createBox (): void
+    {
+        const boxNode = instantiate( this.boxPrefab );
+        const box = boxNode.getComponent( Box );
+        box.Id = 1;
+        boxNode.setParent( this.spawnPosition );
+        boxNode.setPosition( 0, 0, 0 );
+
+        let containSlot = this.findContainSlotForBox();
+        this.updateQueueContainSlot( containSlot );
+        let tween = tweenUtils( boxNode )
+            .to
+            ( GameConfig.NEW_BOX_ANIM_IN_DURATION,
+                { worldPosition: containSlot.node.getWorldPosition(), height: GameConfig.NEW_BOX_ANIM_IN_HEIGHT } )
+            .start();
+
+        tween.call( () =>
+        {
+            boxNode.setParent( containSlot.node, true );
+            containSlot.Box = box;
+            ShelfContainer.Instance.onNewBoxArrive(box);
+        } )
+    }
+
+    initContainSlot (): void
+    {
+        this.containSlots = [];
+        this.node.getComponentsInChildren( ContainSlot ).forEach( ( containSlot ) =>
+        {
+            this.containSlots.push( containSlot );
+        } );
+    }
+
+    updateQueueContainSlot ( containSlot: ContainSlot ): void
+    {
+        //loại bỏ containSlot khỏi containSlots
+        this.containSlots.forEach( element =>
+        {
+            if ( element === containSlot )
+            {
+                this.containSlots.splice( this.containSlots.indexOf( element ), 1 );
+            }
+        } );
+        //them vao cuoi
+        this.containSlots.push( containSlot );
     }
     //#endregion
 }

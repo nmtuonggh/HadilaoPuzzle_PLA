@@ -13,6 +13,10 @@ export class ContainSlot extends Component {
     public get Box(): Box | null {
         return this.box;
     }
+    public set Box(value: Box | null) {
+        this.box = value;
+    }
+    
     //#endregion
 
     start() {
@@ -23,4 +27,5 @@ export class ContainSlot extends Component {
         
     }
 }
-
+
+

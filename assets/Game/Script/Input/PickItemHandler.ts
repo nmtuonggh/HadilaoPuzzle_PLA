@@ -102,17 +102,17 @@ export class PickItemHandler extends Component
     //#region Outline Methods
     private turnOnOutline ( node: Node ): void
     {
-        const item = node.getComponent( Item );
-        if ( !item ) return;
-        item.setMaterial( this.outlineMaterial );
+        // const item = node.getComponent( Item );
+        // if ( !item ) return;
+        // item.setMaterial( this.outlineMaterial );
     }
 
     private turnOffOutline ( node: Node ): void
     {
-        if ( !node ) return;
-        const item = node.getComponent( Item );
-        if ( !item ) return;
-        item.setMaterial( this.defaultMaterial );
+        // if ( !node ) return;
+        // const item = node.getComponent( Item );
+        // if ( !item ) return;
+        // item.setMaterial( this.defaultMaterial );
     }
     //#endregion
 }

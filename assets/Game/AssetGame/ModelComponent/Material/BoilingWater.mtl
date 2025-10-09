@@ -35,9 +35,9 @@
       "depth": 0.35,
       "colorDepth": {
         "__type__": "cc.Color",
-        "r": 146,
-        "g": 45,
-        "b": 34,
+        "r": 112,
+        "g": 11,
+        "b": 0,
         "a": 255
       },
       "transparency": 0.6,
@@ -61,8 +61,8 @@
       "glowColor": {
         "__type__": "cc.Color",
         "r": 255,
-        "g": 223,
-        "b": 141,
+        "g": 247,
+        "b": 153,
         "a": 255
       },
       "glowNoiseScale": 3,

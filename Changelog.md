@@ -5,6 +5,28 @@ Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại 
 ## [Unreleased] - 2025-10-08
 
 ### Added
+- Tạo Trail3D component hoàn chỉnh trong `Trail3D.ts`:
+  - Hệ thống trail 3D sử dụng Sprite nodes thay vì mesh rendering để tương thích tốt với Cocos Creator 3.8.7
+  - Properties đầy đủ: trailWidth, trailLength, minDistance, maxPoints, trailColor, useFadeEffect, useScaleEffect
+  - Hiệu ứng fade out và scale down tự động cho các trail points
+  - API methods: clearTrail(), pauseTrail(), resumeTrail(), setTrailColor(), setTrailWidth(), setTrailMaterial()
+  - Hiệu ứng burst trail với createBurstTrail() để tạo nhiều điểm cùng lúc
+  - Tối ưu hiệu suất với giới hạn maxPoints và cleanup tự động
+  - Hỗ trợ SpriteFrame và Material tùy chỉnh
+- Tạo documentation `Trail3D_README.md` với hướng dẫn chi tiết:
+  - Cách sử dụng component và cấu hình properties
+  - Bảng mô tả đầy đủ các properties trong Inspector
+  - Ví dụ code hoàn chỉnh cho PlayerController
+  - Lưu ý về hiệu suất và tương thích
+- Convert Unity HotPot/3D/Objects shader sang Cocos Creator 3.8.7 format trong `shaderItem.effect`:
+  - Chuyển đổi từ Unity HLSL sang Cocos GLSL syntax
+  - Convert properties: `_MainTex` thành `mainTexture`, `_Smoothness` thành `smoothness`, `_SpecColor` thành `specColor`, `_UseMatCap` thành `useMatCap`, `_Matcap` thành `matcapTexture`
+  - Implement MatCap technique với view space normal calculation cho realistic lighting
+  - Convert vertex shader: position transform, UV mapping với tiling/offset, world normals, view direction, MatCap UV calculation
+  - Convert fragment shader: texture sampling, conditional MatCap/standard lighting, custom specular reflection với reflect và pow functions
+  - Giữ nguyên logic lighting, specular và MatCap blending từ Unity shader gốc
+  - Thêm shadow caster pass để hỗ trợ shadow mapping
+  - Sử dụng macro system với USE_MATCAP để conditional rendering
 - Thêm Tiling & Offset support cho `TableShader.effect`:
   - Thêm property `tilingOffset` với format [tileX, tileY, offsetX, offsetY]
   - Thêm `mainTex_ST` uniform trong shared-ubos để lưu tiling/offset values
