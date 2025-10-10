@@ -24,5 +24,6 @@ export class GameConfig
     public static NEW_BOX_ANIM_IN_DURATION = 0.2;
     public static NEW_BOX_ANIM_IN_HEIGHT = 2;
 
+    
     //#endregion
 }
