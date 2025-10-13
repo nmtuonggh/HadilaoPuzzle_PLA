@@ -32,8 +32,7 @@ export class Item extends Component
     }
     //#endregion
 
-    //#region Method
-
+    //#region CC Method
     protected onLoad (): void
     {
         this.floatingItem = this.node.getComponent( FloatingItem );
@@ -43,15 +42,11 @@ export class Item extends Component
     {
         this.switchState( ItemState.Floating );
     }
-    public setMaterial ( material: Material ): void
-    {
-        let meshRenderers = this.node.getComponentsInChildren( MeshRenderer );
-        for ( const meshRenderer of meshRenderers )
-        {
-            meshRenderer.material = material;
-        }
-    }
+    //#endregion
 
+    //#region Method
+
+    //#region OnPick
     public onPick (): void
     {
         // Thử tìm BoxSlot phù hợp trong BoxContainer
@@ -75,7 +70,9 @@ export class Item extends Component
             }
         }
     }
+    //#endregion
 
+    //#region SwitchState
     public switchState ( state: ItemState ): void
     {
         this.state = state;
@@ -104,6 +101,7 @@ export class Item extends Component
                 throw new Error( 'Invalid ItemState value' );
         }
     }
+    //#endregion
 
     setColliderState ( state: boolean ): void
     {
@@ -111,6 +109,15 @@ export class Item extends Component
         {
             collider.enabled = state;
         } )
+    }
+
+    public setMaterial ( material: Material ): void
+    {
+        let meshRenderers = this.node.getComponentsInChildren( MeshRenderer );
+        for ( const meshRenderer of meshRenderers )
+        {
+            meshRenderer.material = material;
+        }
     }
     //#endregion
 }

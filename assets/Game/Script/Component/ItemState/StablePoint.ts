@@ -16,6 +16,7 @@ Enum( EState );
 @ccclass( 'StablePoint' )
 export class StablePoint extends Component
 {
+    //#region Field
     @property
     public radius: number = 0.1;
 
@@ -24,11 +25,18 @@ export class StablePoint extends Component
     @property( { type: Enum( EState ) } )
     public state: EState = EState.Above;
 
+    //#endregion
+
+    //#region CC Method
     protected start (): void
     {
         this.floatingItem = this.node.parent.getComponent( FloatingItem );
     }
 
+    //#endregion
+
+    //#region Method
+    //#region HandlePhysics
     public handlePhysics (): void
     {
         this.checkWaterStatus();
@@ -53,6 +61,9 @@ export class StablePoint extends Component
         }
     }
 
+    //#endregion
+
+    //#region CheckWaterStatus
     private checkWaterStatus (): void
     {
         const y = this.getY();
@@ -72,6 +83,9 @@ export class StablePoint extends Component
         }
     }
 
+    //#endregion
+
+    //#region ApplyBoilingForce
     public applyBoilingForce (): void
     {
         // Tạo vector ngẫu nhiên trong hình cầu đơn vị (tương đương UnityEngine.Random.insideUnitSphere)
@@ -89,22 +103,9 @@ export class StablePoint extends Component
         //log("Boiling");
     }
 
-    @property()
-    set test ( value: boolean )
-    {
-        this.getY();
-    }
-    get test ()
-    {
-        return false;
-    }
-    public getY (): number
-    {
-        //trả về độ lệch giữa stable point và floating node
-        return this.node.getWorldPosition().y;
-    }
+    //#endregion
 
-    
+    //#region ApplyArchimedesForce
     public applyArchimedesForce (): void
     {
         const waterLevel = GameConfig.WATER_LEVEL;
@@ -140,10 +141,20 @@ export class StablePoint extends Component
         this.floatingItem.addForce( this.node.getWorldPosition(), buoyantForce );
     }
 
+    //#endregion
+
+    //#region ApplyGravity
     private applyGravity (): void
     {
         const gravityForce = new Vec3( 0, - GameConfig.GRAVITY_MULTIPLIER, 0 );
         this.floatingItem.addForce( this.node.getWorldPosition(), gravityForce );
+    }
+    //#endregion
+
+    public getY (): number
+    {
+        //trả về độ lệch giữa stable point và floating node
+        return this.node.getWorldPosition().y;
     }
 }
 
