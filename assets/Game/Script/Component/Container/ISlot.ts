@@ -1,5 +1,6 @@
 import { _decorator, Component, EventTarget, Node } from 'cc';
-import { Item } from './Item';
+import { Item } from '../Item';
+
 const { ccclass, property } = _decorator;
 
 export interface ISlot

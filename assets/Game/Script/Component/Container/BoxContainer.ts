@@ -1,12 +1,10 @@
 import { _decorator, Component, instantiate, Node, Prefab } from 'cc';
 import { ContainSlot } from './ContainSlot';
 import { BoxSlot } from './BoxSlot';
-import { Box } from './Box';
-import { GameConfig } from '../Core/GameConfig';
-import { tweenUtils } from '../Utils/TweenUtils';
-import { EventListener } from '../Utils/EventListener';
-import { GameEvent } from '../Utils/GameEvent';
 import { ShelfContainer } from './ShelfContainer';
+import { Box } from '../Box';
+import { tweenUtils } from '../../Utils/TweenUtils';
+import { GameConfig } from '../../Core/GameConfig';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'BoxContainer' )

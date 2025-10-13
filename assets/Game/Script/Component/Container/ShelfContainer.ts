@@ -1,8 +1,7 @@
 import { _decorator, Component, Node } from 'cc';
 import { ShelfSlot } from './ShelfSlot';
-import { BoxContainer } from './BoxContainer';
-import { Box } from './Box';
-import { GameConfig } from '../Core/GameConfig';
+import { Box } from '../Box';
+import { GameConfig } from '../../Core/GameConfig';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'ShelfContainer' )

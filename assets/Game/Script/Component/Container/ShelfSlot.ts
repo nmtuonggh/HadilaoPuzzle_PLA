@@ -1,8 +1,7 @@
 import { _decorator, Component, easing, Node, tween, Vec3 } from 'cc';
+import { parallel, tweenUtils } from '../../Utils/TweenUtils';
 import { ISlot } from './ISlot';
-import { Item } from './Item';
-import { parallel, tweenUtils } from '../Utils/TweenUtils';
-import { GameConfig } from '../Core/GameConfig';
+import { Item } from '../Item';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'ShelfSlot' )

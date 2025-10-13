@@ -1,5 +1,5 @@
 import { _decorator, Component, Node, Vec3, BoxCollider } from 'cc';
-import { ShelfSlot } from '../Component/ShelfSlot';
+import { ShelfSlot } from '../Component/Container/ShelfSlot';
 const { ccclass, property, executeInEditMode } = _decorator;
 
 @ccclass('GridHozirontal')

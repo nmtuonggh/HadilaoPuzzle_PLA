@@ -2,7 +2,90 @@
 
 Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại trong file này.
 
-## [Unreleased] - 2025-10-08
+## [Unreleased] - 2025-10-13
+
+### Added
+- Implement Archimedes Force system trong `StablePoint.ts`:
+  - Thêm method `applyArchimedesForce()` để tính toán và áp dụng lực đẩy Archimedes
+  - Thêm property `radius` để định nghĩa bán kính object cho tính toán ngập nước
+  - Logic tính toán submersion ratio dựa trên water level và object dimensions
+  - Tích hợp với physics system thông qua `FloatingItem.addForce()`
+- Implement Gravity system trong `StablePoint.ts`:
+  - Thêm method `applyGravity()` để áp dụng lực trọng trường
+  - Sử dụng `GameConfig.GRAVITY_MULTIPLIER` để điều chỉnh cường độ trọng lực
+  - Tích hợp với physics system thông qua `FloatingItem.addForce()`
+- Implement Physics State Management system trong `StablePoint.ts`:
+  - Thêm enum `EState` với 3 trạng thái: Above, Plane, Below
+  - Thêm property `state` để theo dõi trạng thái object trong nước
+  - Thêm method `handlePhysics()` để quản lý physics loop chính
+  - Thêm method `checkWaterStatus()` để tự động cập nhật trạng thái dựa trên vị trí
+  - Logic switch-case để áp dụng physics effects phù hợp với từng trạng thái
+- Thêm Physics configuration trong `GameConfig.ts`:
+  - Thêm constant `ARCHIMEDES_FORCE_MULTIPLIER` với giá trị mặc định 1.0
+  - Thêm constant `WATER_LEVEL` với giá trị mặc định 0.0
+  - Thêm constant `GRAVITY_MULTIPLIER` với giá trị mặc định 9.81
+  - Tạo section Physics riêng biệt để quản lý các thông số vật lý
+
+### Changed
+- Convert Unity `ApplyBoilingForce()` method sang Cocos Creator trong `StablePoint.ts`:
+  - Chuyển đổi từ Unity C# syntax sang TypeScript
+  - Thay thế `UnityEngine.Random.insideUnitSphere` bằng custom random Vec3 generation
+  - Thay thế `AddForce()` bằng `applyForce()` của RigidBody component
+  - Thêm proper type annotations và null checks
+  - Thêm detailed comments giải thích logic conversion
+- Tích hợp Archimedes Force vào physics loop trong `FloatingItem.ts`:
+  - Thêm `stablePoint.applyArchimedesForce()` vào method `handlePhysics()`
+  - Archimedes force được áp dụng song song với boiling force mỗi frame
+- Convert Unity `AddForce()` method sang Cocos Creator trong `FloatingItem.ts`:
+  - Chuyển đổi từ Unity C# syntax (`public void AddForce`) sang TypeScript (`public addForce`)
+  - Thay thế `Vector3` bằng `Vec3` của Cocos Creator
+  - Thay thế `_rigidbody.AddForceAtPosition()` bằng `_rigidbody.applyForce()`
+  - Thay thế `transform.TransformPoint()` bằng `this.node.getWorldPosition().add()`
+  - Thêm null check cho RigidBody component với warning message
+  - Thêm proper type annotations và return type
+- Convert Unity velocity limiting logic sang Cocos Creator trong `FloatingItem.ts`:
+  - Thay thế `_rigidbody.linearVelocity` bằng `this.rigidbody.getLinearVelocity()`
+  - Thay thế `_rigidbody.linearVelocity =` bằng `this.rigidbody.setLinearVelocity()`
+  - Thay thế `magnitude` bằng `length()` method của Vec3
+  - Thay thế `normalized` bằng `clone().normalize()` để tránh mutate vector gốc
+  - Thêm `maxVelocity` property với default value 10
+  - Sử dụng `multiplyScalar()` thay vì operator overloading
+- Convert Unity angular velocity limiting logic sang Cocos Creator trong `FloatingItem.ts`:
+  - Chuyển đổi từ Unity C# syntax (`private void LimitAngularVelocity`) sang TypeScript (`limitAngularVelocity()`)
+  - Thay thế `_rigidbody.angularVelocity` bằng `this.rigidbody.getAngularVelocity()`
+  - Thay thế `_rigidbody.angularVelocity =` bằng `this.rigidbody.setAngularVelocity()`
+  - Thêm `maxAngularVelocity` property với default value 5
+  - Sử dụng cùng pattern như `limitVelocity()` với Vec3 operations
+
+### Fixed
+- Sửa lỗi duplicate code trong `StablePoint.ts`:
+  - Xóa duplicate method `ApplyGravity()` với C# syntax sai
+  - Thay thế bằng method `applyGravity()` đúng TypeScript syntax
+  - Sử dụng đúng Cocos Creator API với `Vec3` và `FloatingItem.addForce()`
+- Sửa lỗi C# syntax trong physics methods của `StablePoint.ts`:
+  - Convert `HandlePhysic()` từ C# sang TypeScript thành `handlePhysics()`
+  - Convert `CheckWaterStatus()` từ C# sang TypeScript thành `checkWaterStatus()`
+  - Thay thế `ArgumentOutOfRangeException` bằng `Error` của JavaScript
+  - Thay thế `var` bằng `const` và sử dụng proper TypeScript typing
+  - Sửa method naming convention từ PascalCase sang camelCase
+
+## [1.0.2] - 2025-10-10
+
+### Added
+- Implement item spawning system trong `LevelData.ts`:
+  - Thêm logic kiểm tra itemCount phải chia hết cho 3
+  - Thêm logic kiểm tra mỗi loại item phải có số lượng chia hết cho 3
+  - Implement `spawnItems()` method với shuffle algorithm để tạo độ phong phú
+  - Thêm Fisher-Yates shuffle algorithm trong `shuffleArray()` method
+  - Thêm `_spawnedItems` array để quản lý các item đã spawn
+  - Thêm `_spawnOrder` array để giữ thứ tự spawn (sau khi shuffle)
+  - Thêm properties `spawnedItems` và `spawnedItemsCount` để truy cập spawned items
+  - Thêm `clearSpawnedItems()` method để xóa tất cả spawned items
+  - Thêm `getSpawnedItem()` method để lấy item theo index
+  - Thêm `getSpawnOrder()` method để lấy thứ tự spawn
+  - Thêm `getItemsByType()` method để lấy items theo type index
+
+## [1.0.1] - 2025-10-08
 
 ### Added
 - Tạo Trail3D component hoàn chỉnh trong `Trail3D.ts`:

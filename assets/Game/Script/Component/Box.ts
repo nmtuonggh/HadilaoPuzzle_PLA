@@ -1,10 +1,9 @@
 import { _decorator, Component, log, Node, Vec3 } from 'cc';
-import { BoxSlot } from './BoxSlot';
 import { parallel, tweenUtils } from '../Utils/TweenUtils';
-import { EventListener } from '../Utils/EventListener';
-import { GameEvent } from '../Utils/GameEvent';
-import { ContainSlot } from './ContainSlot';
-import { BoxContainer } from './BoxContainer';
+import { BoxSlot } from './Container/BoxSlot';
+import { ContainSlot } from './Container/ContainSlot';
+import { BoxContainer } from './Container/BoxContainer';
+
 const { ccclass, property } = _decorator;
 
 @ccclass( 'Box' )

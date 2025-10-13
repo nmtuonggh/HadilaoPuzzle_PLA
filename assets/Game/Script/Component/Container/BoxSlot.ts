@@ -1,12 +1,8 @@
 import { _decorator, Component, easing, Node, tween, Vec3 } from 'cc';
 import { ISlot } from './ISlot';
-import { Item } from './Item';
-import { parallel, tweenUtils } from '../Utils/TweenUtils';
-import { GameConfig } from '../Core/GameConfig';
-import { BoxContainer } from './BoxContainer';
-import { EventListener } from '../Utils/EventListener';
-import { GameEvent } from '../Utils/GameEvent';
-import { Box } from './Box';
+import { Item } from '../Item';
+import { Box } from '../Box';
+import { parallel, tweenUtils } from '../../Utils/TweenUtils';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'BoxSlot' )

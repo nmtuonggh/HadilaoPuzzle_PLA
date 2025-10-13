@@ -1,8 +1,16 @@
-import { _decorator, Component, MeshRenderer, Node, Material } from 'cc';
-import { BoxContainer } from './BoxContainer';
-import { ShelfContainer } from './ShelfContainer';
+import { _decorator, Component, MeshRenderer, Node, Material, Enum, Collider } from 'cc';
+import { BoxContainer } from './Container/BoxContainer';
+import { ShelfContainer } from './Container/ShelfContainer';
 import { GameConfig } from '../Core/GameConfig';
+import { FloatingItem } from './ItemState/FloatingItem';
 const { ccclass, property } = _decorator;
+
+enum ItemState
+{
+    Sinking = 1,  // Chìm
+    Floating = 2,  // Trên mặt nước (surface)
+}
+Enum( ItemState );
 
 @ccclass( 'Item' )
 export class Item extends Component
@@ -10,6 +18,11 @@ export class Item extends Component
     //#region Field
     @property()
     private id: number = 0;
+    @property()
+    private state: ItemState = ItemState.Sinking;
+
+
+    private floatingItem: FloatingItem;
     //#endregion
 
     //#region Property
@@ -20,6 +33,16 @@ export class Item extends Component
     //#endregion
 
     //#region Method
+
+    protected onLoad (): void
+    {
+        this.floatingItem = this.node.getComponent( FloatingItem );
+    }
+
+    protected start (): void
+    {
+        this.switchState( ItemState.Floating );
+    }
     public setMaterial ( material: Material ): void
     {
         let meshRenderers = this.node.getComponentsInChildren( MeshRenderer );
@@ -51,6 +74,43 @@ export class Item extends Component
                 return;
             }
         }
+    }
+
+    public switchState ( state: ItemState ): void
+    {
+        this.state = state;
+
+        switch ( this.state )
+        {
+            case ItemState.Sinking:
+                this.floatingItem.RigidBody.isKinematic = true;
+                this.setColliderState( false );
+                this.floatingItem.enabled = false;
+                break;
+            case ItemState.Floating:
+                this.floatingItem.RigidBody.isDynamic = true;
+                this.floatingItem.RigidBody.mass = GameConfig.MASS;
+                this.floatingItem.RigidBody.linearDamping = GameConfig.LINEAR_DAMPING;
+                this.floatingItem.RigidBody.angularDamping = GameConfig.ANGULAR_DAMPING;
+                this.floatingItem.RigidBody.useGravity = false;
+                this.floatingItem.RigidBody.linearFactor = GameConfig.LINEAR_FACTOR;
+                this.floatingItem.RigidBody.angularFactor = GameConfig.ANGULAR_FACTOR;
+
+                this.setColliderState( true );
+                this.floatingItem.enabled = true;
+
+                break;
+            default:
+                throw new Error( 'Invalid ItemState value' );
+        }
+    }
+
+    setColliderState ( state: boolean ): void
+    {
+        this.node.getComponentsInChildren( Collider ).forEach( ( collider ) =>
+        {
+            collider.enabled = state;
+        } )
     }
     //#endregion
 }

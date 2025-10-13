@@ -1,5 +1,5 @@
 import { _decorator, Component, Node } from 'cc';
-import { Box } from './Box';
+import { Box } from '../Box';
 const { ccclass, property } = _decorator;
 
 @ccclass('ContainSlot')
