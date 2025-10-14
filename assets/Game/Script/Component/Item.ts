@@ -1,14 +1,16 @@
-import { _decorator, Component, MeshRenderer, Node, Material, Enum, Collider } from 'cc';
+import { _decorator, Component, MeshRenderer, Node, Material, Enum, Collider, ERigidBodyType } from 'cc';
 import { BoxContainer } from './Container/BoxContainer';
 import { ShelfContainer } from './Container/ShelfContainer';
 import { GameConfig } from '../Core/GameConfig';
 import { FloatingItem } from './ItemState/FloatingItem';
+import { ItemData } from '../Data/LevelData';
 const { ccclass, property } = _decorator;
 
 enum ItemState
 {
     Sinking = 1,  // Chìm
-    Floating = 2,  // Trên mặt nước (surface)
+    Floating = 2, 
+    None = 5, // Trên mặt nước (surface)
 }
 Enum( ItemState );
 
@@ -40,7 +42,7 @@ export class Item extends Component
 
     protected start (): void
     {
-        this.switchState( ItemState.Floating );
+        //this.switchState( ItemState.Floating );
     }
     //#endregion
 
@@ -79,13 +81,18 @@ export class Item extends Component
 
         switch ( this.state )
         {
+            case ItemState.None:
+                this.floatingItem.RigidBody.type = ERigidBodyType.KINEMATIC;
+                this.setColliderState( false );
+                this.floatingItem.enabled = false;
+                break;
             case ItemState.Sinking:
-                this.floatingItem.RigidBody.isKinematic = true;
+                this.floatingItem.RigidBody.type = ERigidBodyType.KINEMATIC;
                 this.setColliderState( false );
                 this.floatingItem.enabled = false;
                 break;
             case ItemState.Floating:
-                this.floatingItem.RigidBody.isDynamic = true;
+                this.floatingItem.RigidBody.type = ERigidBodyType.DYNAMIC;
                 this.floatingItem.RigidBody.mass = GameConfig.MASS;
                 this.floatingItem.RigidBody.linearDamping = GameConfig.LINEAR_DAMPING;
                 this.floatingItem.RigidBody.angularDamping = GameConfig.ANGULAR_DAMPING;

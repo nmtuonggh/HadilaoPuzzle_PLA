@@ -6,7 +6,7 @@ const { ccclass, property } = _decorator;
 export class Pot extends Component
 {
     //#region Field
-    @property([LinePoint])
+    @property( [ LinePoint ] )
     private linePoints: LinePoint[] = [];
     //#endregion
 
@@ -18,7 +18,7 @@ export class Pot extends Component
     //#endregion
 
     //#region Method
-    
+
     //#endregion
 }
 

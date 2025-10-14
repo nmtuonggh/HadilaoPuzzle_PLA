@@ -29,6 +29,8 @@ export class FloatingItem extends Component
         {
             this.stablePoints.push( stablePoint );
         } );
+
+        this.rigidbody.allowSleep = false;
     }
 
     update ( delta: number ): void

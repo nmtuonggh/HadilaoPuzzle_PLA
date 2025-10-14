@@ -5,6 +5,38 @@ Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại 
 ## [Unreleased] - 2025-10-13
 
 ### Added
+- Tạo class `ItemData` trong `LevelData.ts`:
+  - Thêm property `prefab` kiểu Prefab để chứa prefab reference
+  - Thêm property `weight` kiểu number để chứa trọng số item (default: 1)
+  - Sử dụng `@ccclass` decorator để tương thích với Cocos Creator Inspector
+- Thêm `itemDataList` array trong `LevelData.ts`:
+  - Property kiểu `ItemData[]` để chứa danh sách item data
+  - Sử dụng `@property([ItemData])` decorator để hiển thị trong Inspector
+  - Cho phép configure item prefabs và weights trực tiếp từ Editor
+- Implement Weight-based Item Distribution System trong `LevelData.ts`:
+  - Thêm method `calculateItemCounts()` để tính số lượng từng item theo weight
+  - Đảm bảo mỗi item có số lượng chia hết cho 3 và totalItem cũng chia hết cho 3
+  - Logic phân phối items còn lại cho item có weight cao nhất
+  - Thêm method `generateSpawnOrder()` để tạo danh sách spawn đã xáo trộn
+  - Implement Fisher-Yates shuffle algorithm trong `shuffleArray()`
+  - Thêm các getter methods: `getSpawnOrder()`, `getItemCounts()`, `regenerateSpawnOrder()`
+- Implement Item Pool System trong `ItemFactory.ts`:
+  - Tạo 2D array `_itemPool` để quản lý pool cho từng loại item
+  - Thêm method `initializePool()` để khởi tạo pool dựa trên LevelData
+  - Pre-instantiate tất cả items theo số lượng đã tính và set inactive
+  - Tích hợp với LevelData để lấy spawn order và item counts
+- Implement Sequential Spawn System trong `ItemFactory.ts`:
+  - Thêm method `spawnNextItem()` để spawn item theo thứ tự đã xáo trộn
+  - Thêm method `spawnMultipleItems()` để spawn nhiều items cùng lúc
+  - Thêm method `getItemFromPool()` để lấy item inactive từ pool
+  - Auto-increment spawn index và clear items khỏi available list
+  - Thêm method `returnItemToPool()` để trả item về pool (deactivate)
+- Thêm Pool Management System trong `ItemFactory.ts`:
+  - Thêm method `clearPool()` để destroy tất cả items trong pool
+  - Thêm method `resetSpawnIndex()` để reset và spawn lại từ đầu
+  - Thêm method `getSpawnInfo()` để lấy thông tin trạng thái spawn
+  - Thêm method `hasItemsToSpawn()` để kiểm tra còn items để spawn không
+  - Auto cleanup trong `onDestroy()` lifecycle
 - Implement Archimedes Force system trong `StablePoint.ts`:
   - Thêm method `applyArchimedesForce()` để tính toán và áp dụng lực đẩy Archimedes
   - Thêm property `radius` để định nghĩa bán kính object cho tính toán ngập nước
