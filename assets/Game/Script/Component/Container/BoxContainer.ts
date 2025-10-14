@@ -55,11 +55,13 @@ export class BoxContainer extends Component
 
     protected start (): void
     {
-        this.initContainSlot();
     }
     //#endregion
 
     //#region Method
+    //#region Public Method
+
+    //#region FindSlotForItem
     /**
      * Tìm BoxSlot trống đầu tiên trong Box có ID trùng với itemId
      * @param itemId ID của item cần tìm slot
@@ -114,12 +116,14 @@ export class BoxContainer extends Component
     {
         const boxNode = instantiate( this.boxPrefab );
         const box = boxNode.getComponent( Box );
-        box.Id = 1;
+        box.Id = 0;
         boxNode.setParent( this.spawnPosition );
         boxNode.setPosition( 0, 0, 0 );
 
         let containSlot = this.findContainSlotForBox();
         this.updateQueueContainSlot( containSlot );
+        box.ContainSlot = containSlot;
+
         let tween = tweenUtils( boxNode )
             .to
             ( GameConfig.NEW_BOX_ANIM_IN_DURATION,
@@ -130,10 +134,11 @@ export class BoxContainer extends Component
         {
             boxNode.setParent( containSlot.node, true );
             containSlot.Box = box;
-            ShelfContainer.Instance.onNewBoxArrive(box);
+            ShelfContainer.Instance.onNewBoxArrive( box );
         } )
     }
 
+    //#region InitContainSlot
     initContainSlot (): void
     {
         this.containSlots = [];
@@ -143,6 +148,20 @@ export class BoxContainer extends Component
         } );
     }
 
+    //#endregion
+
+    //#region InitBox
+    initBox (): void
+    {
+        this.initContainSlot();
+        this.containSlots.forEach( ( containSlot ) =>
+        {
+            this.createBox();
+        } );
+    }
+    //#endregion
+
+    //#region UpdateQueueContainSlot
     updateQueueContainSlot ( containSlot: ContainSlot ): void
     {
         //loại bỏ containSlot khỏi containSlots

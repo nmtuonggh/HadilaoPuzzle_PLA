@@ -33,6 +33,16 @@ export class Box extends Component
     {
         return this.slots;
     }
+
+    public get ContainSlot (): ContainSlot
+    {
+        return this.containSlot;
+    }
+
+    public set ContainSlot ( containSlot: ContainSlot )
+    {
+        this.containSlot = containSlot;
+    }
     //#endregion
 
     //#region Method

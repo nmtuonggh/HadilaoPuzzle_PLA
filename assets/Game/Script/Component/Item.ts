@@ -10,6 +10,7 @@ enum ItemState
 {
     Sinking = 1,  // Chìm
     Floating = 2, 
+    Moveving = 3,
     None = 5, // Trên mặt nước (surface)
 }
 Enum( ItemState );
@@ -52,6 +53,8 @@ export class Item extends Component
     public onPick (): void
     {
         // Thử tìm BoxSlot phù hợp trong BoxContainer
+        this.switchState( ItemState.Moveving );
+
         const boxContainer = BoxContainer.Instance;
         const availableBoxSlot = boxContainer.findSlotForItem( this.id );
         if ( availableBoxSlot )
@@ -99,10 +102,13 @@ export class Item extends Component
                 this.floatingItem.RigidBody.useGravity = false;
                 this.floatingItem.RigidBody.linearFactor = GameConfig.LINEAR_FACTOR;
                 this.floatingItem.RigidBody.angularFactor = GameConfig.ANGULAR_FACTOR;
-
                 this.setColliderState( true );
                 this.floatingItem.enabled = true;
-
+                break;
+            case ItemState.Moveving:
+                if ( this.floatingItem.RigidBody ) this.floatingItem.RigidBody.destroy();
+                if ( this.floatingItem ) this.floatingItem.destroy();
+                this.setColliderState( false );
                 break;
             default:
                 throw new Error( 'Invalid ItemState value' );

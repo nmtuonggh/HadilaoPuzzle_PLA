@@ -3,18 +3,21 @@ import { Pot } from '../Component/Pot/Pot';
 import { ItemFactory } from './ItemFactory';
 import { LevelData } from '../Data/LevelData';
 import { Item } from '../Component/Item';
+import { BoxContainer } from '../Component/Container/BoxContainer';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'LevelController' )
 export class LevelController extends Component
 {
     //#region Fields
-    @property( LevelData )
+    @property( { type: LevelData, group: { name: 'Reference', id: '1' } } )
     levelData: LevelData = null;
-    @property( ItemFactory )
+    @property( { type: ItemFactory, group: { name: 'Reference', id: '1' } } )
     itemFactory: ItemFactory = null;
-    @property( Pot )
+    @property( { type: Pot, group: { name: 'Reference', id: '1' } } )
     pot: Pot = null;
+    @property( { type: BoxContainer, group: { name: 'Reference', id: '1' } } )
+    boxContainer: BoxContainer = null;
 
     //#endregion
 
@@ -27,6 +30,10 @@ export class LevelController extends Component
 
     initLevel (): void
     {
+        //init Component Core
+        this.boxContainer.initBox();
+
+
         this.itemFactory.initializePool();
         this.spawnItem();
     }
