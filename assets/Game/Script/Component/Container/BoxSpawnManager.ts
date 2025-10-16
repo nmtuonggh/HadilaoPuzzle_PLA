@@ -142,7 +142,7 @@ export class BoxSpawnManager extends Component
         return this.itemFactory.getXItemsNext( count );
     }
 
-   
+
     //#endregion
 
     //#region GetFirstItems
@@ -155,7 +155,7 @@ export class BoxSpawnManager extends Component
     {
         if ( count <= 0 )
         {
-            console.warn( `BoxSpawnManager.getFirstItems: count phải > 0, nhận được: ${count}` );
+            console.warn( `BoxSpawnManager.getFirstItems: count phải > 0, nhận được: ${ count }` );
             return [];
         }
 
@@ -175,7 +175,7 @@ export class BoxSpawnManager extends Component
     public getMostFrequentColorsInFirstItems ( count: number, topCount: number = 3 ): { itemId: number, frequency: number, percentage: number }[]
     {
         const firstItems = this.getFirstItems( count );
-        
+
         if ( firstItems.length === 0 )
         {
             console.warn( 'BoxSpawnManager.getMostFrequentColorsInFirstItems: Không có items để phân tích' );
@@ -184,7 +184,7 @@ export class BoxSpawnManager extends Component
 
         // Đếm tần suất xuất hiện của từng màu (item type)
         const colorFrequency = new Map<number, number>();
-        
+
         for ( const itemId of firstItems )
         {
             const currentCount = colorFrequency.get( itemId ) || 0;
@@ -208,6 +208,10 @@ export class BoxSpawnManager extends Component
 
     public randomBox (): number
     {
+        if ( this.boxSpawnList.length === 0 )
+        {
+            return -10;
+        }
         const randomIndex = Math.floor( Math.random() * this.boxSpawnList.length );
         return this.boxSpawnList[ randomIndex ];
     }

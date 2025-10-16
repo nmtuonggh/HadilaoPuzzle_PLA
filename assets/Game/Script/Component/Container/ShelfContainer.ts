@@ -2,6 +2,7 @@ import { _decorator, Component, Node } from 'cc';
 import { ShelfSlot } from './ShelfSlot';
 import { Box } from '../Box';
 import { GameConfig } from '../../Core/GameConfig';
+import { BoxContainer } from './BoxContainer';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'ShelfContainer' )
@@ -82,17 +83,13 @@ export class ShelfContainer extends Component
             if ( !shelfSlot.linkItem ) continue;
             if ( shelfSlot.linkItem.Id === box.Id )
             {
-                for ( const boxSlot of box.Slots )
+                const boxContainer = BoxContainer.Instance;
+                const availableBoxSlot = boxContainer.findSlotForItem( shelfSlot.linkItem.Id );
+                if ( availableBoxSlot )
                 {
-                    // Kiểm tra nếu boxSlot chưa có linkItem
-                    if ( !boxSlot.linkItem )
-                    {
-                        boxSlot.addItem( shelfSlot.linkItem, GameConfig.ITEM_MOVE_SHELF_TO_BOX_HEIGHT, 1 );
-                        shelfSlot.linkItem = null;
-                        return;
-                    }
+                    availableBoxSlot.addItem( shelfSlot.linkItem, GameConfig.ITEM_MOVE_SHELF_TO_BOX_HEIGHT, 1 );
+                    shelfSlot.linkItem = null;
                 }
-                return;
             }
         }
     }

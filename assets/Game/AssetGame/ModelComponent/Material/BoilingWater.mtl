@@ -27,17 +27,17 @@
     {
       "colorWater": {
         "__type__": "cc.Color",
-        "r": 238,
-        "g": 193,
-        "b": 163,
+        "r": 255,
+        "g": 255,
+        "b": 255,
         "a": 159
       },
-      "depth": 0.35,
+      "depth": 0,
       "colorDepth": {
         "__type__": "cc.Color",
-        "r": 112,
-        "g": 11,
-        "b": 0,
+        "r": 109,
+        "g": 15,
+        "b": 4,
         "a": 255
       },
       "transparency": 0.85,
@@ -72,9 +72,9 @@
       "burstIntensity": 0.67,
       "hotSpotColor": {
         "__type__": "cc.Color",
-        "r": 250,
-        "g": 250,
-        "b": 250,
+        "r": 255,
+        "g": 255,
+        "b": 255,
         "a": 255
       },
       "oilSpeed": 1.4

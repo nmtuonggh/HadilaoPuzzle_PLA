@@ -117,6 +117,11 @@ export class BoxContainer extends Component
     {
         containSlot.Box = null;
         let id = this.boxSpawnManager.randomBox();
+        if ( id === -10 )
+        {
+            console.error( 'BoxContainer.onBoxComplete: Không có box để tạo' );
+            return;
+        }
         this.createBox( id );
     }
 
@@ -163,10 +168,17 @@ export class BoxContainer extends Component
             if ( itemData.id === itemId )
             {
                 model = instantiate( itemData.prefab );
-                //model.getComponent( Item ).switchState( 5 );
             }
         } )
-        return model.children[ 0 ];
+        if ( model )
+        {
+            return model.children[ 0 ];
+        }
+        else
+        {
+            console.error( `Model not found for item ID: ${ itemId }` );
+            return null;
+        }
     }
 
     //#region InitContainSlot
