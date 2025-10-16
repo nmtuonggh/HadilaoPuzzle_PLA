@@ -30,7 +30,7 @@
         "r": 238,
         "g": 193,
         "b": 163,
-        "a": 255
+        "a": 159
       },
       "depth": 0.35,
       "colorDepth": {
@@ -40,8 +40,8 @@
         "b": 0,
         "a": 255
       },
-      "transparency": 0.93,
-      "foamWidth": 14.48,
+      "transparency": 0.85,
+      "foamWidth": 14.65,
       "foamEdge": 10,
       "noiseTex": {
         "__uuid__": "4833a49d-3074-428b-9f86-bfd338a868d1@6c48a",
@@ -61,8 +61,8 @@
       "glowColor": {
         "__type__": "cc.Color",
         "r": 255,
-        "g": 247,
-        "b": 153,
+        "g": 235,
+        "b": 0,
         "a": 255
       },
       "glowNoiseScale": 3,
@@ -70,6 +70,13 @@
       "radialSpeed": 0.2,
       "centerDimming": 0,
       "burstIntensity": 0.67,
+      "hotSpotColor": {
+        "__type__": "cc.Color",
+        "r": 250,
+        "g": 250,
+        "b": 250,
+        "a": 255
+      },
       "oilSpeed": 1.4
     }
   ]

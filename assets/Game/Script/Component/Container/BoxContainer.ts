@@ -1,10 +1,13 @@
-import { _decorator, Component, instantiate, Node, Prefab } from 'cc';
+import { _decorator, Component, instantiate, Node, Prefab, Vec3 } from 'cc';
 import { ContainSlot } from './ContainSlot';
 import { BoxSlot } from './BoxSlot';
 import { ShelfContainer } from './ShelfContainer';
 import { Box } from '../Box';
 import { tweenUtils } from '../../Utils/TweenUtils';
 import { GameConfig } from '../../Core/GameConfig';
+import { BoxSpawnManager } from './BoxSpawnManager';
+import { LevelData } from '../../Data/LevelData';
+import { Item } from '../Item';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'BoxContainer' )
@@ -22,10 +25,15 @@ export class BoxContainer extends Component
     //#region Field
     @property( [ ContainSlot ] )
     private containSlots: ContainSlot[] = [];
+    @property( BoxSpawnManager )
+    private boxSpawnManager: BoxSpawnManager = null!;
     @property( Prefab )
     private boxPrefab: Prefab | null = null;
     @property( Node )
     private spawnPosition: Node | null = null;
+
+    @property( LevelData )
+    private levelData: LevelData = null!;
     //#endregion
 
     //#region Property
@@ -108,18 +116,26 @@ export class BoxContainer extends Component
     public onBoxComplete ( containSlot: ContainSlot ): void
     {
         containSlot.Box = null;
-        this.createBox();
+        let id = this.boxSpawnManager.randomBox();
+        this.createBox( id );
     }
 
     //#region Create Box
-    createBox (): void
+    createBox ( id: number ): void
     {
         const boxNode = instantiate( this.boxPrefab );
         const box = boxNode.getComponent( Box );
-        box.Id = 0;
+
+        box.Id = id;
+        let model = this.findModelForTaget( id );
+        model.setParent( boxNode.getComponent( Box ).modelNode );
+        model.setPosition( 0, 0, 0 );
+        model.setScale( 0.5, 0.5, 0.5 );
+        model.eulerAngles = new Vec3( 90, 90, 90 );
         boxNode.setParent( this.spawnPosition );
         boxNode.setPosition( 0, 0, 0 );
 
+        this.boxSpawnManager.removeFirstBoxData( box.Id );
         let containSlot = this.findContainSlotForBox();
         this.updateQueueContainSlot( containSlot );
         box.ContainSlot = containSlot;
@@ -138,6 +154,20 @@ export class BoxContainer extends Component
         } )
     }
 
+    findModelForTaget ( itemId: number ): Node
+    {
+        let model;
+        this.levelData.itemDataList.forEach( ( itemData ) =>
+        {
+            if ( itemData.id === itemId )
+            {
+                model = instantiate( itemData.prefab );
+                //model.getComponent( Item ).switchState( 5 );
+            }
+        } )
+        return model.children[ 0 ];
+    }
+
     //#region InitContainSlot
     initContainSlot (): void
     {
@@ -154,10 +184,11 @@ export class BoxContainer extends Component
     initBox (): void
     {
         this.initContainSlot();
-        this.containSlots.forEach( ( containSlot ) =>
+        for ( let i = 0; i < this.containSlots.length; i++ )
         {
-            this.createBox();
-        } );
+            let id = this.boxSpawnManager.randomBox();
+            this.createBox( id );
+        }
     }
     //#endregion
 

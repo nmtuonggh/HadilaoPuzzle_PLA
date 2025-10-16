@@ -2,7 +2,66 @@
 
 Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại trong file này.
 
-## [Unreleased] - 2025-10-13
+## [Unreleased] - 2025-10-15
+
+### Added
+- Implement ToolPot Circular Arrangement System trong `ToolPot.ts`:
+  - Thêm property `radius` để định nghĩa bán kính hình tròn sắp xếp node con (default: 100)
+  - Thêm property `autoArrangeOnStart` để tự động sắp xếp khi component start
+  - Thêm method `arrangeChildrenInCircle()` để sắp xếp các node con active thành hình tròn
+  - Thêm method `getActiveChildren()` để lọc ra các node con đang active
+  - Logic tính toán vị trí: sử dụng Math.cos() và Math.sin() với angleStep = 2π/nodeCount
+  - Chỉ thay đổi tọa độ X và Z, giữ nguyên Y coordinate của từng node con
+  - **Logic rotation**: Tự động xoay các node con để trục Z hướng vào tâm đường tròn
+  - Sử dụng Math.atan2() để tính góc Y rotation chính xác cho từng node con
+  - Giữ nguyên X và Z rotation hiện tại, chỉ cập nhật Y rotation
+  - Thêm method `updateRadius()` để cập nhật bán kính và sắp xếp lại
+  - Thêm method `testArrangement()` để debug và verify logic hoạt động
+  - Tự động console.log thông tin số lượng node được sắp xếp và bán kính sử dụng
+  - Hỗ trợ customRadius parameter trong `arrangeChildrenInCircle()` để override radius tạm thời
+- Implement Item Frequency Analysis System trong `BoxSpawnManager.ts`:
+  - Thêm method `getMostFrequentItemInNext()` để tìm item id xuất hiện nhiều nhất trong x item tiếp theo
+  - Thêm method `getItemFrequencyInNext()` để lấy thống kê tần suất của tất cả item types
+  - Thêm method `testMostFrequentItem()` để debug và verify logic hoạt động
+  - Sử dụng Map<number, number> để đếm tần suất xuất hiện hiệu quả
+  - Return object với itemId và frequency để dễ dàng sử dụng trong game logic
+- Implement Complete Box Spawn System trong `BoxSpawnManager.ts`:
+  - Tạo `BoxData` interface với `itemTypeIndex`, `boxCount`, `totalItems`
+  - Thêm method `calculateBoxCounts()` để tính số box từ itemCounts (3 item = 1 box)
+  - Thêm method `generateBoxList()` để tạo danh sách box theo item type index
+  - Thêm method `generateShuffledBoxList()` để tạo danh sách box đã xáo trộn
+  - Tích hợp với `ItemFactory` và `LevelData` để lấy spawn order và item counts
+  - Properties: `itemFactory`, `levelData`, `boxDataList`, `totalBoxCount`
+  - Method `initializeBoxData()` để khởi tạo box configuration
+- Implement Item Prediction System trong `ItemFactory.ts`:
+  - Thêm getter `CurrentSpawnIndex` để access current spawn position
+  - Thêm method `getNextItems()` để lấy x items tiếp theo sẽ được spawn
+  - Thêm method `getItemAtPosition()` để lấy item type tại vị trí cụ thể
+  - Thêm method `getSpawnOrder()` để lấy toàn bộ spawn order (copy)
+  - Thêm method `previewNextItems()` để preview chi tiết items với metadata
+  - Thêm method `logNextItems()` để debug và log thông tin items tiếp theo
+- Implement Simple Item Reading System trong `BoxSpawnManager.ts`:
+  - Thêm method `getNextItems()` để lấy x items tiếp theo (read-only)
+  - Thêm method `getCompletableBoxes()` để lấy danh sách boxes có thể hoàn thành
+  - Đơn giản hóa API chỉ trả về thông tin items, không có analysis phức tạp
+- Tích hợp BoxSpawnManager vào `LevelController.ts`:
+  - Thêm property `boxSpawnManager` với reference đến BoxSpawnManager
+  - Gọi `boxSpawnManager.initializeBoxData()` trong `start()` lifecycle
+- Thêm method `getFirstItems()` trong `BoxSpawnManager.ts`:
+  - Lấy id của x item đầu tiên trong currentItemData
+  - Validation input count phải > 0
+  - Handle edge case khi currentItemData rỗng
+  - Return array chứa id của x item đầu tiên với Math.min() để tránh out of bounds
+  - Thêm console.log để debug và tracking
+- Thêm method `getMostFrequentColorsInFirstItems()` trong `BoxSpawnManager.ts`:
+  - Tính x màu (item type) xuất hiện nhiều nhất trong x item đầu tiên
+  - Sử dụng Map<number, number> để đếm tần suất xuất hiện hiệu quả
+  - Return array với itemId, frequency và percentage được sắp xếp theo tần suất giảm dần
+  - Parameter topCount để giới hạn số lượng màu top cần lấy (default: 3)
+  - Tích hợp với getFirstItems() để lấy dữ liệu phân tích
+  - Thêm console.log để debug và tracking kết quả phân tích
+
+## [1.0.3] - 2025-10-13
 
 ### Added
 - Tạo class `ItemData` trong `LevelData.ts`:

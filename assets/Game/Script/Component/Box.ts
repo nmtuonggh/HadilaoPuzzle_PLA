@@ -16,6 +16,8 @@ export class Box extends Component
     private id: number = 0;
     @property( ContainSlot )
     private containSlot: ContainSlot | null = null;
+    @property(Node)
+    modelNode: Node | null = null;
 
     //#endregion
 

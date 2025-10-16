@@ -1,15 +1,16 @@
-import { _decorator, Component, MeshRenderer, Node, Material, Enum, Collider, ERigidBodyType } from 'cc';
+import { _decorator, Component, MeshRenderer, Node, Material, Enum, Collider, ERigidBodyType, BoxCollider, SphereCollider, CylinderCollider, log } from 'cc';
 import { BoxContainer } from './Container/BoxContainer';
 import { ShelfContainer } from './Container/ShelfContainer';
 import { GameConfig } from '../Core/GameConfig';
 import { FloatingItem } from './ItemState/FloatingItem';
-import { ItemData } from '../Data/LevelData';
+import { LinePoint } from './Pot/LinePoint';
+import { LevelController } from '../Core/LevelController';
 const { ccclass, property } = _decorator;
 
-enum ItemState
+export enum ItemState
 {
     Sinking = 1,  // Chìm
-    Floating = 2, 
+    Floating = 2,
     Moveving = 3,
     None = 5, // Trên mặt nước (surface)
 }
@@ -21,9 +22,10 @@ export class Item extends Component
     //#region Field
     @property()
     private id: number = 0;
-    @property()
+    @property( { type: Enum( ItemState ) } )
     private state: ItemState = ItemState.Sinking;
 
+    public linePost: LinePoint | null = null;
 
     private floatingItem: FloatingItem;
     //#endregion
@@ -32,6 +34,10 @@ export class Item extends Component
     public get Id ()
     {
         return this.id;
+    }
+    public set Id ( value: number )
+    {
+        this.id = value;
     }
     //#endregion
 
@@ -53,13 +59,15 @@ export class Item extends Component
     public onPick (): void
     {
         // Thử tìm BoxSlot phù hợp trong BoxContainer
-        this.switchState( ItemState.Moveving );
 
         const boxContainer = BoxContainer.Instance;
         const availableBoxSlot = boxContainer.findSlotForItem( this.id );
         if ( availableBoxSlot )
         {
             availableBoxSlot.addItem( this, GameConfig.ITEM_MOVE_HEIGHT, GameConfig.ItemMovingScaleMulti );
+            this.switchState( ItemState.Moveving );
+            this.linePost.onPickItem( this.node );
+            LevelController.Instance.spawnNewItem();
             return;
         }
 
@@ -71,9 +79,14 @@ export class Item extends Component
             if ( availableShelfSlot )
             {
                 availableShelfSlot.addItem( this, GameConfig.ITEM_MOVE_HEIGHT, GameConfig.ItemMovingScaleMulti );
+                this.switchState( ItemState.Moveving );
+                this.linePost.onPickItem( this.node );
+                LevelController.Instance.spawnNewItem();
                 return;
             }
         }
+
+
     }
     //#endregion
 
@@ -104,11 +117,13 @@ export class Item extends Component
                 this.floatingItem.RigidBody.angularFactor = GameConfig.ANGULAR_FACTOR;
                 this.setColliderState( true );
                 this.floatingItem.enabled = true;
+                console.log( this.node.name + "Switch to Floating" );
                 break;
             case ItemState.Moveving:
                 if ( this.floatingItem.RigidBody ) this.floatingItem.RigidBody.destroy();
                 if ( this.floatingItem ) this.floatingItem.destroy();
                 this.setColliderState( false );
+                console.log( this.node.name + "Switch to Moveving" );
                 break;
             default:
                 throw new Error( 'Invalid ItemState value' );
@@ -118,7 +133,15 @@ export class Item extends Component
 
     setColliderState ( state: boolean ): void
     {
-        this.node.getComponentsInChildren( Collider ).forEach( ( collider ) =>
+        this.node.getComponents( BoxCollider ).forEach( ( collider ) =>
+        {
+            collider.enabled = state;
+        } )
+        this.node.getComponents( SphereCollider ).forEach( ( collider ) =>
+        {
+            collider.enabled = state;
+        } )
+        this.node.getComponents( CylinderCollider ).forEach( ( collider ) =>
         {
             collider.enabled = state;
         } )
@@ -131,6 +154,34 @@ export class Item extends Component
         {
             meshRenderer.material = material;
         }
+    }
+
+    removeCollider: boolean = false;
+    get RemoveCollider (): boolean
+    {
+        return false;
+    }
+    @property()
+    set RemoveCollider ( value: boolean )
+    {
+        this.removeAllCollider();
+        this.removeCollider = false;
+    }
+
+    removeAllCollider (): void
+    {
+        this.node.getComponents( BoxCollider ).forEach( ( collider ) =>
+        {
+            collider.destroy();
+        } )
+        this.node.getComponents( SphereCollider ).forEach( ( collider ) =>
+        {
+            collider.destroy();
+        } )
+        this.node.getComponents( CylinderCollider ).forEach( ( collider ) =>
+        {
+            collider.destroy();
+        } )
     }
     //#endregion
 }

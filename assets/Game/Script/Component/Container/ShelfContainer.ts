@@ -88,6 +88,7 @@ export class ShelfContainer extends Component
                     if ( !boxSlot.linkItem )
                     {
                         boxSlot.addItem( shelfSlot.linkItem, GameConfig.ITEM_MOVE_SHELF_TO_BOX_HEIGHT, 1 );
+                        shelfSlot.linkItem = null;
                         return;
                     }
                 }

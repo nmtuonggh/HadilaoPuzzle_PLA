@@ -9,6 +9,9 @@ export class ItemData
 
     @property()
     public weight: number = 1;
+
+    @property()
+    public id: number = 0;
 }
 
 @ccclass( 'LevelData' )

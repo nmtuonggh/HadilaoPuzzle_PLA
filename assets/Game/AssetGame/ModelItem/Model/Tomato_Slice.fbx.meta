@@ -1,0 +1,146 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c",
+  "files": [],
+  "subMetas": {
+    "a62fe": {
+      "importer": "gltf-mesh",
+      "uuid": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@a62fe",
+      "displayName": "",
+      "id": "a62fe",
+      "name": "Scene.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 188
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "fd73d": {
+      "importer": "gltf-embeded-image",
+      "uuid": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@fd73d",
+      "displayName": "",
+      "id": "fd73d",
+      "name": "DiffuseColor_Texture.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": true,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "4f17a": {
+      "importer": "texture",
+      "uuid": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@4f17a",
+      "displayName": "",
+      "id": "4f17a",
+      "name": "DiffuseColor_Texture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@fd73d"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "2d165": {
+      "importer": "gltf-material",
+      "uuid": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@2d165",
+      "displayName": "",
+      "id": "2d165",
+      "name": "Tomato_Slice.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7abe3": {
+      "importer": "gltf-scene",
+      "uuid": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@7abe3",
+      "displayName": "",
+      "id": "7abe3",
+      "name": "Tomato_Slice.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "DiffuseColor_Texture",
+        "uri": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@fd73d"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@a62fe"
+      ],
+      "skeletons": [],
+      "textures": [
+        "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@4f17a"
+      ],
+      "materials": [
+        "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@2d165"
+      ],
+      "scenes": [
+        "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@7abe3"
+      ]
+    }
+  }
+}

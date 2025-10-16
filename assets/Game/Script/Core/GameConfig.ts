@@ -19,18 +19,18 @@ export class GameConfig
     //#endregion
 
     //#region Physics
-    public static ARCHIMEDES_FORCE_MULTIPLIER = 1.75;
-    public static WATER_LEVEL = -2;
+    public static ARCHIMEDES_FORCE_MULTIPLIER = 10;
+    public static WATER_LEVEL = -1.9;
     public static GRAVITY_MULTIPLIER = 5;
-    public static MAX_VELOCITY = 0.25;
-    public static MAX_ANGULAR_VELOCITY = 0.5;
-    public static BOILING_FORCE_MULTIPLIER = 10;
+    public static MAX_VELOCITY = 0.1;
+    public static MAX_ANGULAR_VELOCITY = 0.025;
+    public static BOILING_FORCE_MULTIPLIER = 2;
     //#endregion
 
     //#region RigidBodyDynamic
-    public static MASS = 2;
-    public static LINEAR_DAMPING = 0.1;
-    public static ANGULAR_DAMPING = 0.1;
+    public static MASS = 3;
+    public static LINEAR_DAMPING = 0.9;
+    public static ANGULAR_DAMPING = 0.9;
     public static LINEAR_FACTOR = new Vec3( 1, 1, 1 );
     public static ANGULAR_FACTOR = new Vec3( 1, 1, 1 );
     //#endregion

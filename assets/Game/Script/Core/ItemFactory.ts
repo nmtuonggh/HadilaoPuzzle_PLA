@@ -1,5 +1,6 @@
 import { _decorator, Component, Node, Prefab, instantiate, Vec3 } from 'cc';
 import { LevelData } from '../Data/LevelData';
+import { Item } from '../Component/Item';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'ItemFactory' )
@@ -7,19 +8,27 @@ export class ItemFactory extends Component
 {
     @property( Node )
     public spawnParent: Node = null;
-    // @property(Node)
-    // levelDataNode: Node = null;
+    @property( LevelData )
+    private levelData: LevelData = null!;
+
 
     private itemPool: Node[][] = [];
     private spawnOrder: number[] = [];
     private currentSpawnIndex: number = 0;
-    @property( LevelData )
-    private levelData: LevelData = null!;
-
-    protected onLoad (): void
+    
+    get CurrentSpawnIndex(): number
     {
-        //this.levelData = this.levelDataNode.getComponent( LevelData );
+        return this.currentSpawnIndex;
     }
+    get SpawnOrder(): number[]
+    {
+        return this.spawnOrder;
+    }
+    set SpawnOrder(value: number[])
+    {
+        this.spawnOrder = value;
+    }
+
 
     /**
      * Khởi tạo pool items dựa trên LevelData
@@ -27,7 +36,6 @@ export class ItemFactory extends Component
     public initializePool (): void
     {
         // Tạo spawn order từ LevelData
-        //this.levelData = this.levelDataNode.getComponent( LevelData );
         this.clearPool();
 
         this.spawnOrder = this.levelData.generateSpawnOrder();
@@ -45,6 +53,7 @@ export class ItemFactory extends Component
             for ( let j = 0; j < count; j++ )
             {
                 const itemNode = instantiate( itemData.prefab );
+                itemNode.getComponent( Item ).Id = itemData.id;
                 itemNode.active = false;
 
                 if ( this.spawnParent )
@@ -169,6 +178,52 @@ export class ItemFactory extends Component
     public hasItemsToSpawn (): boolean
     {
         return this.currentSpawnIndex < this.spawnOrder.length;
+    }
+
+    /**
+     * Lấy danh sách x item tiếp theo sẽ được spawn
+     * @param count Số lượng item muốn preview (default: 5)
+     * @returns Array các item type index sẽ được spawn tiếp theo
+     */
+    public getXItemsNext ( count: number = 5 ): number[]
+    {
+        const nextItems: number[] = [];
+        const startIndex = this.currentSpawnIndex;
+        const endIndex = Math.min( startIndex + count, this.spawnOrder.length );
+
+        for ( let i = startIndex; i < endIndex; i++ )
+        {
+            nextItems.push( this.spawnOrder[ i ] );
+        }
+
+        return nextItems;
+    }
+    
+
+    /**
+     * Lấy item type tại vị trí cụ thể trong spawn order
+     * @param index Index trong spawn order (relative to current position)
+     * @returns Item type index hoặc -1 nếu out of bounds
+     */
+    public getItemAtPosition ( index: number ): number
+    {
+        const targetIndex = this.currentSpawnIndex + index;
+        
+        if ( targetIndex >= 0 && targetIndex < this.spawnOrder.length )
+        {
+            return this.spawnOrder[ targetIndex ];
+        }
+        
+        return -1; // Out of bounds
+    }
+
+    /**
+     * Lấy toàn bộ spawn order (copy để tránh mutation)
+     * @returns Copy của spawn order array
+     */
+    public getSpawnOrder (): number[]
+    {
+        return [ ...this.spawnOrder ];
     }
 
     onDestroy (): void
