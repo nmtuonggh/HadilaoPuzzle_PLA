@@ -130,8 +130,9 @@ export class BoxContainer extends Component
         let model = this.findModelForTaget( id );
         model.setParent( boxNode.getComponent( Box ).modelNode );
         model.setPosition( 0, 0, 0 );
-        model.setScale( 0.5, 0.5, 0.5 );
-        model.eulerAngles = new Vec3( 90, 90, 90 );
+        let startScale = model.scale;
+        model.setScale( startScale.x * 0.5, startScale.y * 0.5, startScale.z * 0.5 );
+        model.eulerAngles = new Vec3( 90, 0, 90 );
         boxNode.setParent( this.spawnPosition );
         boxNode.setPosition( 0, 0, 0 );
 

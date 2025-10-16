@@ -22,9 +22,9 @@ export class GameConfig
     public static ARCHIMEDES_FORCE_MULTIPLIER = 10;
     public static WATER_LEVEL = -1.9;
     public static GRAVITY_MULTIPLIER = 5;
-    public static MAX_VELOCITY = 0.1;
+    public static MAX_VELOCITY = 1;
     public static MAX_ANGULAR_VELOCITY = 0.025;
-    public static BOILING_FORCE_MULTIPLIER = 2;
+    public static BOILING_FORCE_MULTIPLIER = 0.2;
     //#endregion
 
     //#region RigidBodyDynamic

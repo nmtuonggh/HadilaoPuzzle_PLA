@@ -15,16 +15,16 @@ export class ItemFactory extends Component
     private itemPool: Node[][] = [];
     private spawnOrder: number[] = [];
     private currentSpawnIndex: number = 0;
-    
-    get CurrentSpawnIndex(): number
+
+    get CurrentSpawnIndex (): number
     {
         return this.currentSpawnIndex;
     }
-    get SpawnOrder(): number[]
+    get SpawnOrder (): number[]
     {
         return this.spawnOrder;
     }
-    set SpawnOrder(value: number[])
+    set SpawnOrder ( value: number[] )
     {
         this.spawnOrder = value;
     }
@@ -75,7 +75,10 @@ export class ItemFactory extends Component
      */
     public spawnNextItem ( worldPosition: Vec3 ): Node | null
     {
-
+        if ( this.currentSpawnIndex >= this.spawnOrder.length )
+        {
+            return null;
+        }
         const itemTypeIndex = this.spawnOrder[ this.currentSpawnIndex ];
         const itemNode = this.getItemFromPool( itemTypeIndex );
 
@@ -198,7 +201,7 @@ export class ItemFactory extends Component
 
         return nextItems;
     }
-    
+
 
     /**
      * Lấy item type tại vị trí cụ thể trong spawn order
@@ -208,12 +211,12 @@ export class ItemFactory extends Component
     public getItemAtPosition ( index: number ): number
     {
         const targetIndex = this.currentSpawnIndex + index;
-        
+
         if ( targetIndex >= 0 && targetIndex < this.spawnOrder.length )
         {
             return this.spawnOrder[ targetIndex ];
         }
-        
+
         return -1; // Out of bounds
     }
 

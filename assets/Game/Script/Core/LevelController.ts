@@ -90,13 +90,20 @@ export class LevelController extends Component
                 const belowNode = linePoint.below;
                 const itemBottom = this.itemFactory.spawnNextItem( belowNode.getWorldPosition() );
 
-                linePoint.linkItemBottom = itemBottom;
+                if ( itemBottom )
+                {
+                    linePoint.linkItemBottom = itemBottom;
 
-                itemBottom.getComponent( Item ).linePost = linePoint;
-                itemBottom.setParent( belowNode );
-                itemBottom.setPosition( 0, 0, 0 );
+                    itemBottom.getComponent( Item ).linePost = linePoint;
+                    itemBottom.setParent( belowNode );
+                    itemBottom.setPosition( 0, 0, 0 );
 
-                itemBottom.getComponent( Item ).switchState( ItemState.Sinking );
+                    itemBottom.getComponent( Item ).switchState( ItemState.Sinking );
+                }
+                else
+                {
+
+                }
             }
         }
     }

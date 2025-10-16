@@ -15,9 +15,10 @@ export class LinePoint extends Component
 
     protected onLoad (): void
     {
-        this.node.getComponentsInChildren(MeshRenderer).forEach((meshRenderer) => {
+        this.node.getComponentsInChildren( MeshRenderer ).forEach( ( meshRenderer ) =>
+        {
             meshRenderer.enabled = false;
-        })
+        } )
     }
 
     onPickItem ( pickItem: Node )
@@ -25,9 +26,12 @@ export class LinePoint extends Component
         //1. Unlink node pick
         this.linkItemTop = null;
         //2. Set Bottom node to top
-        this.linkItemBottom.getComponent( Item ).switchState( ItemState.Floating );
-        let item = this.linkItemBottom.getComponent( Item );
-        this.linkItemTop = item.node;
+        if ( this.linkItemBottom )
+        {
+            this.linkItemBottom.getComponent( Item ).switchState( ItemState.Floating );
+            let item = this.linkItemBottom.getComponent( Item );
+            this.linkItemTop = item.node;
+        }
         this.linkItemBottom = null;
     }
 }
