@@ -5,6 +5,18 @@ Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại 
 ## [Unreleased] - 2025-10-15
 
 ### Added
+- **APPLIED** Custom Frame Rate Control System trong `FloatingItem.ts`:
+  - Thêm property `targetFPS` để định nghĩa FPS mong muốn cho physics update (default: 60)
+  - Thêm property `useCustomFrameRate` để bật/tắt chế độ kiểm soát frame rate tùy chỉnh
+  - Thêm timer logic với `lastUpdateTime` và `updateInterval` để kiểm soát tần suất update
+  - Refactor hàm `update()` để hỗ trợ cả chế độ mặc định và custom frame rate
+  - Thêm method `executePhysicsUpdate()` để tách riêng logic physics update
+  - Thêm method `setTargetFPS()` để cập nhật FPS trong runtime
+  - Thêm method `setCustomFrameRateEnabled()` để bật/tắt custom frame rate control
+  - Logic: Khi `useCustomFrameRate = true`, chỉ thực thi physics khi đủ thời gian interval
+  - Hỗ trợ `targetFPS = 0` để chạy mỗi frame như bình thường
+  - Console.log để debug và tracking thay đổi FPS settings
+
 - Implement ToolPot Circular Arrangement System trong `ToolPot.ts`:
   - Thêm property `radius` để định nghĩa bán kính hình tròn sắp xếp node con (default: 100)
   - Thêm property `autoArrangeOnStart` để tự động sắp xếp khi component start
@@ -163,6 +175,18 @@ Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại 
 ## [1.0.2] - 2025-10-10
 
 ### Added
+- **APPLIED** Custom Frame Rate Control System trong `FloatingItem.ts`:
+  - Thêm logic kiểm tra itemCount phải chia hết cho 3
+  - Thêm logic kiểm tra mỗi loại item phải có số lượng chia hết cho 3
+  - Implement `spawnItems()` method với shuffle algorithm để tạo độ phong phú
+  - Thêm Fisher-Yates shuffle algorithm trong `shuffleArray()` method
+  - Thêm `_spawnedItems` array để quản lý các item đã spawn
+  - Thêm `_spawnOrder` array để giữ thứ tự spawn (sau khi shuffle)
+  - Thêm properties `spawnedItems` và `spawnedItemsCount` để truy cập spawned items
+  - Thêm `clearSpawnedItems()` method để xóa tất cả spawned items
+  - Thêm `getSpawnedItem()` method để lấy item theo index
+  - Thêm `getSpawnOrder()` method để lấy thứ tự spawn
+  - Thêm `getItemsByType()` method để lấy items theo type index
 - Implement item spawning system trong `LevelData.ts`:
   - Thêm logic kiểm tra itemCount phải chia hết cho 3
   - Thêm logic kiểm tra mỗi loại item phải có số lượng chia hết cho 3

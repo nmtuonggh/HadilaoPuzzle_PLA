@@ -132,12 +132,21 @@ export class BoxContainer extends Component
         const box = boxNode.getComponent( Box );
 
         box.Id = id;
+
         let model = this.findModelForTaget( id );
         model.setParent( boxNode.getComponent( Box ).modelNode );
         model.setPosition( 0, 0, 0 );
         let startScale = model.scale;
         model.setScale( startScale.x * 0.5, startScale.y * 0.5, startScale.z * 0.5 );
-        model.eulerAngles = new Vec3( 90, 0, 90 );
+        if ( model.name === "Shrimp_Meat" )
+        {
+            model.eulerAngles = new Vec3( 0, 0, 90 );
+        }
+        else
+        {
+            model.eulerAngles = new Vec3( 90, 0, 90 );
+        }
+
         boxNode.setParent( this.spawnPosition );
         boxNode.setPosition( 0, 0, 0 );
 

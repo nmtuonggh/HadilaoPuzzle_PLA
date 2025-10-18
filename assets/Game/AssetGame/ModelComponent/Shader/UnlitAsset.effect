@@ -127,7 +127,7 @@ CCProgram unlitasset-fs %{
     final.rgb = mix(darkColor, final.rgb, lighting);
     
     // Specular reflection (enabled in this shader, unlike TableShader)
-    vec3 refVec = reflect(normalize(-vec3(0.0, 0.7, 0.3)), normalize(v_worldNormal));
+    vec3 refVec = reflect(normalize(-vec3(0.9, 0.7, 0.3)), normalize(v_worldNormal));
     float spec = clamp(dot(normalize(refVec), normalize(v_viewDir.xyz)), 0.0, 1.0);
     spec = pow(spec, 8.0);
     

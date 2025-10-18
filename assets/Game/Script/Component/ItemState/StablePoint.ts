@@ -18,7 +18,7 @@ export class StablePoint extends Component
 {
     //#region Field
     @property
-    public radius: number = 0.1;
+    public radius: number = 1;
 
     private floatingItem: FloatingItem;
 

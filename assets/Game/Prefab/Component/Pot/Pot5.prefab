@@ -1,7 +1,7 @@
 [
   {
     "__type__": "cc.Prefab",
-    "_name": "Pot",
+    "_name": "Pot5",
     "_objFlags": 0,
     "__editorExtras__": {},
     "_native": "",
@@ -13,7 +13,7 @@
   },
   {
     "__type__": "cc.Node",
-    "_name": "Pot",
+    "_name": "Pot5",
     "_objFlags": 0,
     "__editorExtras__": {},
     "_parent": null,
@@ -274,10 +274,10 @@
       "__id__": 13
     },
     "asset": {
-      "__uuid__": "5fb9b61c-abab-4bee-a1d3-fce496b2f7b6@a103c",
+      "__uuid__": "b3f20c76-46d1-47a0-948d-d174e72d5812@25124",
       "__expectedType__": "cc.Prefab"
     },
-    "fileId": "e5ywFTR0FZgoRIiYbGvu8q",
+    "fileId": "18uuzYDJ1TioJK7wUnv8Up",
     "instance": {
       "__id__": 15
     },
@@ -285,7 +285,7 @@
   },
   {
     "__type__": "cc.PrefabInstance",
-    "fileId": "aemnwXNKBIE7CevzD9/YuU",
+    "fileId": "b0YZZqAHxGmIRmgWv/vAeX",
     "prefabRootNode": {
       "__id__": 1
     },
@@ -318,12 +318,12 @@
     "propertyPath": [
       "_name"
     ],
-    "value": "Pot_04_Shadow"
+    "value": "Pot_05"
   },
   {
     "__type__": "cc.TargetInfo",
     "localID": [
-      "e5ywFTR0FZgoRIiYbGvu8q"
+      "18uuzYDJ1TioJK7wUnv8Up"
     ]
   },
   {
@@ -337,7 +337,7 @@
     "value": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 0,
+      "y": 3,
       "z": 0
     }
   },
@@ -382,14 +382,14 @@
       "0"
     ],
     "value": {
-      "__uuid__": "dfbbc87a-177f-4457-b4d2-95f3081dabab",
+      "__uuid__": "2b759889-a3ac-4840-b574-7295c625fc13",
       "__expectedType__": "cc.Material"
     }
   },
   {
     "__type__": "cc.TargetInfo",
     "localID": [
-      "b0c3Rs8rZadqtWxtIT679z"
+      "62YePHMZVWA6dJRltGkVCs"
     ]
   },
   {
@@ -409,10 +409,10 @@
       "__id__": 23
     },
     "asset": {
-      "__uuid__": "8926a90e-425e-4fa7-bd2d-140484a4c8fd@86645",
+      "__uuid__": "61603af5-be99-4454-b453-c8f9a5e51fe6@48abd",
       "__expectedType__": "cc.Prefab"
     },
-    "fileId": "238jUb/S1T7Ir0gwYCCwPs",
+    "fileId": "b4j7afOmNYD503tz1hU8r/",
     "instance": {
       "__id__": 25
     },
@@ -420,7 +420,7 @@
   },
   {
     "__type__": "cc.PrefabInstance",
-    "fileId": "0718raaTtJ4L0G3c8/u10W",
+    "fileId": "d99pKUGEpOoZzab8MWGwL5",
     "prefabRootNode": {
       "__id__": 1
     },
@@ -453,12 +453,12 @@
     "propertyPath": [
       "_name"
     ],
-    "value": "Pot_04"
+    "value": "Pot_05_Shadow"
   },
   {
     "__type__": "cc.TargetInfo",
     "localID": [
-      "238jUb/S1T7Ir0gwYCCwPs"
+      "b4j7afOmNYD503tz1hU8r/"
     ]
   },
   {
@@ -472,7 +472,7 @@
     "value": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 2.989,
+      "y": 0,
       "z": 0
     }
   },
@@ -487,9 +487,9 @@
     "value": {
       "__type__": "cc.Quat",
       "x": 0,
-      "y": -0.9575713608048144,
+      "y": 0,
       "z": 0,
-      "w": 0.2881962681340894
+      "w": 1
     }
   },
   {
@@ -503,7 +503,7 @@
     "value": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": -146.5,
+      "y": 0,
       "z": 0
     }
   },
@@ -517,14 +517,14 @@
       "0"
     ],
     "value": {
-      "__uuid__": "2b759889-a3ac-4840-b574-7295c625fc13",
+      "__uuid__": "dfbbc87a-177f-4457-b4d2-95f3081dabab",
       "__expectedType__": "cc.Material"
     }
   },
   {
     "__type__": "cc.TargetInfo",
     "localID": [
-      "efC+zx5MVcyqk/fkt5Ai2M"
+      "9dloV+eZVTib/Vwc7dfK5/"
     ]
   },
   {

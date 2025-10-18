@@ -1,6 +1,7 @@
 import { _decorator, Component, Node, Prefab, instantiate, Vec3 } from 'cc';
 import { LevelData } from '../Data/LevelData';
 import { Item } from '../Component/Item';
+import { GameConfig } from './GameConfig';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'ItemFactory' )
@@ -87,6 +88,7 @@ export class ItemFactory extends Component
             // Set vị trí spawn
             itemNode.setWorldPosition( worldPosition );
             itemNode.active = true;
+            itemNode.setScale( GameConfig.ITEM_START_SCALE );
             this.currentSpawnIndex++;
         }
 

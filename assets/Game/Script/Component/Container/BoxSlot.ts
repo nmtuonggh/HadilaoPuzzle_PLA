@@ -34,7 +34,15 @@ export class BoxSlot extends Component implements ISlot
         const endPoint = this.node.worldPosition;
         let tweenMove = tweenUtils( item.node ).to( duration, { worldPosition: endPoint, height: height }, { easing: easing.cubicIn } );
         let tweenScale = tweenUtils( item.node ).to( duration, { scale: new Vec3( scaleMulti * startScale.x, scaleMulti * startScale.y, scaleMulti * startScale.z ) }, { easing: easing.cubicOut } );
-        let tweenRotate = tweenUtils( item.node ).to( duration, { eulerAngles: new Vec3( 0, 0, 0 ) }, { easing: easing.cubicOut } );
+        let tweenRotate;
+        if(item.node.name === "Shrim_Meat")
+        {
+            tweenRotate = tweenUtils( item.node ).to( duration, { eulerAngles: new Vec3( 90, 0, 0 ) }, { easing: easing.cubicOut } );
+        }
+        else
+        {
+            tweenRotate = tweenUtils( item.node ).to( duration, { eulerAngles: new Vec3( 0, 0, 0 ) }, { easing: easing.cubicOut } );
+        }
         this.scheduleOnce( () =>
         {
             tweenScale.start();
