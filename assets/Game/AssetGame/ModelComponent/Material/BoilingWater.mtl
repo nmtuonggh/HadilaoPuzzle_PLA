@@ -27,12 +27,12 @@
     {
       "colorWater": {
         "__type__": "cc.Color",
-        "r": 255,
-        "g": 255,
-        "b": 255,
-        "a": 159
+        "r": 109,
+        "g": 15,
+        "b": 4,
+        "a": 255
       },
-      "depth": 0,
+      "depth": 3.57,
       "colorDepth": {
         "__type__": "cc.Color",
         "r": 109,

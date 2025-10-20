@@ -1,0 +1,96 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "db721800-9638-4892-bbae-0e74851ed3c9",
+  "files": [],
+  "subMetas": {
+    "a62fe": {
+      "importer": "gltf-mesh",
+      "uuid": "db721800-9638-4892-bbae-0e74851ed3c9@a62fe",
+      "displayName": "",
+      "id": "a62fe",
+      "name": "Scene.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 484
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0c71a": {
+      "importer": "gltf-material",
+      "uuid": "db721800-9638-4892-bbae-0e74851ed3c9@0c71a",
+      "displayName": "",
+      "id": "0c71a",
+      "name": "Boiling01.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "505e7": {
+      "importer": "gltf-scene",
+      "uuid": "db721800-9638-4892-bbae-0e74851ed3c9@505e7",
+      "displayName": "",
+      "id": "505e7",
+      "name": "Boiling_02.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "db721800-9638-4892-bbae-0e74851ed3c9@a62fe"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "db721800-9638-4892-bbae-0e74851ed3c9@0c71a"
+      ],
+      "scenes": [
+        "db721800-9638-4892-bbae-0e74851ed3c9@505e7"
+      ]
+    }
+  }
+}
