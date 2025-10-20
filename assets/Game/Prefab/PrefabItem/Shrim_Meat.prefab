@@ -65,10 +65,13 @@
       },
       {
         "__id__": 78
+      },
+      {
+        "__id__": 80
       }
     ],
     "_prefab": {
-      "__id__": 80
+      "__id__": 82
     },
     "_lpos": {
       "__type__": "cc.Vec3",
@@ -860,8 +863,8 @@
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0.25,
-      "y": -0.05,
-      "z": 0.3
+      "y": 0.3,
+      "z": -0.05
     },
     "_radius": 0.25,
     "_id": ""
@@ -887,8 +890,8 @@
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0.05,
-      "y": -0.05,
-      "z": 0.4
+      "y": 0.4,
+      "z": -0.05
     },
     "_radius": 0.25,
     "_id": ""
@@ -914,8 +917,8 @@
     "_center": {
       "__type__": "cc.Vec3",
       "x": -0.25,
-      "y": -0.05,
-      "z": 0.3
+      "y": 0.3,
+      "z": -0.05
     },
     "_radius": 0.22,
     "_id": ""
@@ -941,8 +944,8 @@
     "_center": {
       "__type__": "cc.Vec3",
       "x": -0.35,
-      "y": -0.05,
-      "z": 0
+      "y": 0,
+      "z": -0.05
     },
     "_radius": 0.2,
     "_id": ""
@@ -968,8 +971,8 @@
     "_center": {
       "__type__": "cc.Vec3",
       "x": -0.25,
-      "y": -0.05,
-      "z": -0.2
+      "y": -0.2,
+      "z": -0.05
     },
     "_radius": 0.15,
     "_id": ""
@@ -995,8 +998,8 @@
     "_center": {
       "__type__": "cc.Vec3",
       "x": -0.05,
-      "y": -0.05,
-      "z": -0.3
+      "y": -0.3,
+      "z": -0.05
     },
     "_radius": 0.12,
     "_id": ""
@@ -1022,8 +1025,8 @@
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0.15,
-      "y": -0.05,
-      "z": -0.3
+      "y": -0.3,
+      "z": -0.05
     },
     "_radius": 0.12,
     "_id": ""
@@ -1049,15 +1052,42 @@
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0.35,
-      "y": 0,
-      "z": -0.3
+      "y": -0.32,
+      "z": 0
     },
-    "_radius": 0.15,
+    "_radius": 0.17,
     "_id": ""
   },
   {
     "__type__": "cc.CompPrefabInfo",
     "fileId": "b9PgQzx2RBFZPoOtnxr1Nk"
+  },
+  {
+    "__type__": "cc.SphereCollider",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 1
+    },
+    "_enabled": true,
+    "__prefab": {
+      "__id__": 81
+    },
+    "_material": null,
+    "_isTrigger": false,
+    "_center": {
+      "__type__": "cc.Vec3",
+      "x": 0.45,
+      "y": -0.32,
+      "z": 0
+    },
+    "_radius": 0.17,
+    "_id": ""
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "fcPqqBpzVJ6pAdMt1WQo0E"
   },
   {
     "__type__": "cc.PrefabInfo",
@@ -1071,13 +1101,22 @@
     "instance": null,
     "targetOverrides": [
       {
-        "__id__": 81
-      },
-      {
         "__id__": 83
       },
       {
         "__id__": 85
+      },
+      {
+        "__id__": 87
+      },
+      {
+        "__id__": 89
+      },
+      {
+        "__id__": 91
+      },
+      {
+        "__id__": 93
       }
     ],
     "nestedPrefabInstanceRoots": [
@@ -1107,7 +1146,7 @@
       "__id__": 17
     },
     "targetInfo": {
-      "__id__": 82
+      "__id__": 84
     }
   },
   {
@@ -1128,7 +1167,7 @@
       "__id__": 28
     },
     "targetInfo": {
-      "__id__": 84
+      "__id__": 86
     }
   },
   {
@@ -1149,7 +1188,76 @@
       "__id__": 43
     },
     "targetInfo": {
-      "__id__": 86
+      "__id__": 88
+    }
+  },
+  {
+    "__type__": "cc.TargetInfo",
+    "localID": [
+      "aadcogPDhLrbfcRrUSEFWR"
+    ]
+  },
+  {
+    "__type__": "cc.TargetOverrideInfo",
+    "source": {
+      "__id__": 60
+    },
+    "sourceInfo": null,
+    "propertyPath": [
+      "stablePoints",
+      "0"
+    ],
+    "target": {
+      "__id__": 17
+    },
+    "targetInfo": {
+      "__id__": 90
+    }
+  },
+  {
+    "__type__": "cc.TargetInfo",
+    "localID": [
+      "aadcogPDhLrbfcRrUSEFWR"
+    ]
+  },
+  {
+    "__type__": "cc.TargetOverrideInfo",
+    "source": {
+      "__id__": 60
+    },
+    "sourceInfo": null,
+    "propertyPath": [
+      "stablePoints",
+      "1"
+    ],
+    "target": {
+      "__id__": 28
+    },
+    "targetInfo": {
+      "__id__": 92
+    }
+  },
+  {
+    "__type__": "cc.TargetInfo",
+    "localID": [
+      "aadcogPDhLrbfcRrUSEFWR"
+    ]
+  },
+  {
+    "__type__": "cc.TargetOverrideInfo",
+    "source": {
+      "__id__": 60
+    },
+    "sourceInfo": null,
+    "propertyPath": [
+      "stablePoints",
+      "2"
+    ],
+    "target": {
+      "__id__": 43
+    },
+    "targetInfo": {
+      "__id__": 94
     }
   },
   {

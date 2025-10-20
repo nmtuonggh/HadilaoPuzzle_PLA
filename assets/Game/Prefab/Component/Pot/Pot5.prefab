@@ -8332,8 +8332,8 @@
     "__prefab": {
       "__id__": 425
     },
-    "_group": 1,
-    "_type": 1,
+    "_group": 4,
+    "_type": 4,
     "_mass": 1,
     "_allowSleep": true,
     "_linearDamping": 0.1,
@@ -8461,7 +8461,7 @@
     "__prefab": {
       "__id__": 431
     },
-    "_group": 1,
+    "_group": 4,
     "_type": 1,
     "_mass": 1,
     "_allowSleep": true,

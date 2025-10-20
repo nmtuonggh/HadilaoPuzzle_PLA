@@ -1,4 +1,4 @@
-import { _decorator, Component, easing, Node, tween, Vec3 } from 'cc';
+import { _decorator, Component, easing, Node, RigidBody, Tween, tween, Vec3 } from 'cc';
 import { ISlot } from './ISlot';
 import { Item } from '../Item';
 import { Box } from '../Box';
@@ -25,24 +25,27 @@ export class BoxSlot extends Component implements ISlot
         this.box = this.node.parent.getComponent( Box );
     }
 
-    public addItem ( item: Item , height: number, scaleMulti: number): void
+    public addItem ( item: Item, height: number, scaleMulti: number ): void
     {
+        item.node.setParent( this.node, true );
         this.linkItem = item;
 
         const startScale = item.node.getScale();
         const duration = 0.5;
         const endPoint = this.node.worldPosition;
-        let tweenMove = tweenUtils( item.node ).to( duration, { worldPosition: endPoint, height: height }, { easing: easing.cubicIn } );
-        let tweenScale = tweenUtils( item.node ).to( duration, { scale: new Vec3( scaleMulti * startScale.x, scaleMulti * startScale.y, scaleMulti * startScale.z ) }, { easing: easing.cubicOut } );
-        let tweenRotate;
-        if(item.node.name === "Shrim_Meat")
+        let angle;
+        if ( item.node.name === "Shrim_Meat" )
         {
-            tweenRotate = tweenUtils( item.node ).to( duration, { eulerAngles: new Vec3( 90, 0, 0 ) }, { easing: easing.cubicOut } );
+            angle = new Vec3( 90, 0, 0 );
         }
         else
         {
-            tweenRotate = tweenUtils( item.node ).to( duration, { eulerAngles: new Vec3( 0, 0, 0 ) }, { easing: easing.cubicOut } );
+            angle = new Vec3( 0, 0, 0 );
         }
+      
+        let tweenMove = tweenUtils( item.node ).to( duration, { worldPosition: endPoint, height: height }, { easing: easing.cubicIn } );
+        let tweenScale = tweenUtils( item.node ).to( duration, { scale: new Vec3( scaleMulti * startScale.x, scaleMulti * startScale.y, scaleMulti * startScale.z ) }, { easing: easing.cubicOut } );
+        let tweenRotate = tweenUtils( item.node ).to( duration, { eulerAngles: angle } );
         this.scheduleOnce( () =>
         {
             tweenScale.start();
@@ -52,7 +55,6 @@ export class BoxSlot extends Component implements ISlot
         parallel( [ tweenMove, tweenRotate ] )
             .call( () =>
             {
-                item.node.setParent( this.node, true );
                 if ( this.box.isLastSlot( this ) )
                 {
                     this.box.animComplete();

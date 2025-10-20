@@ -56,7 +56,7 @@ export class Item extends Component
     //#region Method
 
     //#region OnPick
-    public onPick (): void
+    public async onPick (): Promise<void>
     {
         // Thử tìm BoxSlot phù hợp trong BoxContainer
 
@@ -64,8 +64,9 @@ export class Item extends Component
         const availableBoxSlot = boxContainer.findSlotForItem( this.id );
         if ( availableBoxSlot )
         {
-            availableBoxSlot.addItem( this, GameConfig.ITEM_MOVE_HEIGHT, GameConfig.ItemMovingScaleMulti );
             this.switchState( ItemState.Moveving );
+            // await new Promise( resolve => setTimeout( resolve, 1000 ) );
+            availableBoxSlot.addItem( this, GameConfig.ITEM_MOVE_HEIGHT, GameConfig.ItemMovingScaleMulti );
             this.linePost.onPickItem( this.node );
             LevelController.Instance.spawnNewItem();
             return;
