@@ -2,15 +2,33 @@
   "ver": "2.3.14",
   "importer": "fbx",
   "imported": true,
-  "uuid": "f91f9e8c-6c4c-46a7-ad9c-f0cb7637a4a0",
+  "uuid": "ea23045b-44dd-4bd3-82dc-351e0e70b8ae",
   "files": [],
   "subMetas": {
-    "58175": {
-      "importer": "gltf-scene",
-      "uuid": "f91f9e8c-6c4c-46a7-ad9c-f0cb7637a4a0@58175",
+    "a62fe": {
+      "importer": "gltf-mesh",
+      "uuid": "ea23045b-44dd-4bd3-82dc-351e0e70b8ae@a62fe",
       "displayName": "",
-      "id": "58175",
-      "name": "8016.prefab",
+      "id": "a62fe",
+      "name": "Scene.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 172
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0bff9": {
+      "importer": "gltf-material",
+      "uuid": "ea23045b-44dd-4bd3-82dc-351e0e70b8ae@0bff9",
+      "displayName": "",
+      "id": "0bff9",
+      "name": "Lit.material",
       "userData": {
         "gltfIndex": 0
       },
@@ -21,30 +39,12 @@
       ],
       "subMetas": {}
     },
-    "a62fe": {
-      "importer": "gltf-mesh",
-      "uuid": "f91f9e8c-6c4c-46a7-ad9c-f0cb7637a4a0@a62fe",
+    "a2970": {
+      "importer": "gltf-scene",
+      "uuid": "ea23045b-44dd-4bd3-82dc-351e0e70b8ae@a2970",
       "displayName": "",
-      "id": "a62fe",
-      "name": "Scene.mesh",
-      "userData": {
-        "gltfIndex": 0,
-        "triangleCount": 428
-      },
-      "ver": "1.1.1",
-      "imported": true,
-      "files": [
-        ".bin",
-        ".json"
-      ],
-      "subMetas": {}
-    },
-    "2deab": {
-      "importer": "gltf-material",
-      "uuid": "f91f9e8c-6c4c-46a7-ad9c-f0cb7637a4a0@2deab",
-      "displayName": "",
-      "id": "2deab",
-      "name": "Default_Material.material",
+      "id": "a2970",
+      "name": "Table3.prefab",
       "userData": {
         "gltfIndex": 0
       },
@@ -81,15 +81,15 @@
     },
     "assetFinder": {
       "meshes": [
-        "f91f9e8c-6c4c-46a7-ad9c-f0cb7637a4a0@a62fe"
+        "ea23045b-44dd-4bd3-82dc-351e0e70b8ae@a62fe"
       ],
       "skeletons": [],
       "textures": [],
       "materials": [
-        "f91f9e8c-6c4c-46a7-ad9c-f0cb7637a4a0@2deab"
+        "ea23045b-44dd-4bd3-82dc-351e0e70b8ae@0bff9"
       ],
       "scenes": [
-        "f91f9e8c-6c4c-46a7-ad9c-f0cb7637a4a0@58175"
+        "ea23045b-44dd-4bd3-82dc-351e0e70b8ae@a2970"
       ]
     }
   }

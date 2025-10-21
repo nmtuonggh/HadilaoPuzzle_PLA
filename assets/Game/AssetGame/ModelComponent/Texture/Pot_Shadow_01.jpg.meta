@@ -2,15 +2,15 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "a3323d1e-54e1-43ce-9f02-eb497bed00c3",
+  "uuid": "13999503-087a-43c4-903b-96e72a5d0a0e",
   "files": [
-    ".json",
-    ".png"
+    ".jpg",
+    ".json"
   ],
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "a3323d1e-54e1-43ce-9f02-eb497bed00c3@6c48a",
+      "uuid": "13999503-087a-43c4-903b-96e72a5d0a0e@6c48a",
       "displayName": "Pot_Shadow_01",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "a3323d1e-54e1-43ce-9f02-eb497bed00c3",
+        "imageUuidOrDatabaseUri": "13999503-087a-43c4-903b-96e72a5d0a0e",
         "visible": false
       },
       "ver": "1.0.22",
@@ -35,8 +35,8 @@
   },
   "userData": {
     "type": "texture",
-    "hasAlpha": true,
+    "hasAlpha": false,
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "a3323d1e-54e1-43ce-9f02-eb497bed00c3@6c48a"
+    "redirect": "13999503-087a-43c4-903b-96e72a5d0a0e@6c48a"
   }
 }

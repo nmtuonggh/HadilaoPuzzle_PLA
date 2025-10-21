@@ -23,49 +23,6 @@
       ],
       "subMetas": {}
     },
-    "fd73d": {
-      "importer": "gltf-embeded-image",
-      "uuid": "3745dfd5-52fb-46f1-98d6-d5366bef4465@fd73d",
-      "displayName": "",
-      "id": "fd73d",
-      "name": "DiffuseColor_Texture.image",
-      "userData": {
-        "gltfIndex": 0,
-        "fixAlphaTransparencyArtifacts": true,
-        "hasAlpha": false,
-        "type": "texture"
-      },
-      "ver": "1.0.3",
-      "imported": true,
-      "files": [
-        ".json",
-        ".png"
-      ],
-      "subMetas": {}
-    },
-    "4f17a": {
-      "importer": "texture",
-      "uuid": "3745dfd5-52fb-46f1-98d6-d5366bef4465@4f17a",
-      "displayName": "",
-      "id": "4f17a",
-      "name": "DiffuseColor_Texture.texture",
-      "userData": {
-        "wrapModeS": "repeat",
-        "wrapModeT": "repeat",
-        "minfilter": "linear",
-        "magfilter": "linear",
-        "mipfilter": "none",
-        "anisotropy": 0,
-        "isUuid": true,
-        "imageUuidOrDatabaseUri": "3745dfd5-52fb-46f1-98d6-d5366bef4465@fd73d"
-      },
-      "ver": "1.0.22",
-      "imported": true,
-      "files": [
-        ".json"
-      ],
-      "subMetas": {}
-    },
     "b60fb": {
       "importer": "gltf-material",
       "uuid": "3745dfd5-52fb-46f1-98d6-d5366bef4465@b60fb",
@@ -100,12 +57,7 @@
     }
   },
   "userData": {
-    "imageMetas": [
-      {
-        "name": "DiffuseColor_Texture",
-        "uri": "3745dfd5-52fb-46f1-98d6-d5366bef4465@fd73d"
-      }
-    ],
+    "imageMetas": [],
     "fbx": {
       "smartMaterialEnabled": true
     },
@@ -132,9 +84,7 @@
         "3745dfd5-52fb-46f1-98d6-d5366bef4465@a62fe"
       ],
       "skeletons": [],
-      "textures": [
-        "3745dfd5-52fb-46f1-98d6-d5366bef4465@4f17a"
-      ],
+      "textures": [],
       "materials": [
         "3745dfd5-52fb-46f1-98d6-d5366bef4465@b60fb"
       ],
