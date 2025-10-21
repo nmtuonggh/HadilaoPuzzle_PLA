@@ -58,7 +58,7 @@
           },
           "physics": {
             "_value": true,
-            "_option": "physics-cannon"
+            "_option": "physics-ammo"
           },
           "physics-ammo": {
             "_value": true,
@@ -191,7 +191,8 @@
           }
         },
         "flags": {
-          "LOAD_SPINE_MANUALLY": false
+          "LOAD_SPINE_MANUALLY": false,
+          "LOAD_BULLET_MANUALLY": false
         },
         "includeModules": [
           "2d",
@@ -208,7 +209,7 @@
           "marionette",
           "particle",
           "particle-2d",
-          "physics-cannon",
+          "physics-ammo",
           "primitive",
           "procedural-animation",
           "profiler",
