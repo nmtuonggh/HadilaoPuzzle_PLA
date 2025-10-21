@@ -5,6 +5,8 @@ import { LevelData } from '../Data/LevelData';
 import { Item, ItemState } from '../Component/Item';
 import { BoxContainer } from '../Component/Container/BoxContainer';
 import { BoxSpawnManager } from '../Component/Container/BoxSpawnManager';
+import { Object3D } from '../CollisionSystem/Object3D';
+import { ItemCollisionManager } from '../CollisionSystem/ItemCollisionManager';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'LevelController' )
@@ -24,7 +26,8 @@ export class LevelController extends Component
     boxContainer: BoxContainer = null;
     @property( { type: BoxSpawnManager, group: { name: 'Reference', id: '1' } } )
     boxSpawnManager: BoxSpawnManager = null;
-
+    @property(ItemCollisionManager)
+    itemCollisionManager: ItemCollisionManager = null;
     //#endregion
 
     //#region Methods
@@ -77,6 +80,9 @@ export class LevelController extends Component
 
             itemTop.getComponent( Item ).switchState( ItemState.Floating );
             itemBottom.getComponent( Item ).switchState( ItemState.Sinking );
+
+            this.addItemToItemCollisionManager(itemTop);
+            this.addItemToItemCollisionManager(itemBottom);
         }
     }
 
@@ -99,6 +105,7 @@ export class LevelController extends Component
                     itemBottom.setPosition( 0, 0, 0 );
 
                     itemBottom.getComponent( Item ).switchState( ItemState.Sinking );
+                    this.addItemToItemCollisionManager(itemBottom);
                 }
                 else
                 {
@@ -108,6 +115,12 @@ export class LevelController extends Component
         }
     }
     //#endregion
+
+    addItemToItemCollisionManager (node: Node): void
+    {
+        let obj3D = node.getComponent(Object3D);
+        this.itemCollisionManager.addItem(obj3D);
+    }
 }
 
 

@@ -630,7 +630,7 @@
     "fileId": "010DVAbrdNzbsjHutM8hOO"
   },
   {
-    "__type__": "cc.CylinderCollider",
+    "__type__": "3cab69xftRP95i6Mq1JslSh",
     "_name": "",
     "_objFlags": 0,
     "__editorExtras__": {},
@@ -641,22 +641,21 @@
     "__prefab": {
       "__id__": 43
     },
-    "_material": null,
-    "_isTrigger": false,
-    "_center": {
-      "__type__": "cc.Vec3",
-      "x": 0,
-      "y": 0,
-      "z": 0
+    "meshCollider": {
+      "__uuid__": "014ee3a7-052c-4e2d-9e46-2fd0f1486628@a62fe",
+      "__expectedType__": "cc.Mesh"
     },
-    "_radius": 0.4,
-    "_height": 0.4,
-    "_direction": 1,
+    "fastBound": 0,
+    "group": 2,
+    "useTriangle": false,
+    "debug": false,
+    "maxLevels": 16,
+    "maxObjects": 1,
     "_id": ""
   },
   {
     "__type__": "cc.CompPrefabInfo",
-    "fileId": "besO1TKIlH4Kw3ZlMpUZlz"
+    "fileId": "62j+F7+81FXqnoZOkzWQKN"
   },
   {
     "__type__": "cc.PrefabInfo",
