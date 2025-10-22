@@ -2,7 +2,7 @@ import { _decorator, Enum, Game, game, Input, input } from 'cc';
 import super_html_playable from './super_html_playable';
 import { SingletonInSceneComponent } from '../Pattern/SingletonInSceneComponent';
 import { TrackingManager } from './Tracking/TrackingManager';
-import { AudioSystem } from 'db://assets/scripts/Game/System/AudioSystem';
+import { AudioManager } from 'db://assets/Game/Script/Audio/AudioManager';
 
 const { ccclass, property } = _decorator;
 
@@ -14,7 +14,7 @@ export class PlayableAdsManager extends SingletonInSceneComponent
     static instanceID: string = "PlayableAdsManager";
     playableAdsName: string = "iKame";
 
-    readonly titleDefault: string = "Cocos Creator - screwcraze3d_pla";
+    readonly titleDefault: string = "Cocos Creator - HadilaoPuzzle_PLA";
 
     network: string = "";
 
@@ -85,8 +85,8 @@ export class PlayableAdsManager extends SingletonInSceneComponent
     {
         // Điều chỉnh lại link này theo từng dự án
 
-        this.urlPlayStore = "https://play.google.com/store/apps/details?id=com.ig.screwdom";
-        this.urlAppStore = "https://apps.apple.com/app/id6740043080";
+        this.urlPlayStore = "https://play.google.com/store/apps/details?id=com.ig.hot.pot";
+        this.urlAppStore = "https://play.google.com/store/apps/details?id=com.ig.hot.pot";
         super_html_playable.set_google_play_url( this.urlPlayStore );
         super_html_playable.set_app_store_url( this.urlAppStore );
         console.log( "iKame Playstore :" + this.urlPlayStore )
@@ -100,8 +100,8 @@ export class PlayableAdsManager extends SingletonInSceneComponent
             TrackingManager.FirstClick();
             this.firstClicked = true;
             // Bật background Music sau lần đầu play PA. Đây là Policy của web nên bắt buộc phải follow.
-            //AudioManager.instance.playBackgroundMusic();
-            //AudioSystem.instance.playBGMusic();
+            AudioManager.instance.playBGMusic();
+            AudioManager.instance.playPotBoiling();
         }
 
     }

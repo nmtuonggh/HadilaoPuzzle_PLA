@@ -100,16 +100,17 @@
       "overdraw": true
     },
     "meshCompress": {
-      "enable": true,
+      "enable": false,
       "encode": true,
       "compress": true,
       "quantize": true
     },
     "meshCluster": {
-      "enable": true
+      "enable": false
     },
     "meshSimplify": {
       "enable": false
-    }
+    },
+    "disableMeshSplit": false
   }
 }

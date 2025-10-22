@@ -4,6 +4,17 @@ Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại 
 
 ## [Unreleased] - 2025-10-22
 
+### Added
+- Implement Hand Tween Animation System trong `TutorialController.ts`:
+  - Thêm property `initialHandPosition` để lưu vị trí ban đầu của handNode
+  - Thêm property `handOffset` kiểu Vec3 để định nghĩa offset tween (default: 0, 50, 0)
+  - Lưu vị trí ban đầu trong `onLoad()` lifecycle với `handNode.position.clone()`
+  - Implement method `tweenHandTuto()` để tween lặp vô hạn handNode
+  - Logic tween: di chuyển từ initialPosition + offset về initialPosition
+  - Sử dụng `tween().to().to().union().repeatForever()` để tạo animation loop
+  - Duration mỗi chiều là 0.5s, tổng 1s cho 1 cycle hoàn chỉnh
+  - Console.log để debug và tracking start/end positions
+
 ### Changed
 - **Optimize** `Item.onPick()` trong `Item.ts`:
   - Extract common logic thành private method `handleItemMove()` để loại bỏ code duplication

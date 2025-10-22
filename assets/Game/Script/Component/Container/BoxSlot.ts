@@ -42,7 +42,7 @@ export class BoxSlot extends Component implements ISlot
         {
             angle = new Vec3( 0, 0, 0 );
         }
-      
+
         let tweenMove = tweenUtils( item.node ).to( duration, { worldPosition: endPoint, height: height }, { easing: easing.cubicIn } );
         let tweenScale = tweenUtils( item.node ).to( duration, { scale: new Vec3( scaleMulti * startScale.x, scaleMulti * startScale.y, scaleMulti * startScale.z ) }, { easing: easing.cubicOut } );
         let tweenRotate = tweenUtils( item.node ).to( duration, { eulerAngles: angle } );
@@ -55,6 +55,7 @@ export class BoxSlot extends Component implements ISlot
         parallel( [ tweenMove, tweenRotate ] )
             .call( () =>
             {
+                this.box.updateLabel();
                 if ( this.box.isLastSlot( this ) )
                 {
                     this.box.animComplete();

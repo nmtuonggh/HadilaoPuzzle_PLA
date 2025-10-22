@@ -8,23 +8,28 @@ export class TweenOpacity extends Component {
     @property
     loop : boolean = false;
 
-    protected start(): void {
+    @property()
+    startOpacity : number = 0;
+    @property()
+    endOpacity : number = 255;
+
+    protected onEnable(): void {
         this.ActionTween();
     }
     ActionTween(){
-        this.node.getComponent(Widget).enabled = false;
+       
         if(this.loop){
             tween(this.node.getComponent(UIOpacity))
-            .set( {opacity: 0})
-            .to(this.duration, {opacity: 255} , {easing: "smooth"})
-            .to(this.duration, {opacity: 0} , {easing: "smooth"})
+            .set( {opacity: this.startOpacity})
+            .to(this.duration, {opacity: this.endOpacity} , {easing: "smooth"})
+            .to(this.duration, {opacity: this.startOpacity} , {easing: "smooth"})
             .union()
             .repeatForever()
             .start();
         }else{
             tween(this.node.getComponent(UIOpacity))
-            .set( {opacity: 0})
-            .to(this.duration, {opacity: 255} , {easing: "smooth"})
+            .set( {opacity: this.startOpacity})
+            .to(this.duration, {opacity: this.endOpacity} , {easing: "smooth"})
             .start();
         }
         

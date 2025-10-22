@@ -1,8 +1,9 @@
-import { _decorator, Component, log, Node, Vec3 } from 'cc';
+import { _decorator, Component, Label, log, Node, Vec3 } from 'cc';
 import { parallel, tweenUtils } from '../Utils/TweenUtils';
 import { BoxSlot } from './Container/BoxSlot';
 import { ContainSlot } from './Container/ContainSlot';
 import { BoxContainer } from './Container/BoxContainer';
+import { AudioManager } from '../Audio/AudioManager';
 
 const { ccclass, property } = _decorator;
 
@@ -16,8 +17,12 @@ export class Box extends Component
     private id: number = 0;
     @property( ContainSlot )
     private containSlot: ContainSlot | null = null;
-    @property(Node)
+    @property( Node )
     modelNode: Node | null = null;
+    @property( Label )
+    labelNode: Label | null = null;
+
+    currenItem : number = 0;
 
     //#endregion
 
@@ -47,14 +52,21 @@ export class Box extends Component
     }
     //#endregion
 
-    //#region Method
-    isLastSlot (slot: BoxSlot): boolean
+    public updateLabel (): void
     {
-        return this.slots[this.slots.length - 1] === slot;
+        this.currenItem++;
+        this.labelNode.string = this.currenItem.toString() + "/" + this.slots.length;
+    }
+
+    //#region Method
+    isLastSlot ( slot: BoxSlot ): boolean
+    {
+        return this.slots[ this.slots.length - 1 ] === slot;
     }
     public animComplete (): void
     {
-        log("animComplete");
+        log( "animComplete" );
+        AudioManager.instance.playOderComplete();
         tweenUtils( this.node )
             .to( 0.5, { scale: new Vec3( 0, 0, 0 ) }, { easing: 'cubicIn' } )
             .call( () =>

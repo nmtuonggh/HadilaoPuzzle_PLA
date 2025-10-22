@@ -22,22 +22,9 @@ export class TweenScale extends Component {
     }
     ActionTween(){
         if(!this.repeatForever){
+            this.node.setScale(this.initScale);
             tween(this.node)
-            .set( {scale: this.initScale})
             .to(this.duration, {scale: this.scaleTo} , {easing: "backOut"})
-            .call(()=>{
-                tween(this.node)
-                .to(this.duration, {scale: Vec3.ONE} , {easing: "smooth"})
-                .to(this.duration, {scale : this.scaleTo} , {easing: "smooth"})
-                .union()
-                .repeatForever()
-                .start();
-            })
-            .start();
-
-            tween(this.node.getComponent(UIOpacity))
-            .set( {opacity: 0})
-            .to(this.duration, {opacity: 255} , {easing: "backOut"})
             .start();
         }else{
             let currentScale = this.node.getScale();

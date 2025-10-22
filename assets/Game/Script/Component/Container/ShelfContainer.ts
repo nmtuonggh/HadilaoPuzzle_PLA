@@ -53,7 +53,16 @@ export class ShelfContainer extends Component
             this.slots.push( shelfSlot );
         } );
     }
+
+    protected update ( dt: number ): void
+    {
+        
+    }
     //#endregion
+    public isFull (): boolean
+    {
+        return this.slots.every( ( slot ) => slot.linkItem !== null );
+    }
 
     //#region Method
     /**

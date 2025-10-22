@@ -1,6 +1,8 @@
 import { _decorator, Camera, Component, EventTouch, geometry, input, Input, Material, Node, PhysicsSystem } from 'cc';
 import { Item } from '../Component/Item';
 import { GameConfig } from '../Core/GameConfig';
+import { PlayableAdsManager } from 'db://assets/IkamePLA/PAIkame/base-script/PlayableAds/PlayableAdsManager';
+import { TutorialController } from '../Core/TutorialController';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'PickItemHandler' )
@@ -20,7 +22,7 @@ export class PickItemHandler extends Component
 
     //#region Property
     //#endregion
-
+    
     //#region Method
     protected onLoad (): void
     {
@@ -31,6 +33,8 @@ export class PickItemHandler extends Component
 
     private onTouchStart ( event: EventTouch ): void
     {
+        PlayableAdsManager.Instance().ActionFirstClicked();
+        TutorialController.Instance.disableAllTutoNode();
         const ray = this.createRay( event );
         this.checkRayCastHit( ray );
     }
@@ -66,7 +70,7 @@ export class PickItemHandler extends Component
             if ( !result ) return;
             if ( !item ) return;
             if ( result.collider.node === this.currentItem ) return;
-            
+
             this.stopPick( this.currentItem );
             this.currentItem = result.collider.node;
             this.turnOnOutline( result.collider.node );

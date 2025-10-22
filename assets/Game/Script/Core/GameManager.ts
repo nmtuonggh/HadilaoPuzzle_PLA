@@ -46,12 +46,14 @@ export class GameManager extends Component
         //checkLose
     }
 
-    checkLastItemToStore (): void
+    checkLastItemToStore (): boolean
     {
-        if ( this.totalItem - this.pickedItem <= 1 )
+        if ( this.totalItem - this.pickedItem <= 2 )
         {
             PLAConfig.Instance.ActiveForceStoreNode();
+            return true;
         }
+        return false;
     }
 }
 

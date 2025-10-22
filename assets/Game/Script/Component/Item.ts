@@ -6,6 +6,7 @@ import { FloatingItem } from './ItemState/FloatingItem';
 import { LinePoint } from './Pot/LinePoint';
 import { LevelController } from '../Core/LevelController';
 import { GameManager } from '../Core/GameManager';
+import { AudioManager } from '../Audio/AudioManager';
 const { ccclass, property } = _decorator;
 
 export enum ItemState
@@ -79,7 +80,8 @@ export class Item extends Component
 
     private handleItemMove ( slot: any ): void
     {
-        GameManager.Instance.checkLastItemToStore();
+        if(GameManager.Instance.checkLastItemToStore()) return;
+        AudioManager.instance.playPickItem();
 
         this.switchState( ItemState.Moveving );
         slot.addItem( this, GameConfig.ITEM_MOVE_HEIGHT, GameConfig.ItemMovingScaleMulti );
