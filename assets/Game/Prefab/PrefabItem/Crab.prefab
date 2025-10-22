@@ -37,13 +37,13 @@
         "__id__": 36
       },
       {
+        "__id__": 38
+      },
+      {
         "__id__": 40
       },
       {
         "__id__": 42
-      },
-      {
-        "__id__": 38
       }
     ],
     "_prefab": {
@@ -563,48 +563,11 @@
     },
     "id": 2,
     "state": 1,
-    "colliders": [
-      {
-        "__id__": 38
-      }
-    ],
     "_id": ""
   },
   {
     "__type__": "cc.CompPrefabInfo",
     "fileId": "00aA3aMKNG7ry/CBPJjXUa"
-  },
-  {
-    "__type__": "cc.BoxCollider",
-    "_name": "",
-    "_objFlags": 0,
-    "__editorExtras__": {},
-    "node": {
-      "__id__": 1
-    },
-    "_enabled": true,
-    "__prefab": {
-      "__id__": 39
-    },
-    "_material": null,
-    "_isTrigger": false,
-    "_center": {
-      "__type__": "cc.Vec3",
-      "x": 0,
-      "y": 0,
-      "z": 0
-    },
-    "_size": {
-      "__type__": "cc.Vec3",
-      "x": 1.4,
-      "y": 0.5,
-      "z": 0.9
-    },
-    "_id": ""
-  },
-  {
-    "__type__": "cc.CompPrefabInfo",
-    "fileId": "ad95BQ4RZNVZIO6o9kM+U4"
   },
   {
     "__type__": "f5d15IDOCVEj44TERxdVXC0",
@@ -616,7 +579,7 @@
     },
     "_enabled": true,
     "__prefab": {
-      "__id__": 41
+      "__id__": 39
     },
     "stablePoints": [],
     "_id": ""
@@ -635,7 +598,7 @@
     },
     "_enabled": true,
     "__prefab": {
-      "__id__": 43
+      "__id__": 41
     },
     "_group": 2,
     "_type": 4,
@@ -661,6 +624,41 @@
   {
     "__type__": "cc.CompPrefabInfo",
     "fileId": "010DVAbrdNzbsjHutM8hOO"
+  },
+  {
+    "__type__": "cc.BoxCollider",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 1
+    },
+    "_enabled": true,
+    "__prefab": {
+      "__id__": 43
+    },
+    "_material": {
+      "__uuid__": "e6c61bc2-31aa-4086-a5d9-ac2f2b5a0967",
+      "__expectedType__": "cc.PhysicsMaterial"
+    },
+    "_isTrigger": false,
+    "_center": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_size": {
+      "__type__": "cc.Vec3",
+      "x": 1.4,
+      "y": 0.5,
+      "z": 0.9
+    },
+    "_id": ""
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "ad95BQ4RZNVZIO6o9kM+U4"
   },
   {
     "__type__": "cc.PrefabInfo",

@@ -641,7 +641,10 @@
     "__prefab": {
       "__id__": 43
     },
-    "_material": null,
+    "_material": {
+      "__uuid__": "e6c61bc2-31aa-4086-a5d9-ac2f2b5a0967",
+      "__expectedType__": "cc.PhysicsMaterial"
+    },
     "_isTrigger": false,
     "_center": {
       "__type__": "cc.Vec3",

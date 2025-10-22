@@ -5,6 +5,7 @@ import { GameConfig } from '../Core/GameConfig';
 import { FloatingItem } from './ItemState/FloatingItem';
 import { LinePoint } from './Pot/LinePoint';
 import { LevelController } from '../Core/LevelController';
+import { GameManager } from '../Core/GameManager';
 const { ccclass, property } = _decorator;
 
 export enum ItemState
@@ -59,34 +60,32 @@ export class Item extends Component
     public async onPick (): Promise<void>
     {
         // Thử tìm BoxSlot phù hợp trong BoxContainer
-
         const boxContainer = BoxContainer.Instance;
         const availableBoxSlot = boxContainer.findSlotForItem( this.id );
         if ( availableBoxSlot )
         {
-            this.switchState( ItemState.Moveving );
-            // await new Promise( resolve => setTimeout( resolve, 1000 ) );
-            availableBoxSlot.addItem( this, GameConfig.ITEM_MOVE_HEIGHT, GameConfig.ItemMovingScaleMulti );
-            this.linePost.onPickItem( this.node );
-            LevelController.Instance.spawnNewItem();
+            this.handleItemMove( availableBoxSlot );
             return;
         }
 
         // Nếu không tìm thấy BoxSlot phù hợp, thử tìm ShelfSlot
         const shelfContainer = ShelfContainer.Instance;
-        if ( shelfContainer )
+        const availableShelfSlot = shelfContainer.findShelfSlot();
+        if ( availableShelfSlot )
         {
-            const availableShelfSlot = shelfContainer.findShelfSlot();
-            if ( availableShelfSlot )
-            {
-                availableShelfSlot.addItem( this, GameConfig.ITEM_MOVE_HEIGHT, GameConfig.ItemMovingScaleMulti );
-                this.switchState( ItemState.Moveving );
-                this.linePost.onPickItem( this.node );
-                LevelController.Instance.spawnNewItem();
-                return;
-            }
+            this.handleItemMove( availableShelfSlot );
         }
+    }
 
+    private handleItemMove ( slot: any ): void
+    {
+        GameManager.Instance.checkLastItemToStore();
+
+        this.switchState( ItemState.Moveving );
+        slot.addItem( this, GameConfig.ITEM_MOVE_HEIGHT, GameConfig.ItemMovingScaleMulti );
+        this.linePost.onPickItem( this.node );
+        LevelController.Instance.spawnNewItem();
+        GameManager.Instance.pickedItem++;
 
     }
     //#endregion

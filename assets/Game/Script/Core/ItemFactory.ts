@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, Prefab, instantiate, Vec3 } from 'cc';
+import { _decorator, Component, Node, Prefab, instantiate, Vec3, PhysicMaterial, Collider } from 'cc';
 import { LevelData } from '../Data/LevelData';
 import { Item } from '../Component/Item';
 import { GameConfig } from './GameConfig';
@@ -11,6 +11,8 @@ export class ItemFactory extends Component
     public spawnParent: Node = null;
     @property( LevelData )
     private levelData: LevelData = null!;
+    @property(PhysicMaterial)
+    public physicsMaterial: PhysicMaterial = null!;
 
 
     private itemPool: Node[][] = [];
@@ -60,6 +62,9 @@ export class ItemFactory extends Component
                 if ( this.spawnParent )
                 {
                     itemNode.setParent( this.spawnParent );
+                    itemNode.getComponentsInChildren(Collider).forEach((collider) => {
+                        collider.material = this.physicsMaterial;
+                    });
                 }
 
                 pool.push( itemNode );

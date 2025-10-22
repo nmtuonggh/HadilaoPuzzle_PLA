@@ -2,6 +2,16 @@
 
 Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại trong file này.
 
+## [Unreleased] - 2025-10-22
+
+### Changed
+- **Optimize** `Item.onPick()` trong `Item.ts`:
+  - Extract common logic thành private method `handleItemMove()` để loại bỏ code duplication
+  - Chuẩn hóa thứ tự gọi `switchState()` luôn trước `addItem()` cho cả BoxSlot và ShelfSlot
+  - Improve readability với early return pattern rõ ràng hơn (check `!shelfContainer` trực tiếp)
+  - Giảm code từ 30 lines xuống 18 lines (~40% reduction)
+  - Apply SOLID principles: Single Responsibility với `handleItemMove()` method
+
 ## [Unreleased] - 2025-10-15
 
 ### Added

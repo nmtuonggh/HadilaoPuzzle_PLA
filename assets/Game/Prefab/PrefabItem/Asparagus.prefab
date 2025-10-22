@@ -25,14 +25,11 @@
         "__id__": 14
       },
       {
-        "__id__": 25
+        "__id__": 26
       }
     ],
     "_active": true,
     "_components": [
-      {
-        "__id__": 36
-      },
       {
         "__id__": 38
       },
@@ -41,10 +38,13 @@
       },
       {
         "__id__": 42
+      },
+      {
+        "__id__": 44
       }
     ],
     "_prefab": {
-      "__id__": 44
+      "__id__": 46
     },
     "_lpos": {
       "__type__": "cc.Vec3",
@@ -286,6 +286,9 @@
       },
       {
         "__id__": 24
+      },
+      {
+        "__id__": 25
       }
     ],
     "removedComponents": []
@@ -383,20 +386,30 @@
     }
   },
   {
+    "__type__": "CCPropertyOverrideInfo",
+    "targetInfo": {
+      "__id__": 23
+    },
+    "propertyPath": [
+      "radius"
+    ],
+    "value": 0.5
+  },
+  {
     "__type__": "cc.Node",
     "_objFlags": 0,
     "_parent": {
       "__id__": 1
     },
     "_prefab": {
-      "__id__": 26
+      "__id__": 27
     },
     "__editorExtras__": {}
   },
   {
     "__type__": "cc.PrefabInfo",
     "root": {
-      "__id__": 25
+      "__id__": 26
     },
     "asset": {
       "__uuid__": "0c74437d-ee8a-4654-9bb9-99d2d113b4b5",
@@ -404,7 +417,7 @@
     },
     "fileId": "da+EFrZ/lD/4bFnJwPhGMt",
     "instance": {
-      "__id__": 27
+      "__id__": 28
     },
     "targetOverrides": null
   },
@@ -418,10 +431,7 @@
     "mountedComponents": [],
     "propertyOverrides": [
       {
-        "__id__": 28
-      },
-      {
-        "__id__": 30
+        "__id__": 29
       },
       {
         "__id__": 31
@@ -433,7 +443,13 @@
         "__id__": 33
       },
       {
-        "__id__": 35
+        "__id__": 34
+      },
+      {
+        "__id__": 36
+      },
+      {
+        "__id__": 37
       }
     ],
     "removedComponents": []
@@ -441,7 +457,7 @@
   {
     "__type__": "CCPropertyOverrideInfo",
     "targetInfo": {
-      "__id__": 29
+      "__id__": 30
     },
     "propertyPath": [
       "_name"
@@ -457,7 +473,7 @@
   {
     "__type__": "CCPropertyOverrideInfo",
     "targetInfo": {
-      "__id__": 29
+      "__id__": 30
     },
     "propertyPath": [
       "_lpos"
@@ -472,7 +488,7 @@
   {
     "__type__": "CCPropertyOverrideInfo",
     "targetInfo": {
-      "__id__": 29
+      "__id__": 30
     },
     "propertyPath": [
       "_lrot"
@@ -488,7 +504,7 @@
   {
     "__type__": "CCPropertyOverrideInfo",
     "targetInfo": {
-      "__id__": 29
+      "__id__": 30
     },
     "propertyPath": [
       "_euler"
@@ -503,13 +519,13 @@
   {
     "__type__": "CCPropertyOverrideInfo",
     "targetInfo": {
-      "__id__": 34
+      "__id__": 35
     },
     "propertyPath": [
       "position"
     ],
     "value": {
-      "__id__": 25
+      "__id__": 26
     }
   },
   {
@@ -521,7 +537,7 @@
   {
     "__type__": "CCPropertyOverrideInfo",
     "targetInfo": {
-      "__id__": 34
+      "__id__": 35
     },
     "propertyPath": [
       "floatingNode"
@@ -529,6 +545,16 @@
     "value": {
       "__id__": 1
     }
+  },
+  {
+    "__type__": "CCPropertyOverrideInfo",
+    "targetInfo": {
+      "__id__": 35
+    },
+    "propertyPath": [
+      "radius"
+    ],
+    "value": 0.5
   },
   {
     "__type__": "8425092yehLqqjCBwGP/9G4",
@@ -540,7 +566,7 @@
     },
     "_enabled": true,
     "__prefab": {
-      "__id__": 37
+      "__id__": 39
     },
     "id": 0,
     "state": 1,
@@ -560,7 +586,7 @@
     },
     "_enabled": true,
     "__prefab": {
-      "__id__": 39
+      "__id__": 41
     },
     "stablePoints": [
       null,
@@ -582,12 +608,12 @@
     },
     "_enabled": true,
     "__prefab": {
-      "__id__": 41
+      "__id__": 43
     },
     "_group": 2,
     "_type": 1,
     "_mass": 25,
-    "_allowSleep": true,
+    "_allowSleep": false,
     "_linearDamping": 0.99,
     "_angularDamping": 0.5,
     "_useGravity": false,
@@ -619,9 +645,12 @@
     },
     "_enabled": true,
     "__prefab": {
-      "__id__": 43
+      "__id__": 45
     },
-    "_material": null,
+    "_material": {
+      "__uuid__": "e6c61bc2-31aa-4086-a5d9-ac2f2b5a0967",
+      "__expectedType__": "cc.PhysicsMaterial"
+    },
     "_isTrigger": false,
     "_center": {
       "__type__": "cc.Vec3",
@@ -633,7 +662,7 @@
       "__type__": "cc.Vec3",
       "x": 0.25,
       "y": 0.25,
-      "z": 1.324
+      "z": 1.447
     },
     "_id": ""
   },
@@ -653,9 +682,6 @@
     "instance": null,
     "targetOverrides": [
       {
-        "__id__": 45
-      },
-      {
         "__id__": 47
       },
       {
@@ -663,11 +689,14 @@
       },
       {
         "__id__": 51
+      },
+      {
+        "__id__": 53
       }
     ],
     "nestedPrefabInstanceRoots": [
       {
-        "__id__": 25
+        "__id__": 26
       },
       {
         "__id__": 14
@@ -680,7 +709,7 @@
   {
     "__type__": "cc.TargetOverrideInfo",
     "source": {
-      "__id__": 38
+      "__id__": 40
     },
     "sourceInfo": null,
     "propertyPath": [
@@ -688,29 +717,6 @@
       "2"
     ],
     "target": null,
-    "targetInfo": {
-      "__id__": 46
-    }
-  },
-  {
-    "__type__": "cc.TargetInfo",
-    "localID": [
-      "aadcogPDhLrbfcRrUSEFWR"
-    ]
-  },
-  {
-    "__type__": "cc.TargetOverrideInfo",
-    "source": {
-      "__id__": 38
-    },
-    "sourceInfo": null,
-    "propertyPath": [
-      "stablePoints",
-      "0"
-    ],
-    "target": {
-      "__id__": 14
-    },
     "targetInfo": {
       "__id__": 48
     }
@@ -724,15 +730,15 @@
   {
     "__type__": "cc.TargetOverrideInfo",
     "source": {
-      "__id__": 38
+      "__id__": 40
     },
     "sourceInfo": null,
     "propertyPath": [
       "stablePoints",
-      "1"
+      "0"
     ],
     "target": {
-      "__id__": 25
+      "__id__": 14
     },
     "targetInfo": {
       "__id__": 50
@@ -747,7 +753,30 @@
   {
     "__type__": "cc.TargetOverrideInfo",
     "source": {
-      "__id__": 38
+      "__id__": 40
+    },
+    "sourceInfo": null,
+    "propertyPath": [
+      "stablePoints",
+      "1"
+    ],
+    "target": {
+      "__id__": 26
+    },
+    "targetInfo": {
+      "__id__": 52
+    }
+  },
+  {
+    "__type__": "cc.TargetInfo",
+    "localID": [
+      "aadcogPDhLrbfcRrUSEFWR"
+    ]
+  },
+  {
+    "__type__": "cc.TargetOverrideInfo",
+    "source": {
+      "__id__": 40
     },
     "sourceInfo": null,
     "propertyPath": [
@@ -756,7 +785,7 @@
     ],
     "target": null,
     "targetInfo": {
-      "__id__": 52
+      "__id__": 54
     }
   },
   {

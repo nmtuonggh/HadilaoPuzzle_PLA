@@ -34,10 +34,7 @@ export class LevelController extends Component
         LevelController.Instance = this;
     }
 
-    protected start (): void
-    {
-        this.initLevel();
-    }
+   
 
     initLevel (): void
     {
