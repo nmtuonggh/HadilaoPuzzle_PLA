@@ -45,7 +45,7 @@
             "_value": true
           },
           "ui-skew": {
-            "_value": true
+            "_value": false
           },
           "affine-transform": {
             "_value": true
@@ -58,7 +58,7 @@
           },
           "physics": {
             "_value": true,
-            "_option": "physics-cannon"
+            "_option": "physics-ammo"
           },
           "physics-ammo": {
             "_value": true,
@@ -137,7 +137,7 @@
             "_value": false
           },
           "terrain": {
-            "_value": true
+            "_value": false
           },
           "light-probe": {
             "_value": true
@@ -168,10 +168,10 @@
             "_value": false
           },
           "marionette": {
-            "_value": true
+            "_value": false
           },
           "procedural-animation": {
-            "_value": true
+            "_value": false
           },
           "custom-pipeline-post-process": {
             "_value": false
@@ -191,7 +191,8 @@
           }
         },
         "flags": {
-          "LOAD_SPINE_MANUALLY": false
+          "LOAD_SPINE_MANUALLY": false,
+          "LOAD_BULLET_MANUALLY": false
         },
         "includeModules": [
           "2d",
@@ -205,20 +206,16 @@
           "graphics",
           "intersection-2d",
           "light-probe",
-          "marionette",
           "particle",
           "particle-2d",
-          "physics-cannon",
+          "physics-ammo",
           "primitive",
-          "procedural-animation",
           "profiler",
           "rich-text",
           "skeletal-animation",
           "spine-3.8",
-          "terrain",
           "tween",
           "ui",
-          "ui-skew",
           "video",
           "websocket",
           "webview"

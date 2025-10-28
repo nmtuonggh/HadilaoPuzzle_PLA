@@ -91,6 +91,22 @@
       "scenes": [
         "94654cd5-cfc8-4ae2-b43a-814baecef88a@05a17"
       ]
+    },
+    "tangents": 1,
+    "meshOptimize": {
+      "enable": false
+    },
+    "meshSimplify": {
+      "enable": false
+    },
+    "meshCluster": {
+      "enable": false
+    },
+    "meshCompress": {
+      "enable": true,
+      "encode": false,
+      "compress": false,
+      "quantize": false
     }
   }
 }

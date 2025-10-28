@@ -91,6 +91,32 @@
       "scenes": [
         "a39a3ae9-d451-4f90-9f3c-707a490cc2fa@4502c"
       ]
+    },
+    "tangents": 1,
+    "meshCluster": {
+      "enable": false
+    },
+    "meshOptimize": {
+      "enable": false
+    },
+    "meshCompress": {
+      "encode": true,
+      "compress": true,
+      "quantize": true
+    },
+    "legacyFbxImporter": false,
+    "allowMeshDataAccess": true,
+    "addVertexColor": false,
+    "generateLightmapUVNode": false,
+    "meshOptimizer": {
+      "enable": false,
+      "algorithm": "simplify",
+      "simplifyOptions": {
+        "targetRatio": 1,
+        "enableSmartLink": true,
+        "agressiveness": 7,
+        "maxIterationCount": 100
+      }
     }
   }
 }

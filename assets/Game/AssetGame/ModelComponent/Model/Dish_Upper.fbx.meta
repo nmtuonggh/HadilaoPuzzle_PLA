@@ -215,10 +215,10 @@
       "overdraw": true
     },
     "meshCompress": {
-      "enable": false,
-      "encode": true,
-      "compress": true,
-      "quantize": true
+      "enable": true,
+      "encode": false,
+      "compress": false,
+      "quantize": false
     },
     "meshCluster": {
       "enable": false

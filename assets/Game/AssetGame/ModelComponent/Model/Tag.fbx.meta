@@ -144,19 +144,19 @@
     },
     "tangents": 1,
     "meshOptimize": {
-      "enable": true,
+      "enable": false,
       "vertexCache": true,
       "vertexFetch": true,
       "overdraw": true
     },
     "meshCompress": {
       "enable": true,
-      "encode": true,
-      "compress": true,
-      "quantize": true
+      "encode": false,
+      "compress": false,
+      "quantize": false
     },
     "meshCluster": {
-      "enable": true
+      "enable": false
     },
     "meshSimplify": {
       "enable": false

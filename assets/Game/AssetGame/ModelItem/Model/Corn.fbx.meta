@@ -93,13 +93,16 @@
       ]
     },
     "meshOptimize": {
-      "enable": true
+      "enable": false
     },
     "meshCluster": {
-      "enable": true
+      "enable": false
     },
     "meshCompress": {
-      "enable": true
+      "enable": true,
+      "encode": true,
+      "compress": true,
+      "quantize": true
     },
     "normals": 2,
     "tangents": 1

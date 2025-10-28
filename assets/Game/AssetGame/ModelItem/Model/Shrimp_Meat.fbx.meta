@@ -92,6 +92,31 @@
         "6a222665-3c14-412c-ab54-180af0b5b3f6@5ed25"
       ]
     },
-    "tangents": 1
+    "tangents": 1,
+    "meshCluster": {
+      "enable": false
+    },
+    "meshOptimize": {
+      "enable": false
+    },
+    "meshCompress": {
+      "encode": true,
+      "compress": true,
+      "quantize": true
+    },
+    "legacyFbxImporter": false,
+    "allowMeshDataAccess": true,
+    "addVertexColor": false,
+    "generateLightmapUVNode": false,
+    "meshOptimizer": {
+      "enable": false,
+      "algorithm": "simplify",
+      "simplifyOptions": {
+        "targetRatio": 1,
+        "enableSmartLink": true,
+        "agressiveness": 7,
+        "maxIterationCount": 100
+      }
+    }
   }
 }
