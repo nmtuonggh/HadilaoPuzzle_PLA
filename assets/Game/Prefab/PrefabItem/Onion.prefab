@@ -743,6 +743,10 @@
     },
     "id": 0,
     "state": 1,
+    "sprite": {
+      "__uuid__": "550ca6ea-2484-4869-a4db-7545c7afc4ff@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
     "_id": ""
   },
   {

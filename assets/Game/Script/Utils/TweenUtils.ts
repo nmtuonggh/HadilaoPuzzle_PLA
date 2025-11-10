@@ -276,5 +276,53 @@ export function parallel(tweens: TweenUtils[]) {
   return api;
 }
 
+/**
+ * Chạy tuần tự nhiều TweenUtils theo thứ tự.
+ * - Tween tiếp theo chỉ bắt đầu sau khi tween trước hoàn thành
+ * - .call(cb) có thể gọi TRƯỚC hoặc SAU .start()
+ * - Callback được gọi sau khi tất cả tweens hoàn tất
+ */
+export function sequential(tweens: TweenUtils[]) {
+  const callbacks: Array<() => void> = [];
+  let completed = false;
+  let started = false;
+
+  // Chạy tweens theo thứ tự bằng Promise chain
+  const done = (async () => {
+    for (const t of tweens) {
+      t.start();
+      await t.done;
+    }
+  })().then(() => {
+    completed = true;
+    for (const cb of callbacks) {
+      try { cb(); } catch (e) { console.error(e); }
+    }
+  });
+
+  const start = () => {
+    if (started) return api;
+    started = true;
+    // Trigger promise chain
+    done.catch((e) => console.error('Sequential tween error:', e));
+    return api;
+  };
+
+  const call = (cb: () => void) => {
+    if (!cb) return api;
+    if (completed) {
+      try { cb(); } catch (e) { console.error(e); }
+    } else {
+      callbacks.push(cb);
+    }
+    return api;
+  };
+
+  const stop = () => { tweens.forEach((t) => t.stop()); };
+
+  const api = { start, call, stop, done };
+  return api;
+}
+
 // Export easing để dùng như easing.cubicOut, 'quadInOut', ...
 export { easing };

@@ -58,7 +58,7 @@
           },
           "physics": {
             "_value": true,
-            "_option": "physics-ammo"
+            "_option": "physics-cannon"
           },
           "physics-ammo": {
             "_value": true,
@@ -168,10 +168,10 @@
             "_value": false
           },
           "marionette": {
-            "_value": false
+            "_value": true
           },
           "procedural-animation": {
-            "_value": false
+            "_value": true
           },
           "custom-pipeline-post-process": {
             "_value": false
@@ -191,8 +191,7 @@
           }
         },
         "flags": {
-          "LOAD_SPINE_MANUALLY": false,
-          "LOAD_BULLET_MANUALLY": false
+          "LOAD_SPINE_MANUALLY": false
         },
         "includeModules": [
           "2d",
@@ -206,10 +205,12 @@
           "graphics",
           "intersection-2d",
           "light-probe",
+          "marionette",
           "particle",
           "particle-2d",
-          "physics-ammo",
+          "physics-cannon",
           "primitive",
+          "procedural-animation",
           "profiler",
           "rich-text",
           "skeletal-animation",

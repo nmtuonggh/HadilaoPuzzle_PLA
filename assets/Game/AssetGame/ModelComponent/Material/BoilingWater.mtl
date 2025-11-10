@@ -27,12 +27,12 @@
     {
       "colorWater": {
         "__type__": "cc.Color",
-        "r": 109,
-        "g": 15,
-        "b": 4,
+        "r": 162,
+        "g": 70,
+        "b": 59,
         "a": 255
       },
-      "depth": 3.57,
+      "depth": 0.82,
       "colorDepth": {
         "__type__": "cc.Color",
         "r": 109,
@@ -40,8 +40,8 @@
         "b": 4,
         "a": 255
       },
-      "transparency": 0.85,
-      "foamWidth": 14.65,
+      "transparency": 0.8,
+      "foamWidth": 13.9,
       "foamEdge": 10,
       "noiseTex": {
         "__uuid__": "4833a49d-3074-428b-9f86-bfd338a868d1@6c48a",
@@ -69,6 +69,7 @@
       "glowAnimSpeed": 1.7,
       "radialSpeed": 0.2,
       "centerDimming": 0,
+      "shimmerIntensity": 0.1,
       "burstIntensity": 0.67,
       "hotSpotColor": {
         "__type__": "cc.Color",

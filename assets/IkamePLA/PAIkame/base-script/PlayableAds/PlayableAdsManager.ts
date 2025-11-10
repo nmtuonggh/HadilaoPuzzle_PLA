@@ -84,9 +84,8 @@ export class PlayableAdsManager extends SingletonInSceneComponent
     SetLinkStore ()
     {
         // Điều chỉnh lại link này theo từng dự án
-
         this.urlPlayStore = "https://play.google.com/store/apps/details?id=com.ig.hot.pot";
-        this.urlAppStore = "https://play.google.com/store/apps/details?id=com.ig.hot.pot";
+        this.urlAppStore = "https://apps.apple.com/vn/app/hot-pot-go/id6754552669?l=vi";
         super_html_playable.set_google_play_url( this.urlPlayStore );
         super_html_playable.set_app_store_url( this.urlAppStore );
         console.log( "iKame Playstore :" + this.urlPlayStore )

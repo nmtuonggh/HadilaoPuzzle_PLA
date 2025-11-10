@@ -50,13 +50,14 @@ export class ItemFactory extends Component
         {
             const itemData = this.levelData.itemDataList[ i ];
             const count = itemCounts[ i ];
+            itemData.id = i;
 
             // Tạo pool cho loại item này
             const pool: Node[] = [];
             for ( let j = 0; j < count; j++ )
             {
                 const itemNode = instantiate( itemData.prefab );
-                itemNode.getComponent( Item ).Id = itemData.id;
+                itemNode.getComponent( Item ).Id = i;
                 itemNode.active = false;
 
                 if ( this.spawnParent )
@@ -93,7 +94,6 @@ export class ItemFactory extends Component
             // Set vị trí spawn
             itemNode.setWorldPosition( worldPosition );
             itemNode.active = true;
-            itemNode.setScale( GameConfig.ITEM_START_SCALE );
             this.currentSpawnIndex++;
         }
 

@@ -1,4 +1,4 @@
-import { _decorator, Component, MeshRenderer, Node, Material, Enum, Collider, ERigidBodyType, BoxCollider, SphereCollider, CylinderCollider, log } from 'cc';
+import { _decorator, Component, MeshRenderer, Node, Material, Enum, Collider, ERigidBodyType, BoxCollider, SphereCollider, CylinderCollider, log, Sprite, SpriteFrame } from 'cc';
 import { BoxContainer } from './Container/BoxContainer';
 import { ShelfContainer } from './Container/ShelfContainer';
 import { GameConfig } from '../Core/GameConfig';
@@ -26,6 +26,8 @@ export class Item extends Component
     private id: number = 0;
     @property( { type: Enum( ItemState ) } )
     private state: ItemState = ItemState.Sinking;
+    @property(SpriteFrame)
+    private sprite: SpriteFrame | null = null;
 
     public linePost: LinePoint | null = null;
 
@@ -108,6 +110,7 @@ export class Item extends Component
                 this.floatingItem.RigidBody.type = ERigidBodyType.KINEMATIC;
                 this.setColliderState( false );
                 this.floatingItem.enabled = false;
+                this.floatingItem.RigidBody.angularDamping = GameConfig.ANGULAR_DAMPING_SINKING;
                 break;
             case ItemState.Floating:
                 this.floatingItem.RigidBody.type = ERigidBodyType.DYNAMIC;

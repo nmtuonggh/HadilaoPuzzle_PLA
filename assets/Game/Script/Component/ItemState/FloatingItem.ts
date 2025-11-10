@@ -56,6 +56,7 @@ export class FloatingItem extends Component
         } );
     }
 
+    //#region LimitVelocity
     limitVelocity (): void
     {
         // Giới hạn vận tốc để tránh dao động quá mạnh
@@ -72,6 +73,7 @@ export class FloatingItem extends Component
         }
     }
 
+    //#region LimitAngularVelocity
     limitAngularVelocity (): void
     {
         // Giới hạn vận tốc góc để tránh xoay quá nhanh

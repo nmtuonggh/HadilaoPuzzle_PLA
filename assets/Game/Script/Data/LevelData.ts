@@ -1,18 +1,6 @@
 import { _decorator, Component, Node, Prefab } from 'cc';
+import { ItemData } from '../ScriptableObject/ItemData';
 const { ccclass, property } = _decorator;
-
-@ccclass( 'ItemData' )
-export class ItemData
-{
-    @property( Prefab )
-    public prefab: Prefab = null!;
-
-    @property()
-    public weight: number = 1;
-
-    @property()
-    public id: number = 0;
-}
 
 @ccclass( 'LevelData' )
 export class LevelData extends Component
@@ -22,6 +10,7 @@ export class LevelData extends Component
     public totalItem: number = 0;
     @property([ ItemData ] )
     public itemDataList: ItemData[] = [];
+    @property()
  
     private spawnOrder: number[] = [];
     private itemCounts: number[] = [];

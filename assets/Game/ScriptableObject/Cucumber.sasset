@@ -1,0 +1,17 @@
+{
+  "__type__": "fcea1YtPX5G47zMJs8Qqhru",
+  "_name": "Cucumber",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "prefab": {
+    "__uuid__": "cb7d9d80-09c2-48d0-a79c-cceaff6fcaa1",
+    "__expectedType__": "cc.Prefab"
+  },
+  "icon": {
+    "__uuid__": "d1a5e16b-7ff8-4087-a5a1-08a3d1ee878d@f9941",
+    "__expectedType__": "cc.SpriteFrame"
+  },
+  "weight": 1,
+  "id": 5
+}

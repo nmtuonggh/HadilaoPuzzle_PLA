@@ -99,7 +99,7 @@
       "enable": false
     },
     "meshCompress": {
-      "enable": true,
+      "enable": false,
       "encode": true,
       "compress": true,
       "quantize": true

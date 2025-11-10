@@ -1,4 +1,4 @@
-import { _decorator, Component, instantiate, Node, Prefab, Vec3 } from 'cc';
+import { _decorator, Component, instantiate, Node, Prefab, SpriteFrame, Vec3 } from 'cc';
 import { ContainSlot } from './ContainSlot';
 import { BoxSlot } from './BoxSlot';
 import { ShelfContainer } from './ShelfContainer';
@@ -133,19 +133,8 @@ export class BoxContainer extends Component
 
         box.Id = id;
 
-        let model = this.findModelForTaget( id );
-        model.setParent( boxNode.getComponent( Box ).modelNode );
-        model.setPosition( 0, 0, 0 );
-        let startScale = model.scale;
-        model.setScale( startScale.x * 0.5, startScale.y * 0.5, startScale.z * 0.5 );
-        if ( model.name === "Shrimp_Meat" )
-        {
-            model.eulerAngles = new Vec3( 0, 0, 90 );
-        }
-        else
-        {
-            model.eulerAngles = new Vec3( 90, 0, 90 );
-        }
+        let icon = this.findSpriteFrame( id );
+        box.spriteFrame.spriteFrame = icon;
 
         boxNode.setParent( this.spawnPosition );
         boxNode.setPosition( 0, 0, 0 );
@@ -169,25 +158,14 @@ export class BoxContainer extends Component
         } )
     }
 
-    findModelForTaget ( itemId: number ): Node
+    findSpriteFrame ( itemId: number ): SpriteFrame
     {
-        let model;
-        this.levelData.itemDataList.forEach( ( itemData ) =>
+        let itemData = this.levelData.itemDataList.find( ( item ) => item.id === itemId );
+        if ( itemData )
         {
-            if ( itemData.id === itemId )
-            {
-                model = instantiate( itemData.prefab );
-            }
-        } )
-        if ( model )
-        {
-            return model.children[ 0 ];
+            return itemData.icon;
         }
-        else
-        {
-            console.error( `Model not found for item ID: ${ itemId }` );
-            return null;
-        }
+        return null;
     }
 
     //#region InitContainSlot
@@ -196,7 +174,10 @@ export class BoxContainer extends Component
         this.containSlots = [];
         this.node.getComponentsInChildren( ContainSlot ).forEach( ( containSlot ) =>
         {
-            this.containSlots.push( containSlot );
+            if ( containSlot.node.active )
+            {
+                this.containSlots.push( containSlot );
+            }
         } );
     }
 

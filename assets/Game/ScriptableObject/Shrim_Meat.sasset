@@ -1,0 +1,17 @@
+{
+  "__type__": "fcea1YtPX5G47zMJs8Qqhru",
+  "_name": "Shrim_Meat",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "prefab": {
+    "__uuid__": "24fdca88-8692-44a3-a824-5d56aaeb1603",
+    "__expectedType__": "cc.Prefab"
+  },
+  "icon": {
+    "__uuid__": "b47241b0-e522-4c8f-91f8-8d54dcce9613@f9941",
+    "__expectedType__": "cc.SpriteFrame"
+  },
+  "weight": 1,
+  "id": 11
+}

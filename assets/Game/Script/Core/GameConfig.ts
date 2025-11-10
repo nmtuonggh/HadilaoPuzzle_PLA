@@ -15,22 +15,28 @@ export class GameConfig
     //#region Item
     public static ITEM_MOVE_HEIGHT = 8;
     public static ITEM_MOVE_SHELF_TO_BOX_HEIGHT = 3;
-    public static ITEM_START_SCALE =  new Vec3( 1.1, 1.1, 1.1 );
+    public static ITEM_START_SCALE = new Vec3( 1.1, 1.1, 1.1 );
     //#endregion
 
     //#region Physics
-    public static ARCHIMEDES_FORCE_MULTIPLIER = 10;
-    public static WATER_LEVEL = -2;
-    public static GRAVITY_MULTIPLIER = 5;
-    public static MAX_VELOCITY = 1;
-    public static MAX_ANGULAR_VELOCITY = 0.05;
-    public static BOILING_FORCE_MULTIPLIER = 5;
+    public static ARCHIMEDES_FORCE_MULTIPLIER = 50;
+    public static WATER_LEVEL = -1.8;
+    public static GRAVITY_MULTIPLIER = 10;
+    // Tăng max velocity để cho phép chuyển động mượt mà hơn
+    public static MAX_VELOCITY = 15;
+    public static MAX_ANGULAR_VELOCITY = 10;
+    // Giảm boiling force để tạo chuyển động nhẹ nhàng thay vì giật cục
+    public static BOILING_FORCE_MULTIPLIER = 15;
     //#endregion
 
     //#region RigidBodyDynamic
-    public static MASS = 10;
-    public static LINEAR_DAMPING = 0.9;
-    public static ANGULAR_DAMPING = 0.9;
+    // Tăng mass để vật ổn định hơn, không bị văng bởi force nhỏ
+    public static MASS = 50;
+    // Tăng damping để smooth motion, giảm dao động
+    public static LINEAR_DAMPING = 0.7;
+    public static ANGULAR_DAMPING = 0.99;
+    public static ANGULAR_DAMPING_SINKING = 1;
+
     public static LINEAR_FACTOR = new Vec3( 1, 1, 1 );
     public static ANGULAR_FACTOR = new Vec3( 1, 1, 1 );
     //#endregion

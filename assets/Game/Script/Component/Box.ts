@@ -1,5 +1,5 @@
-import { _decorator, Component, Label, log, Node, Vec3 } from 'cc';
-import { parallel, tweenUtils } from '../Utils/TweenUtils';
+import { _decorator, Component, Label, log, Node, SpriteFrame, SpriteRenderer, Vec3 } from 'cc';
+import { parallel, sequential, tweenUtils } from '../Utils/TweenUtils';
 import { BoxSlot } from './Container/BoxSlot';
 import { ContainSlot } from './Container/ContainSlot';
 import { BoxContainer } from './Container/BoxContainer';
@@ -17,12 +17,13 @@ export class Box extends Component
     private id: number = 0;
     @property( ContainSlot )
     private containSlot: ContainSlot | null = null;
-    @property( Node )
-    modelNode: Node | null = null;
+    @property( SpriteRenderer )
+    spriteFrame: SpriteRenderer | null = null;
     @property( Label )
     labelNode: Label | null = null;
-
-    currenItem : number = 0;
+    @property( Node )
+    oderNode: Node | null = null;
+    currenItem: number = 0;
 
     //#endregion
 
@@ -67,8 +68,16 @@ export class Box extends Component
     {
         log( "animComplete" );
         AudioManager.instance.playOderComplete();
-        tweenUtils( this.node )
-            .to( 0.5, { scale: new Vec3( 0, 0, 0 ) }, { easing: 'cubicIn' } )
+
+        let tween1 = tweenUtils( this.oderNode )
+            .to( 0.25, { scale: new Vec3( 0, 0, 0 ) }, { easing: 'backIn' } );
+        let tween2 = tweenUtils( this.node )
+            .to( 0.8, { position: this.node.getPosition().add3f( 0, 1, -0.5 ) }, { easing: 'backOut' } );
+        let tween3 = tweenUtils( this.node )
+            .to( 0.5, { position: this.node.getPosition().add3f( 10, 1, 0 ), height: 2 }, { easing: 'cubicIn' } );
+        
+        // Chạy 3 tweens theo thứ tự: tween1 -> tween2 -> tween3
+        sequential( [ tween1, tween2, tween3 ] )
             .call( () =>
             {
                 BoxContainer.Instance.onBoxComplete( this.containSlot );
@@ -76,6 +85,7 @@ export class Box extends Component
             } )
             .start();
     }
+
     //#endregion
 }
 

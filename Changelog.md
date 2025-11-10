@@ -2,9 +2,78 @@
 
 Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại trong file này.
 
+## [Unreleased] - 2025-11-08
+
+### Added
+- Implement Sequential Tween System trong `TweenUtils.ts`:
+  - Thêm function `sequential(tweens: TweenUtils[])` để chạy nhiều tweens theo thứ tự tuần tự
+  - Tween tiếp theo chỉ bắt đầu sau khi tween trước hoàn thành
+  - Sử dụng async/await pattern để chain promises từ `tween.done`
+  - API tương tự `parallel()`: `.start()`, `.call()`, `.stop()`, expose `.done`
+  - Callback được gọi sau khi tất cả tweens hoàn tất
+  - Error handling với try/catch trong callbacks
+- Update `Box.ts` để sử dụng Sequential Tween System:
+  - Import `sequential` từ TweenUtils
+  - Sử dụng `sequential([tween1, tween2, tween3])` trong method `animComplete()`
+  - Chạy 3 tweens theo thứ tự: scale down orderNode → move up → move away with arc
+  - Callback được gọi sau khi cả 3 tweens hoàn thành để destroy box và notify container
+
 ## [Unreleased] - 2025-10-22
 
 ### Added
+- Tạo 13 file ScriptableObject `.sasset` mới trong `Game/ScriptableObject/` folder:
+  - `Asparagus.sasset` (id: 1)
+  - `Beef_Ball.sasset` (id: 2)
+  - `Broccoli.sasset` (id: 3)
+  - `Crab.sasset` (id: 4)
+  - `Cucumber.sasset` (id: 5)
+  - `Fish_Roe_Bun.sasset` (id: 6)
+  - `Fried_Tofu.sasset` (id: 7)
+  - `HotDog.sasset` (id: 8)
+  - `Mushroom.sasset` (id: 9)
+  - `Onion.sasset` (id: 10)
+  - `Shrim_Meat.sasset` (id: 11)
+  - `Tomato_Slice.sasset` (id: 12)
+  - `a_Base_Item.sasset` (id: 13)
+  - Tất cả files đều có cấu trúc tương tự `Corn.sasset` (id: 0)
+  - Mỗi file có unique id tương ứng với prefab trong `Game/Prefab/PrefabItem/`
+- Tạo 13 material files mới trong `ModelItem/Material/` để match với models:
+  - Tạo `mat_Broccoli.mtl` với texture `Brocoli.png`
+  - Tạo `mat_Button_Mushroom.mtl` với texture `Button_Mushroom.png`
+  - Tạo `mat_Carrot.mtl` với texture `Carot.png`
+  - Tạo `mat_Crab_Stick.mtl` với texture `Crab_Stick.png`
+  - Tạo `mat_Cucumber.mtl` với texture `Cucumber.png`
+  - Tạo `mat_Eggplant.mtl` với texture `Eggplant.png`
+  - Tạo `mat_Fish_Roe_Bun.mtl` với texture `Fish_Roe_Bun.png`
+  - Tạo `mat_KingOyster_Mushroom.mtl` với texture `KingOyster_Mushroom.png`
+  - Tạo `mat_Orange_Slice.mtl` với texture `Orange.png`
+  - Tạo `mat_Salmon.mtl` với texture `Salmon.png`
+  - Tạo `mat_Sliced_lotus_root.mtl` với texture `Slice_Lotus_Root.png`
+  - Tạo `mat_Tempura.mtl` với texture `Tempura.png`
+  - Tạo `mat_Tomato_Slice.mtl` với texture `Tomato_Slice.png`
+  - Tất cả materials đều sử dụng standard effect asset và đúng UUID texture mapping
+  - Đảm bảo mỗi model file (.fbx) đều có material tương ứng với texture đúng
+- Implement Boiling Force Throttle System trong `StablePoint.ts`:
+  - Thêm property `enableBoilingThrottle` để bật/tắt giới hạn tần suất thực thi boiling force (default: true)
+  - Thêm property `boilingExecutionChance` để định nghĩa xác suất thực thi mỗi frame (default: 0.007 = 0.7%)
+  - Implement random probability check trong `applyBoilingForce()` để throttle execution
+  - Logic: Chỉ thực thi boiling force khi Math.random() <= boilingExecutionChance
+  - Tối ưu performance bằng cách giảm số lần tính toán physics force từ mỗi frame xuống 0.7%
+  - Hỗ trợ disable throttle bằng cách set `enableBoilingThrottle = false`
+  - Range slider [0, 1] với step 0.001 trong Inspector để dễ dàng điều chỉnh
+- Convert Unity HotPot Boiling Water shader sang Cocos Creator 3.8.7 trong `Boilling2.effect`:
+  - Chuyển đổi từ Unity URP HLSL sang Cocos GLSL syntax với custom vertex/fragment shaders
+  - Convert properties: `_ColorWater` thành `colorWater`, `_Depth` thành `depthWater`, `_FoamWidth/Edge` thành `foamWidth/Edge`, `_NoiseTex/Bump` thành `noiseTex/Bump`
+  - Thêm properties: `heightStrength` (0.15) cho displacement, `reflectionStrength` (1.0), `foamIntensity` (3.0)
+  - Implement vertex shader với height displacement system: sample noise texture và modify Y position để tạo sóng
+  - Implement fragment shader với 5 effect chính: noise distortion, depth color blending, normal mapping (tangent space transform), view space reflection, animated foam
+  - Thêm utility functions: `PolarCoordinates()` cho circular wave pattern, `smoothstep2()` cho smooth transitions
+  - Implement tangent space normal mapping với TBN matrix transform từ tangent space sang world space
+  - Foam calculation dựa trên world position và time animation (simplified vì không có camera depth texture)
+  - Reflection effect: transform world normal sang view space, sample noise texture với reflected UV
+  - Basic lighting: dot product với fixed light direction (1,1,1)
+  - Hỗ trợ cả opaque và transparent techniques với blend state tương ứng
+  - UV animation với `cc_time` và `noiseControl` (speed.xy, scale.z, bump scale.w)
 - Implement Hand Tween Animation System trong `TutorialController.ts`:
   - Thêm property `initialHandPosition` để lưu vị trí ban đầu của handNode
   - Thêm property `handOffset` kiểu Vec3 để định nghĩa offset tween (default: 0, 50, 0)
@@ -16,6 +85,13 @@ Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại 
   - Console.log để debug và tracking start/end positions
 
 ### Changed
+- **Optimize** Physics parameters trong `GameConfig.ts` để tạo chuyển động lềnh bệnh tự nhiên như topping trong nồi lẩu:
+  - Giảm `BOILING_FORCE_MULTIPLIER` từ 30 → 8 để tạo lực nhẹ nhàng, tránh giật cục
+  - Tăng `MAX_VELOCITY` từ 1 → 3 để cho phép smooth acceleration/deceleration
+  - Tăng `MAX_ANGULAR_VELOCITY` từ 0.05 → 0.3 để xoay mượt mà hơn
+  - Tăng `MASS` từ 10 → 20 để vật ổn định hơn, không bị văng bởi force nhỏ
+  - Tăng `LINEAR_DAMPING` và `ANGULAR_DAMPING` từ 0.9 → 1.5 để tăng "ma sát nước", giảm dao động
+  - Kết hợp với `boilingExecutionChance = 0.007` tạo chuyển động đung đưa tự nhiên thay vì giật từng góc
 - **Optimize** `Item.onPick()` trong `Item.ts`:
   - Extract common logic thành private method `handleItemMove()` để loại bỏ code duplication
   - Chuẩn hóa thứ tự gọi `switchState()` luôn trước `addItem()` cho cả BoxSlot và ShelfSlot

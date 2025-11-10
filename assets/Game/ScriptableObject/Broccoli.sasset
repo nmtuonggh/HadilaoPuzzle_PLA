@@ -1,0 +1,17 @@
+{
+  "__type__": "fcea1YtPX5G47zMJs8Qqhru",
+  "_name": "Broccoli",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "prefab": {
+    "__uuid__": "d0b6e6d2-786b-4904-a731-4512f7446e57",
+    "__expectedType__": "cc.Prefab"
+  },
+  "icon": {
+    "__uuid__": "0c15dee8-3fb1-4122-b356-2370ffbea62b@f9941",
+    "__expectedType__": "cc.SpriteFrame"
+  },
+  "weight": 1,
+  "id": 3
+}

@@ -1,0 +1,147 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "6d82cbb9-9615-4bc1-9797-d7e0a732ba65",
+  "files": [],
+  "subMetas": {
+    "a62fe": {
+      "importer": "gltf-mesh",
+      "uuid": "6d82cbb9-9615-4bc1-9797-d7e0a732ba65@a62fe",
+      "displayName": "",
+      "id": "a62fe",
+      "name": "Scene.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 968
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "fd73d": {
+      "importer": "gltf-embeded-image",
+      "uuid": "6d82cbb9-9615-4bc1-9797-d7e0a732ba65@fd73d",
+      "displayName": "",
+      "id": "fd73d",
+      "name": "DiffuseColor_Texture.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": true,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "4f17a": {
+      "importer": "texture",
+      "uuid": "6d82cbb9-9615-4bc1-9797-d7e0a732ba65@4f17a",
+      "displayName": "",
+      "id": "4f17a",
+      "name": "DiffuseColor_Texture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "6d82cbb9-9615-4bc1-9797-d7e0a732ba65@fd73d"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "09c0f": {
+      "importer": "gltf-material",
+      "uuid": "6d82cbb9-9615-4bc1-9797-d7e0a732ba65@09c0f",
+      "displayName": "",
+      "id": "09c0f",
+      "name": "Slice_Lotus_Root.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "efb29": {
+      "importer": "gltf-scene",
+      "uuid": "6d82cbb9-9615-4bc1-9797-d7e0a732ba65@efb29",
+      "displayName": "",
+      "id": "efb29",
+      "name": "Sliced_lotus_root.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "DiffuseColor_Texture",
+        "uri": "6d82cbb9-9615-4bc1-9797-d7e0a732ba65@fd73d"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "6d82cbb9-9615-4bc1-9797-d7e0a732ba65@a62fe"
+      ],
+      "skeletons": [],
+      "textures": [
+        "6d82cbb9-9615-4bc1-9797-d7e0a732ba65@4f17a"
+      ],
+      "materials": [
+        "6d82cbb9-9615-4bc1-9797-d7e0a732ba65@09c0f"
+      ],
+      "scenes": [
+        "6d82cbb9-9615-4bc1-9797-d7e0a732ba65@efb29"
+      ]
+    },
+    "tangents": 1
+  }
+}

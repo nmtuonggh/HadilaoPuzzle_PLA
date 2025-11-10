@@ -25,6 +25,18 @@ export class StablePoint extends Component
     @property( { type: Enum( EState ) } )
     public state: EState = EState.Above;
 
+    // Boiling throttle settings
+    @property( {
+        tooltip: 'Bật/tắt giới hạn tần suất thực thi boiling force'
+    } )
+    public enableBoilingThrottle: boolean = true;
+
+    @property( {
+        tooltip: 'Xác suất thực thi boiling force mỗi frame (0.007 = 0.7% cho chuyển động tự nhiên)',
+        range: [0, 1, 0.001]
+    } )
+    public boilingExecutionChance: number = 0.007;
+
     //#endregion
 
     //#region CC Method
@@ -88,6 +100,15 @@ export class StablePoint extends Component
     //#region ApplyBoilingForce
     public applyBoilingForce (): void
     {
+        // // Kiểm tra throttle: chỉ thực thi với xác suất boilingExecutionChance
+        // if ( this.enableBoilingThrottle )
+        // {
+        //     if ( Math.random() > this.boilingExecutionChance )
+        //     {
+        //         return; // Skip execution
+        //     }
+        // }
+
         // Tạo vector ngẫu nhiên trong hình cầu đơn vị (tương đương UnityEngine.Random.insideUnitSphere)
         const forceDir = new Vec3(
             ( Math.random() - 0.5 ) * 2,
