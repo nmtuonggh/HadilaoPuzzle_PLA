@@ -1,0 +1,17 @@
+{
+  "__type__": "fcea1YtPX5G47zMJs8Qqhru",
+  "_name": "22_CornChickenBall",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "prefab": {
+    "__uuid__": "33025f63-ac36-474e-917a-f401358a54aa",
+    "__expectedType__": "cc.Prefab"
+  },
+  "icon": {
+    "__uuid__": "dcc5b3f1-cec9-4dad-8684-7e66c6ec569c@f9941",
+    "__expectedType__": "cc.SpriteFrame"
+  },
+  "weight": 1,
+  "id": 22
+}

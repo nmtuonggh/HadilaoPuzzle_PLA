@@ -1,17 +1,17 @@
 {
   "__type__": "fcea1YtPX5G47zMJs8Qqhru",
-  "_name": "Tomato_Slice",
+  "_name": "Carrot_27",
   "_objFlags": 0,
   "__editorExtras__": {},
   "_native": "",
   "prefab": {
-    "__uuid__": "ff6650a0-dc83-45ad-a213-66f0b99bedd8",
+    "__uuid__": "845f0c6c-ea54-45a5-a555-71a9a35a1bb7",
     "__expectedType__": "cc.Prefab"
   },
   "icon": {
-    "__uuid__": "34c9704f-9218-4617-830c-44fd450c371a@f9941",
+    "__uuid__": "ac3731b1-07f8-4c07-9ef7-9059342378d5@f9941",
     "__expectedType__": "cc.SpriteFrame"
   },
   "weight": 1,
-  "id": 12
+  "id": 27
 }

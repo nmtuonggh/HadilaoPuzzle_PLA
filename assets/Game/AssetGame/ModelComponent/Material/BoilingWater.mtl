@@ -41,8 +41,8 @@
         "a": 255
       },
       "transparency": 0.8,
-      "foamWidth": 13.9,
-      "foamEdge": 10,
+      "foamWidth": 4.91,
+      "foamEdge": 20,
       "noiseTex": {
         "__uuid__": "4833a49d-3074-428b-9f86-bfd338a868d1@6c48a",
         "__expectedType__": "cc.Texture2D"

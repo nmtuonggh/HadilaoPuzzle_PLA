@@ -1,0 +1,17 @@
+{
+  "__type__": "fcea1YtPX5G47zMJs8Qqhru",
+  "_name": "Sweet_Potato_67",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "prefab": {
+    "__uuid__": "253dc857-bed2-4dd1-bf0d-4cfc75815149",
+    "__expectedType__": "cc.Prefab"
+  },
+  "icon": {
+    "__uuid__": "69b48e22-ccec-4930-8d01-ec0d3f6ffc0e@f9941",
+    "__expectedType__": "cc.SpriteFrame"
+  },
+  "weight": 1,
+  "id": 67
+}

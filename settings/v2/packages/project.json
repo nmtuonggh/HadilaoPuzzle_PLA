@@ -24,5 +24,11 @@
     },
     "fixedTimeStep": 0.016666666666666666
   },
-  "custom_joint_texture_layouts": []
+  "custom_joint_texture_layouts": [],
+  "layer": [
+    {
+      "name": "BG",
+      "value": 1
+    }
+  ]
 }

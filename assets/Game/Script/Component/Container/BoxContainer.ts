@@ -242,10 +242,44 @@ export class BoxContainer extends Component
     {
         this.setLayOutContainSlot();
         this.initContainSlot();
+
+        const limitSameIdCount = 2; // Số lượng box liên tiếp không được trùng ID
+        const recentIds: number[] = [];
+
         for ( let i = 0; i < this.containSlots.length; i++ )
         {
-            let id = this.boxSpawnManager.randomBox();
+            let id = -1;
+            let retryCount = 0;
+            const maxRetries = 20;
+
+            do
+            {
+                id = this.boxSpawnManager.randomBox();
+                // Kiểm tra xem id có nằm trong danh sách recentIds không
+                for ( let j = 0; j < recentIds.length; j++ )
+                {
+                    if ( recentIds[ j ] === id )
+                    {
+                        id = -1;
+                        break;
+                    }
+                }
+            } while ( id === -1 && retryCount++ < maxRetries );
+
+            // Nếu vượt quá số lần thử mà vẫn trùng (trường hợp hiếm hoặc chỉ có 1 loại box), chấp nhận lấy random
+            if ( id === -1 )
+            {
+                id = this.boxSpawnManager.randomBox();
+            }
+
             this.createBox( id );
+
+            // Cập nhật danh sách recentIds
+            recentIds.push( id );
+            if ( recentIds.length >= limitSameIdCount )
+            {
+                recentIds.shift();
+            }
         }
     }
     //#endregion

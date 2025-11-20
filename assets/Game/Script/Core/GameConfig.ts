@@ -20,7 +20,7 @@ export class GameConfig
 
     //#region Physics
     public static ARCHIMEDES_FORCE_MULTIPLIER = 50;
-    public static WATER_LEVEL = -1.8;
+    public static WATER_LEVEL = -3.3;
     public static GRAVITY_MULTIPLIER = 10;
     // Tăng max velocity để cho phép chuyển động mượt mà hơn
     public static MAX_VELOCITY = 15;

@@ -85,6 +85,10 @@ Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại 
   - Console.log để debug và tracking start/end positions
 
 ### Changed
+- Cập nhật logic sắp xếp contain slot trong `BoxContainer.ts`:
+  - Thêm phương án tính toán vị trí động cho các `ContainSlot` đang active dựa trên khoảng [-2.3, 2.3]
+  - Đảm bảo phân bố đều với khoảng cách rộng hơn khi có ít node để phù hợp bố cục hộp
+  - Điều chỉnh riêng trường hợp 2 slot active để tái sử dụng khoảng cách tương tự bố cục 3 slot, giữ sự cân đối
 - **Optimize** Physics parameters trong `GameConfig.ts` để tạo chuyển động lềnh bệnh tự nhiên như topping trong nồi lẩu:
   - Giảm `BOILING_FORCE_MULTIPLIER` từ 30 → 8 để tạo lực nhẹ nhàng, tránh giật cục
   - Tăng `MAX_VELOCITY` từ 1 → 3 để cho phép smooth acceleration/deceleration

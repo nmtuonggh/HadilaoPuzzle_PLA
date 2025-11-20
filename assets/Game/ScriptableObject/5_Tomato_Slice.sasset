@@ -1,0 +1,17 @@
+{
+  "__type__": "fcea1YtPX5G47zMJs8Qqhru",
+  "_name": "Tomato_Slice",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "prefab": {
+    "__uuid__": "ff6650a0-dc83-45ad-a213-66f0b99bedd8",
+    "__expectedType__": "cc.Prefab"
+  },
+  "icon": {
+    "__uuid__": "34c9704f-9218-4617-830c-44fd450c371a@f9941",
+    "__expectedType__": "cc.SpriteFrame"
+  },
+  "weight": 1,
+  "id": 5
+}
