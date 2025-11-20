@@ -34,7 +34,7 @@ export class GameConfig
     public static MASS = 50;
     // Tăng damping để smooth motion, giảm dao động
     public static LINEAR_DAMPING = 0.7;
-    public static ANGULAR_DAMPING = 0.99;
+    public static ANGULAR_DAMPING = 0.999;
     public static ANGULAR_DAMPING_SINKING = 1;
 
     public static LINEAR_FACTOR = new Vec3( 1, 1, 1 );

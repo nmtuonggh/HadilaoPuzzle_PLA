@@ -23,6 +23,8 @@ export class Box extends Component
     labelNode: Label | null = null;
     @property( Node )
     oderNode: Node | null = null;
+    @property(Node)
+    doneNode: Node | null = null;
     currenItem: number = 0;
 
     //#endregion
@@ -66,6 +68,9 @@ export class Box extends Component
     }
     public animComplete (): void
     {
+        tweenUtils( this.doneNode )
+            .to( 0.1, { scale: new Vec3( 1, 1, 1 ) }, { easing: 'backIn' } )
+            .start();
         log( "animComplete" );
         AudioManager.instance.playOderComplete();
 

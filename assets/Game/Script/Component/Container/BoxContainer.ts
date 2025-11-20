@@ -183,9 +183,64 @@ export class BoxContainer extends Component
 
     //#endregion
 
+    //#region SetLayOutContainSlot
+    setLayOutContainSlot (): void
+    {
+        let activeContainSlots: ContainSlot[] = [];
+        const containSlots = this.node.getComponentsInChildren( ContainSlot );
+        containSlots.forEach( ( containSlot ) =>
+        {
+            if ( containSlot.node.active )
+            {
+                activeContainSlots.push( containSlot );
+            }
+        } );
+        if ( activeContainSlots.length === 0 )
+        {
+            return;
+        }
+
+        const startX = -2.3;
+        const endX = 2.3;
+
+        if ( activeContainSlots.length === 1 )
+        {
+            const singleSlotNode = activeContainSlots[ 0 ].node;
+            const singleSlotPosition = singleSlotNode.position.clone();
+            singleSlotPosition.x = ( startX + endX ) * 0.5;
+            singleSlotNode.setPosition( singleSlotPosition );
+            return;
+        }
+
+        if ( activeContainSlots.length === 2 )
+        {
+            const centerX = ( startX + endX ) * 0.5;
+            const halfDistance = ( endX - startX ) * 0.25;
+            activeContainSlots.forEach( ( containSlot, index ) =>
+            {
+                const direction = index === 0 ? -1 : 1;
+                const slotNode = containSlot.node;
+                const targetPosition = slotNode.position.clone();
+                targetPosition.x = centerX + direction * halfDistance;
+                slotNode.setPosition( targetPosition );
+            } );
+            return;
+        }
+
+        const spacing = ( endX - startX ) / ( activeContainSlots.length - 1 );
+        activeContainSlots.forEach( ( containSlot, index ) =>
+        {
+            const slotNode = containSlot.node;
+            const targetPosition = slotNode.position.clone();
+            targetPosition.x = startX + spacing * index;
+            slotNode.setPosition( targetPosition );
+        } );
+    }
+    //#endregion
     //#region InitBox
     initBox (): void
     {
+        this.setLayOutContainSlot();
         this.initContainSlot();
         for ( let i = 0; i < this.containSlots.length; i++ )
         {
