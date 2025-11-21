@@ -6,22 +6,21 @@ const { ccclass, property } = _decorator;
 export class PLAConfig extends Component
 {
     public static Instance: PLAConfig = null!;
-    @property()
-    lastItemToStore: boolean = false;
-    @property( Node )
-    forceStoreNode: Node = null!;
 
-    protected onLoad (): void
+    onLoad ()
     {
         PLAConfig.Instance = this;
     }
 
-    public ActiveForceStoreNode (): void
-    {
-        this.forceStoreNode.active = true;
-    }
+    @property()
+    timeToStore: boolean = false;
+    @property( { visible: function () { return this.timeToStore } } )
+    timeToStoreDuration: number = 0;
 
-    
+    @property()
+    touchToStore: boolean = false;
+    @property( { visible: function () { return this.touchToStore } } )
+    touchToStoreDuration: number = 0;
 }
 
 

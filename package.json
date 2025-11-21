@@ -4,5 +4,11 @@
   "creator": {
     "version": "3.8.7"
   },
-  "description": ""
+  "description": "",
+  "dependencies": {
+    "crypto-js": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/crypto-js": "^4.2.2"
+  }
 }
