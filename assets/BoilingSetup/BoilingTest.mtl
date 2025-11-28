@@ -1,0 +1,67 @@
+{
+  "__type__": "cc.Material",
+  "_name": "",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "f577d5a9-4fa8-477b-b0e8-1bf25f8d10ed",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {}
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "opaqueTexture": {
+        "__uuid__": "25feee7e-399d-4914-a385-2fc00a62a074",
+        "__expectedType__": "cc.RenderTexture"
+      },
+      "colorWater": {
+        "__type__": "cc.Color",
+        "r": 255,
+        "g": 206,
+        "b": 203,
+        "a": 255
+      },
+      "depth": 0.5,
+      "depthFactor": 0.6,
+      "colorDepth": {
+        "__type__": "cc.Color",
+        "r": 171,
+        "g": 26,
+        "b": 0,
+        "a": 255
+      },
+      "foamWidth": 14.41,
+      "foamEdge": 6.2,
+      "noiseTex": {
+        "__uuid__": "4833a49d-3074-428b-9f86-bfd338a868d1@6c48a",
+        "__expectedType__": "cc.Texture2D"
+      },
+      "noiseBump": {
+        "__uuid__": "d1e14dd2-cf3e-4dae-b474-103069372236@3c318",
+        "__expectedType__": "cc.Texture2D"
+      },
+      "noiseControl": {
+        "__type__": "cc.Vec4",
+        "x": -0.2,
+        "y": 0.1,
+        "z": 0.8,
+        "w": 4
+      }
+    }
+  ]
+}

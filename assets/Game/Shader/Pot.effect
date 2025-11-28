@@ -58,7 +58,7 @@ CCProgram pot-vs %{
   in vec2 a_texCoord;
   in vec3 a_normal;
 
-  out vec2 v_uv;
+  out vec3 v_uv;
   out vec3 v_worldNormal;
   out vec3 v_viewSpaceNormal;
 
@@ -69,7 +69,8 @@ CCProgram pot-vs %{
     gl_Position = cc_matViewProj * cc_matWorld * pos;
     
     // UV coordinates
-    v_uv = a_texCoord;
+    v_uv.xy = a_texCoord;
+	v_uv.z = (cc_matWorld*pos).y;
     
     // World normal
     v_worldNormal = normalize((cc_matWorldIT * vec4(a_normal, 0.0)).xyz);
@@ -88,7 +89,7 @@ CCProgram pot-fs %{
   #include <macro-remapping>
   #include <shared-ubos>
 
-  in vec2 v_uv;
+  in vec3 v_uv;
   in vec3 v_worldNormal;
   in vec3 v_viewSpaceNormal;
 
@@ -108,7 +109,7 @@ CCProgram pot-fs %{
     
     #if USE_MAIN_TEXTURE
       // Sample main texture
-      mainTexColor = texture(mainTex, v_uv);
+      mainTexColor = texture(mainTex, v_uv.xy);
     #endif
     
     #if USE_MATCAP
@@ -125,6 +126,7 @@ CCProgram pot-fs %{
     
     // Apply main color tint
     final *= mainColor;
+	final.a = (v_uv.z + 5.0)*0.25;
     
     fragColor = final;
   }
