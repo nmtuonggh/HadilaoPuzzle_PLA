@@ -1,4 +1,4 @@
-import { _decorator, Component, RenderTexture, Camera, Material, view, CCInteger, Layers, Node, renderer } from 'cc';
+import { _decorator, Component, RenderTexture, Camera, Material, view, CCInteger, Layers, Node, renderer, screen, Size } from 'cc';
 
 const { ccclass, property, executeInEditMode } = _decorator;
 
@@ -66,12 +66,16 @@ export class SceneTextureCapturer extends Component {
 
     @property({ tooltip: 'Sync transform với main camera mỗi frame' })
     syncTransform: boolean = true;
+
+    @property({ tooltip: 'Tự động resize texture khi screen size thay đổi (orientation, window resize)' })
+    autoResizeTexture: boolean = true;
     //#endregion
 
     //#region Private Variables
     private _frameCount: number = 0;
     private _captureCamera: Camera | null = null;
     private _isInitialized: boolean = false;
+    private _lastScreenSize: Size = new Size(0, 0);
     //#endregion
 
     //#region Lifecycle
@@ -85,6 +89,11 @@ export class SceneTextureCapturer extends Component {
         // Sync transform với main camera
         if (this.syncTransform && this._captureCamera && this.mainCamera) {
             this.syncCameraTransform();
+        }
+
+        // Check screen size change và auto resize texture
+        if (this.autoResizeTexture) {
+            this.checkScreenSizeChange();
         }
 
         this._frameCount++;
@@ -111,7 +120,12 @@ export class SceneTextureCapturer extends Component {
         // Tạo capture camera
         this.createCaptureCamera();
 
-        // Cập nhật resolution
+        // Lưu screen size hiện tại
+        const visibleSize = view.getVisibleSize();
+        this._lastScreenSize.width = visibleSize.width;
+        this._lastScreenSize.height = visibleSize.height;
+
+        // Cập nhật resolution texture theo screen size
         this.updateTextureResolution();
 
         // Auto assign texture cho water material
@@ -210,9 +224,34 @@ export class SceneTextureCapturer extends Component {
     }
     //#endregion
 
+    //#region checkScreenSizeChange
+    /**
+     * Kiểm tra screen size có thay đổi không (orientation change, window resize)
+     * Nếu có thì auto resize texture
+     */
+    private checkScreenSizeChange(): void {
+        const currentSize = view.getVisibleSize();
+        
+        // So sánh với last known size
+        if (currentSize.width !== this._lastScreenSize.width || 
+            currentSize.height !== this._lastScreenSize.height) {
+            
+            console.log(`[SceneTextureCapturer] Screen size changed: ${this._lastScreenSize.width}x${this._lastScreenSize.height} → ${currentSize.width}x${currentSize.height}`);
+            
+            // Update last size
+            this._lastScreenSize.width = currentSize.width;
+            this._lastScreenSize.height = currentSize.height;
+            
+            // Resize texture
+            this.updateTextureResolution();
+        }
+    }
+    //#endregion
+
     //#region updateTextureResolution
     /**
-     * Cập nhật resolution của target texture
+     * Cập nhật resolution của target texture theo screen size hiện tại
+     * Đảm bảo aspect ratio luôn khớp với screen
      */
     private updateTextureResolution(): void {
         if (!this.targetTexture) return;
@@ -224,6 +263,7 @@ export class SceneTextureCapturer extends Component {
         // Chỉ update nếu size thay đổi
         if (this.targetTexture.width !== width || this.targetTexture.height !== height) {
             this.targetTexture.resize(width, height);
+            console.log(`[SceneTextureCapturer] Texture resized: ${width}x${height} (aspect: ${(width/height).toFixed(3)})`);
         }
     }
     //#endregion
@@ -337,6 +377,40 @@ export class SceneTextureCapturer extends Component {
      */
     public getCaptureCamera(): Camera | null {
         return this._captureCamera;
+    }
+    //#endregion
+
+    //#region forceResizeTexture
+    /**
+     * Force resize texture ngay lập tức (gọi khi cần manual trigger)
+     */
+    public forceResizeTexture(): void {
+        const visibleSize = view.getVisibleSize();
+        this._lastScreenSize.width = visibleSize.width;
+        this._lastScreenSize.height = visibleSize.height;
+        this.updateTextureResolution();
+        console.log(`[SceneTextureCapturer] Force resized to match screen: ${visibleSize.width}x${visibleSize.height}`);
+    }
+    //#endregion
+
+    //#region getTextureInfo
+    /**
+     * Lấy thông tin texture hiện tại
+     */
+    public getTextureInfo(): { width: number; height: number; aspectRatio: number; screenAspect: number; isMatching: boolean } {
+        const visibleSize = view.getVisibleSize();
+        const texWidth = this.targetTexture?.width || 0;
+        const texHeight = this.targetTexture?.height || 0;
+        const textureAspect = texHeight > 0 ? texWidth / texHeight : 0;
+        const screenAspect = visibleSize.height > 0 ? visibleSize.width / visibleSize.height : 0;
+        const isMatching = Math.abs(textureAspect - screenAspect) < 0.01;
+
+        console.log(`[SceneTextureCapturer] Texture Info:`);
+        console.log(`  - Texture: ${texWidth}x${texHeight} (aspect: ${textureAspect.toFixed(3)})`);
+        console.log(`  - Screen: ${visibleSize.width}x${visibleSize.height} (aspect: ${screenAspect.toFixed(3)})`);
+        console.log(`  - Aspect ratio match: ${isMatching ? '✓' : '✗'}`);
+
+        return { width: texWidth, height: texHeight, aspectRatio: textureAspect, screenAspect, isMatching };
     }
     //#endregion
 }
