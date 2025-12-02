@@ -1,46 +1,32 @@
-import { _decorator, Component, RenderTexture, Camera, Material, view, CCInteger, Layers, Node, renderer, screen, Size } from 'cc';
+import { _decorator, Component, RenderTexture, Camera, Material, view, CCInteger, Layers, Size } from 'cc';
 
 const { ccclass, property, executeInEditMode } = _decorator;
 
 /**
- * SceneTextureCapturer - Capture scene vào RenderTexture với các tối ưu hóa
+ * SceneTextureCapturer - Quản lý capture camera có sẵn và RenderTexture
  * 
- * ## Giải thích: Custom Render Flow/Stage vs Camera riêng
- * 
- * ### Cách lý tưởng: True Blit/Copy Framebuffer
- * - Copy framebuffer sau khi render → chỉ 1 blit operation
- * - Cocos Creator 3.8 **KHÔNG** cung cấp API public cho việc này
- * - Custom Render Pipeline (experimental) có thể làm được nhưng:
- *   + API không ổn định, có thể break giữa các version
- *   + Documentation chưa đầy đủ
- *   + Phức tạp để implement và maintain
- * 
- * ### Cách thực tế: Camera riêng TỐI ƯU HÓA (script này)
- * Vẫn dùng camera riêng nhưng với nhiều tối ưu:
- * 1. **Giảm resolution** (0.5x = 75% pixel savings)
- * 2. **Skip frames** (capture mỗi 2-3 frame)
- * 3. **Giảm visibility** (không render UI, water, effects không cần)
- * 4. **Priority thấp hơn** (render trước main camera)
- * 
- * ### So sánh Performance
- * | Approach | Draw Calls | Pixels | Stable |
- * |----------|-----------|--------|--------|
- * | Camera full | 2x | 100% | ✓ |
- * | Camera optimized | 2x | 25-50% | ✓ |
- * | True Blit | 1x | ~0% | ✗ |
+ * Script này KHÔNG tạo camera mới, mà sử dụng camera có sẵn trong scene.
+ * Chức năng chính:
+ * 1. Auto resize texture theo screen size (đảm bảo aspect ratio đúng)
+ * 2. Auto assign texture vào water material
+ * 3. Tùy chọn sync transform với main camera
+ * 4. Tùy chọn skip frames để tăng performance
  * 
  * @usage
- * 1. Attach script này vào node riêng trong scene
- * 2. Assign mainCamera (camera chính để clone settings)
- * 3. Assign targetTexture (SceneTexture.rt)
- * 4. Assign waterMaterial (để auto-assign opaqueTexture)
- * 5. Tùy chỉnh captureInterval và resolutionScale
+ * 1. Tạo camera riêng trong scene (capture camera)
+ * 2. Set targetTexture của camera đó = SceneTexture.rt
+ * 3. Attach script này vào node bất kỳ
+ * 4. Assign captureCamera, targetTexture, waterMaterial
+ * 5. (Optional) Assign mainCamera nếu muốn sync transform
  */
 @ccclass('SceneTextureCapturer')
 @executeInEditMode
 export class SceneTextureCapturer extends Component {
     //#region Properties
-    @property({ type: Camera, tooltip: 'Camera chính của game - sẽ clone settings từ camera này' })
+    @property({ type: Camera, tooltip: 'Camera dùng để capture scene (camera có sẵn trong scene)' })
+    captureCamera: Camera | null = null;
+
+    @property({ type: Camera, tooltip: '(Optional) Main camera - dùng để sync transform nếu cần' })
     mainCamera: Camera | null = null;
 
     @property({ type: RenderTexture, tooltip: 'RenderTexture để capture scene (SceneTexture.rt)' })
@@ -58,22 +44,18 @@ export class SceneTextureCapturer extends Component {
     @property({ tooltip: 'Scale resolution xuống (0.5 = half = 75% pixel savings)', min: 0.25, max: 1.0, step: 0.05 })
     resolutionScale: number = 0.5;
 
-    @property({ tooltip: 'Visibility layers cho capture camera. Bỏ UI, Water layers' })
-    captureVisibility: number = Layers.Enum.DEFAULT;
+    @property({ tooltip: 'Sync transform với main camera mỗi frame (cần assign mainCamera)' })
+    syncTransform: boolean = false;
 
-    @property({ tooltip: 'Priority của capture camera (thấp hơn main camera)' })
-    capturePriority: number = -10;
-
-    @property({ tooltip: 'Sync transform với main camera mỗi frame' })
-    syncTransform: boolean = true;
-
-    @property({ tooltip: 'Tự động resize texture khi screen size thay đổi (orientation, window resize)' })
+    @property({ tooltip: 'Tự động resize texture khi screen size thay đổi' })
     autoResizeTexture: boolean = true;
+
+    @property({ tooltip: 'Tự động gán targetTexture vào captureCamera khi start' })
+    autoAssignTextureToCamera: boolean = true;
     //#endregion
 
     //#region Private Variables
     private _frameCount: number = 0;
-    private _captureCamera: Camera | null = null;
     private _isInitialized: boolean = false;
     private _lastScreenSize: Size = new Size(0, 0);
     //#endregion
@@ -86,8 +68,8 @@ export class SceneTextureCapturer extends Component {
     lateUpdate() {
         if (!this._isInitialized || !this.enableCapture) return;
         
-        // Sync transform với main camera
-        if (this.syncTransform && this._captureCamera && this.mainCamera) {
+        // Sync transform với main camera (nếu bật)
+        if (this.syncTransform && this.captureCamera && this.mainCamera) {
             this.syncCameraTransform();
         }
 
@@ -99,14 +81,14 @@ export class SceneTextureCapturer extends Component {
         this._frameCount++;
         
         // Kiểm tra interval - bật/tắt capture camera
-        if (this._captureCamera) {
+        if (this.captureCamera) {
             const shouldCapture = this._frameCount % this.captureInterval === 0;
-            this._captureCamera.enabled = shouldCapture;
+            this.captureCamera.enabled = shouldCapture;
         }
     }
 
     onDestroy() {
-        this.cleanup();
+        this._isInitialized = false;
     }
     //#endregion
 
@@ -117,8 +99,11 @@ export class SceneTextureCapturer extends Component {
     private initializeCapture(): void {
         if (!this.validateSetup()) return;
 
-        // Tạo capture camera
-        this.createCaptureCamera();
+        // Gán targetTexture vào capture camera (nếu bật)
+        if (this.autoAssignTextureToCamera && this.captureCamera && this.targetTexture) {
+            this.captureCamera.targetTexture = this.targetTexture;
+            console.log('[SceneTextureCapturer] ✓ Assigned targetTexture to captureCamera');
+        }
 
         // Lưu screen size hiện tại
         const visibleSize = view.getVisibleSize();
@@ -141,8 +126,8 @@ export class SceneTextureCapturer extends Component {
      * Validate các property cần thiết
      */
     private validateSetup(): boolean {
-        if (!this.mainCamera) {
-            console.warn('[SceneTextureCapturer] ✗ mainCamera chưa được assign!');
+        if (!this.captureCamera) {
+            console.warn('[SceneTextureCapturer] ✗ captureCamera chưa được assign!');
             return false;
         }
 
@@ -151,60 +136,11 @@ export class SceneTextureCapturer extends Component {
             return false;
         }
 
+        if (this.syncTransform && !this.mainCamera) {
+            console.warn('[SceneTextureCapturer] ⚠ syncTransform = true nhưng mainCamera chưa được assign!');
+        }
+
         return true;
-    }
-    //#endregion
-
-    //#region createCaptureCamera
-    /**
-     * Tạo camera riêng để capture với các settings tối ưu
-     */
-    private createCaptureCamera(): void {
-        if (!this.mainCamera) return;
-
-        // Tạo node cho capture camera
-        const cameraNode = new Node('_CaptureCamera');
-        cameraNode.parent = this.node;
-
-        // Thêm Camera component
-        this._captureCamera = cameraNode.addComponent(Camera);
-
-        // Clone settings từ main camera
-        this.cloneCameraSettings(this.mainCamera, this._captureCamera);
-
-        // Override các settings cho capture
-        this._captureCamera.priority = this.capturePriority; // Render trước main
-        this._captureCamera.visibility = this.captureVisibility; // Giảm visibility
-        this._captureCamera.targetTexture = this.targetTexture; // Render vào texture
-
-        // Sync initial transform
-        this.syncCameraTransform();
-
-        console.log('[SceneTextureCapturer] ✓ Created capture camera');
-    }
-    //#endregion
-
-    //#region cloneCameraSettings
-    /**
-     * Clone camera settings từ source sang target
-     */
-    private cloneCameraSettings(source: Camera, target: Camera): void {
-        // Projection settings
-        target.projection = source.projection;
-        target.fov = source.fov;
-        target.fovAxis = source.fovAxis;
-        target.orthoHeight = source.orthoHeight;
-        target.near = source.near;
-        target.far = source.far;
-
-        // Clear settings
-        target.clearFlags = source.clearFlags;
-        target.clearColor = source.clearColor;
-        target.clearDepth = source.clearDepth;
-        target.clearStencil = source.clearStencil;
-
-        // Render settings
-        target.rect = source.rect;
     }
     //#endregion
 
@@ -213,10 +149,10 @@ export class SceneTextureCapturer extends Component {
      * Sync transform từ main camera sang capture camera
      */
     private syncCameraTransform(): void {
-        if (!this._captureCamera || !this.mainCamera) return;
+        if (!this.captureCamera || !this.mainCamera) return;
 
         const sourceNode = this.mainCamera.node;
-        const targetNode = this._captureCamera.node;
+        const targetNode = this.captureCamera.node;
 
         // Sync world position và rotation
         targetNode.setWorldPosition(sourceNode.worldPosition);
@@ -290,24 +226,12 @@ export class SceneTextureCapturer extends Component {
         const capturePixels = this.targetTexture!.width * this.targetTexture!.height;
         const pixelSavings = Math.round((1 - capturePixels / fullPixels) * 100);
 
-        console.log('[SceneTextureCapturer] ✓ Initialized');
-        console.log(`  - Resolution: ${this.targetTexture!.width}x${this.targetTexture!.height} (${Math.round(this.resolutionScale * 100)}% of screen)`);
+        console.log('[SceneTextureCapturer] ✓ Initialized (using existing camera)');
+        console.log(`  - Capture Camera: ${this.captureCamera?.node.name}`);
+        console.log(`  - Texture: ${this.targetTexture!.width}x${this.targetTexture!.height} (${Math.round(this.resolutionScale * 100)}% of screen)`);
         console.log(`  - Pixel savings: ${pixelSavings}%`);
         console.log(`  - Capture interval: every ${this.captureInterval} frame(s)`);
-        console.log(`  - Priority: ${this.capturePriority} (renders before main camera)`);
-    }
-    //#endregion
-
-    //#region cleanup
-    /**
-     * Cleanup resources
-     */
-    private cleanup(): void {
-        if (this._captureCamera) {
-            this._captureCamera.node.destroy();
-            this._captureCamera = null;
-        }
-        this._isInitialized = false;
+        console.log(`  - Sync transform: ${this.syncTransform ? 'enabled' : 'disabled'}`);
     }
     //#endregion
 
@@ -317,8 +241,8 @@ export class SceneTextureCapturer extends Component {
      */
     public setEnableCapture(enabled: boolean): void {
         this.enableCapture = enabled;
-        if (this._captureCamera) {
-            this._captureCamera.enabled = enabled;
+        if (this.captureCamera) {
+            this.captureCamera.enabled = enabled;
         }
         console.log(`[SceneTextureCapturer] Capture ${enabled ? 'enabled' : 'disabled'}`);
     }
@@ -373,10 +297,10 @@ export class SceneTextureCapturer extends Component {
 
     //#region getCaptureCamera
     /**
-     * Lấy reference đến capture camera để customize thêm
+     * Lấy reference đến capture camera
      */
     public getCaptureCamera(): Camera | null {
-        return this._captureCamera;
+        return this.captureCamera;
     }
     //#endregion
 

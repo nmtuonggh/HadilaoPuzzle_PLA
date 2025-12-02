@@ -378,7 +378,7 @@
       "__id__": 6
     },
     "_children": [],
-    "_active": false,
+    "_active": true,
     "_components": [
       {
         "__id__": 10
@@ -453,10 +453,7 @@
     "_iso": 0,
     "_screenScale": 1,
     "_visibility": 1073741824,
-    "_targetTexture": {
-      "__uuid__": "25feee7e-399d-4914-a385-2fc00a62a074",
-      "__expectedType__": "cc.RenderTexture"
-    },
+    "_targetTexture": null,
     "_postProcess": null,
     "_usePostProcess": true,
     "_cameraType": -1,
@@ -6119,6 +6116,9 @@
     },
     "_enabled": true,
     "__prefab": null,
+    "captureCamera": {
+      "__id__": 10
+    },
     "mainCamera": {
       "__id__": 8
     },
@@ -6133,10 +6133,9 @@
     "enableCapture": true,
     "captureInterval": 1,
     "resolutionScale": 0.5,
-    "captureVisibility": 1073741824,
-    "capturePriority": -10,
     "syncTransform": true,
     "autoResizeTexture": true,
+    "autoAssignTextureToCamera": true,
     "_id": "488KVsmcpFnpmHvXuizTKv"
   },
   {
