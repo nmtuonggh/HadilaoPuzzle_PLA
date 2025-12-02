@@ -7,10 +7,10 @@ CCEffect %{
       properties: &props
         opaqueTexture:    { value: white }
         # Visual Settings
-        colorWater:    { value: [0.5, 0.5, 0.5], target: _colorWater.xyz, editor: { type: color } }
-        depth:    { value: 1.0, target: _colorWater.w, editor: { displayName: "Depth Water" } }
-        depthFactor:    { value: 1.0, target: _colorDepth.w, editor: { slide: true, range: [0, 1.0], step: 0.001 } }
-        colorDepth:    { value: [0.0, 0.0, 0.0], target: _colorDepth.xyz, editor: { displayName: "Color Depth Water", type: color } }
+        colorWater:    { value: [0.5, 0.5, 0.5, 1.0], target: _colorWater, editor: { type: color } }
+        depth:    { value: 1.0, target: _depthSettings.x, editor: { displayName: "Depth Water" } }
+        depthFactor:    { value: 1.0, target: _depthSettings.y, editor: { slide: true, range: [0, 1.0], step: 0.001 } }
+        colorDepth:    { value: [0.0, 0.0, 0.0, 1.0], target: _colorDepth, editor: { displayName: "Color Depth Water", type: color } }
         # Foam Settings
         foamWidth:    { value: 1.0, target: _foam.x }
         foamEdge:    { value: 1.0, target: _foam.y }
@@ -26,6 +26,7 @@ CCProgram shared-ubos %{
     mediump vec4 _colorDepth;
     mediump vec4 noiseControl;
     mediump vec2 _foam;
+    mediump vec2 _depthSettings;
   };
   uniform sampler2D noiseTex;
 }%
@@ -107,9 +108,9 @@ CCProgram unlit-fs %{
 	offset = (offset+offset2)/2.0;
 	mediump vec4 final = texture(opaqueTexture, v_screenPos.xy+offset*0.015);
 	final.rgb = SRGBToLinear(final.rgb);
-	mediump float mask = smoothstep(_colorWater.w + v_screenPos.z*0.25,_colorWater.w+0.5 + v_screenPos.z*0.25, final.a);
+	mediump float mask = smoothstep(_depthSettings.x + v_screenPos.z*0.25,_depthSettings.x+0.5 + v_screenPos.z*0.25, final.a);
 	final.rgb *= pow(_colorWater.rgb,vec3(2.25));
-	final.rgb = mix(pow(_colorDepth.rgb,vec3(2.25)) * clamp(final.rgb+_colorDepth.w,0.0,1.0), final.rgb, mask);
+	final.rgb = mix(pow(_colorDepth.rgb,vec3(2.25)) * clamp(final.rgb+_depthSettings.y,0.0,1.0), final.rgb, mask);
 	//
 	mediump vec3 normals = texture(noiseBump, v_uv*noiseControl.w + fract(noiseControl.xy*cc_time.x)).xyz - vec3(0.5);
 	mediump vec3 normals2 = texture(noiseBump, v_uv*noiseControl.w - fract(noiseControl.xy*cc_time.x*0.5)).xyz - vec3(0.5);
