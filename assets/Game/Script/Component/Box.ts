@@ -4,6 +4,8 @@ import { BoxSlot } from './Container/BoxSlot';
 import { ContainSlot } from './Container/ContainSlot';
 import { BoxContainer } from './Container/BoxContainer';
 import { AudioManager } from '../Audio/AudioManager';
+import { EventDispatcher } from 'db://assets/_iKame/scripts/designPatterns/observer/EventDispatcher';
+import { EventName } from 'db://assets/_iKame/scripts/designPatterns/observer/EventName';
 
 const { ccclass, property } = _decorator;
 
@@ -23,7 +25,7 @@ export class Box extends Component
     labelNode: Label | null = null;
     @property( Node )
     oderNode: Node | null = null;
-    @property(Node)
+    @property( Node )
     doneNode: Node | null = null;
     currenItem: number = 0;
 
@@ -68,6 +70,9 @@ export class Box extends Component
     }
     public animComplete (): void
     {
+
+        //textAnimation
+        EventDispatcher.dispatch( EventName.PlayRandomTextAnimation );
         tweenUtils( this.doneNode )
             .to( 0.1, { scale: new Vec3( 1, 1, 1 ) }, { easing: 'backIn' } )
             .start();
@@ -80,12 +85,12 @@ export class Box extends Component
             .to( 0.8, { position: this.node.getPosition().add3f( 0, 1, -0.5 ) }, { easing: 'backOut' } );
         let tween3 = tweenUtils( this.node )
             .to( 0.5, { position: this.node.getPosition().add3f( 10, 1, 0 ), height: 2 }, { easing: 'cubicIn' } );
-        
+
         // Chạy 3 tweens theo thứ tự: tween1 -> tween2 -> tween3
         sequential( [ tween1, tween2, tween3 ] )
             .call( () =>
             {
-                BoxContainer.Instance.onBoxComplete( this.containSlot );
+                BoxContainer.Instance.onBoxCompleted( this.containSlot );
                 this.node.destroy();
             } )
             .start();

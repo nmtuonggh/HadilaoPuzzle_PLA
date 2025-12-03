@@ -1,0 +1,17 @@
+{
+  "__type__": "fcea1YtPX5G47zMJs8Qqhru",
+  "_name": "9_Japan_Fish_Cake",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "prefab": {
+    "__uuid__": "b4839f8d-93f2-49b3-a370-7ac97828e80b",
+    "__expectedType__": "cc.Prefab"
+  },
+  "icon": {
+    "__uuid__": "bbae2efb-862f-41d9-b0be-988f92092f65@f9941",
+    "__expectedType__": "cc.SpriteFrame"
+  },
+  "weight": 1,
+  "id": 9
+}

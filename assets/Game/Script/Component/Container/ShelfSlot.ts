@@ -44,7 +44,7 @@ export class ShelfSlot extends Component implements ISlot
         // Tween 2: Scale với cubicOut easing
         let tweenScale = tweenUtils( item.node ).to( duration, { scale: new Vec3( scaleMulti * startScale.x, scaleMulti * startScale.y, scaleMulti * startScale.z ) }, { easing: easing.cubicOut } );
         // Tween 3: Rotate với cubicOut easing
-        let tweenRotate = tweenUtils( item.node ).to( duration, { eulerAngles: new Vec3( 0, 0, 0 ) }, { easing: easing.cubicOut } );
+        let tweenRotate = tweenUtils( item.node ).to( duration, { eulerAngles: angle }, { easing: easing.cubicOut } );
         this.scheduleOnce( () =>
         {
             tweenScale.start();

@@ -113,7 +113,7 @@ export class BoxContainer extends Component
 
     //#region Private Method
 
-    public onBoxComplete ( containSlot: ContainSlot ): void
+    public onBoxCompleted ( containSlot: ContainSlot ): void
     {
         containSlot.Box = null;
         let id = this.boxSpawnManager.randomBox();
