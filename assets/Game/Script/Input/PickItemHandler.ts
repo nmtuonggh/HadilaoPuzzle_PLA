@@ -22,7 +22,7 @@ export class PickItemHandler extends Component
 
     //#region Property
     //#endregion
-    
+
     //#region Method
     protected onLoad (): void
     {

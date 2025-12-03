@@ -100,10 +100,10 @@
       "enable": false
     },
     "meshCompress": {
-      "enable": true,
-      "encode": true,
-      "compress": true,
-      "quantize": true
+      "enable": false,
+      "encode": false,
+      "compress": false,
+      "quantize": false
     },
     "normals": 2,
     "tangents": 1

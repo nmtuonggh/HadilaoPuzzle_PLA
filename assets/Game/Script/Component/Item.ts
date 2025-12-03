@@ -26,7 +26,7 @@ export class Item extends Component
     private id: number = 0;
     @property( { type: Enum( ItemState ) } )
     private state: ItemState = ItemState.Sinking;
-    @property(SpriteFrame)
+    @property( SpriteFrame )
     private sprite: SpriteFrame | null = null;
 
     public linePost: LinePoint | null = null;
@@ -62,6 +62,7 @@ export class Item extends Component
     //#region OnPick
     public async onPick (): Promise<void>
     {
+        if ( this.state !== ItemState.Floating ) return;
         // Thử tìm BoxSlot phù hợp trong BoxContainer
         const boxContainer = BoxContainer.Instance;
         const availableBoxSlot = boxContainer.findSlotForItem( this.id );
@@ -82,7 +83,7 @@ export class Item extends Component
 
     private handleItemMove ( slot: any ): void
     {
-        if(GameManager.Instance.checkLastItemToStore()) return;
+        if ( GameManager.Instance.checkLastItemToStore() ) return;
         AudioManager.instance.playPickItem();
 
         this.switchState( ItemState.Moveving );
@@ -122,13 +123,13 @@ export class Item extends Component
                 this.floatingItem.RigidBody.angularFactor = GameConfig.ANGULAR_FACTOR;
                 this.setColliderState( true );
                 this.floatingItem.enabled = true;
-                console.log( this.node.name + "Switch to Floating" );
+                //console.log( this.node.name + "Switch to Floating" );
                 break;
             case ItemState.Moveving:
                 if ( this.floatingItem.RigidBody ) this.floatingItem.RigidBody.destroy();
                 if ( this.floatingItem ) this.floatingItem.destroy();
                 this.setColliderState( false );
-                console.log( this.node.name + "Switch to Moveving" );
+                //console.log( this.node.name + "Switch to Moveving" );
                 break;
             default:
                 throw new Error( 'Invalid ItemState value' );
