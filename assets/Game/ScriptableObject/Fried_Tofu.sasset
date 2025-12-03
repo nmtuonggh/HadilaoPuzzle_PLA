@@ -1,11 +1,17 @@
 {
   "__type__": "fcea1YtPX5G47zMJs8Qqhru",
-  "_name": "",
+  "_name": "Fried_Tofu",
   "_objFlags": 0,
   "__editorExtras__": {},
   "_native": "",
-  "prefab": null,
-  "icon": null,
+  "prefab": {
+    "__uuid__": "9e9d4a59-6928-4d93-89c1-ed4e31d7ffe2",
+    "__expectedType__": "cc.Prefab"
+  },
+  "icon": {
+    "__uuid__": "b98680a8-dcbf-48c1-a388-a311f28c462b@f9941",
+    "__expectedType__": "cc.SpriteFrame"
+  },
   "weight": 1,
   "id": 7
 }

@@ -2,6 +2,16 @@
 
 Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại trong file này.
 
+## [Unreleased] - 2025-12-02
+
+### Fixed
+- Sửa lỗi type mismatch trong `Boiling.effect` - "expected type is FLOAT3":
+  - **Root cause**: `colorWater` và `colorDepth` sử dụng `type: color` (editor tạo RGBA picker) nhưng target chỉ là `.xyz` (FLOAT3)
+  - **Solution**: Tách `depth` và `depthFactor` ra uniform `_depthSettings` riêng (vec2)
+  - Đổi `colorWater` và `colorDepth` target thành full vec4 để nhận đầy đủ RGBA từ color picker
+  - Cập nhật fragment shader sử dụng `_depthSettings.x` và `_depthSettings.y` thay vì `_colorWater.w` và `_colorDepth.w`
+  - Color alpha từ color picker giờ có thể sử dụng cho mục đích khác nếu cần
+
 ## [Unreleased] - 2025-11-08
 
 ### Added

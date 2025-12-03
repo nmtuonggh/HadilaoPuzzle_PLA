@@ -1,11 +1,17 @@
 {
   "__type__": "fcea1YtPX5G47zMJs8Qqhru",
-  "_name": "",
+  "_name": "HotDog",
   "_objFlags": 0,
   "__editorExtras__": {},
   "_native": "",
-  "prefab": null,
-  "icon": null,
+  "prefab": {
+    "__uuid__": "5ba8cd6e-1a22-4bca-861d-6a1ccdd3bf48",
+    "__expectedType__": "cc.Prefab"
+  },
+  "icon": {
+    "__uuid__": "3ab964a9-a951-4ef0-99f7-c1f2eb680d7c@f9941",
+    "__expectedType__": "cc.SpriteFrame"
+  },
   "weight": 1,
   "id": 8
 }
