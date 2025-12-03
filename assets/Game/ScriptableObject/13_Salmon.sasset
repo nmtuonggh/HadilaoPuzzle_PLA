@@ -1,0 +1,17 @@
+{
+  "__type__": "fcea1YtPX5G47zMJs8Qqhru",
+  "_name": "13_Salmon",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "prefab": {
+    "__uuid__": "8034b9a5-447e-4182-b95d-2fc35a4bcf97",
+    "__expectedType__": "cc.Prefab"
+  },
+  "icon": {
+    "__uuid__": "75dd6ae8-c487-47e7-8601-a9a4639f01ed@f9941",
+    "__expectedType__": "cc.SpriteFrame"
+  },
+  "weight": 1,
+  "id": 13
+}

@@ -32,17 +32,16 @@
       "colorWater": {
         "__type__": "cc.Color",
         "r": 255,
-        "g": 152,
-        "b": 146,
+        "g": 197,
+        "b": 194,
         "a": 208
       },
-      "depth": 0.5,
-      "depthFactor": 0.185,
+      "depthFactor": 0.567,
       "colorDepth": {
         "__type__": "cc.Color",
-        "r": 171,
-        "g": 26,
-        "b": 0,
+        "r": 128,
+        "g": 21,
+        "b": 2,
         "a": 244
       },
       "foamWidth": 14.41,

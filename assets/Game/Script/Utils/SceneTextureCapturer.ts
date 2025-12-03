@@ -1,4 +1,4 @@
-import { _decorator, Component, RenderTexture, Camera, Material, view, CCInteger, Layers, Size } from 'cc';
+import { _decorator, Component, RenderTexture, Camera, Material, view, CCInteger, Layers, Size, Vec3 } from 'cc';
 
 const { ccclass, property, executeInEditMode } = _decorator;
 
@@ -46,6 +46,12 @@ export class SceneTextureCapturer extends Component {
 
     @property({ tooltip: 'Sync transform với main camera mỗi frame (cần assign mainCamera)' })
     syncTransform: boolean = false;
+
+    @property({ tooltip: 'Độ lệch vị trí giữa capture camera và main camera (local offset)' })
+    positionOffset: Vec3 = new Vec3(0, 0, 0);
+
+    @property({ tooltip: 'Sync cả rotation hay chỉ position' })
+    syncRotation: boolean = true;
 
     @property({ tooltip: 'Tự động resize texture khi screen size thay đổi' })
     autoResizeTexture: boolean = true;
@@ -146,7 +152,7 @@ export class SceneTextureCapturer extends Component {
 
     //#region syncCameraTransform
     /**
-     * Sync transform từ main camera sang capture camera
+     * Sync transform từ main camera sang capture camera (với offset)
      */
     private syncCameraTransform(): void {
         if (!this.captureCamera || !this.mainCamera) return;
@@ -154,9 +160,23 @@ export class SceneTextureCapturer extends Component {
         const sourceNode = this.mainCamera.node;
         const targetNode = this.captureCamera.node;
 
-        // Sync world position và rotation
-        targetNode.setWorldPosition(sourceNode.worldPosition);
-        targetNode.setWorldRotation(sourceNode.worldRotation);
+        // Tính position với offset (offset theo local space của main camera)
+        const worldPos = sourceNode.worldPosition.clone();
+        
+        // Apply offset theo hướng của main camera (local to world)
+        if (this.positionOffset.x !== 0 || this.positionOffset.y !== 0 || this.positionOffset.z !== 0) {
+            const offsetWorld = new Vec3();
+            offsetWorld.add3f(this.positionOffset.x, this.positionOffset.y, this.positionOffset.z);
+           // Vec3.transformQuat(offsetWorld, this.positionOffset, sourceNode.worldRotation);
+            worldPos.add(offsetWorld);
+        }
+        
+        targetNode.setWorldPosition(worldPos);
+        
+        // Sync rotation (nếu bật)
+        if (this.syncRotation) {
+            targetNode.setWorldRotation(sourceNode.worldRotation);
+        }
     }
     //#endregion
 

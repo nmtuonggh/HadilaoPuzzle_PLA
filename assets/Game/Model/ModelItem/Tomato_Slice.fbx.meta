@@ -5,12 +5,12 @@
   "uuid": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c",
   "files": [],
   "subMetas": {
-    "a62fe": {
+    "40b15": {
       "importer": "gltf-mesh",
-      "uuid": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@a62fe",
+      "uuid": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@40b15",
       "displayName": "",
-      "id": "a62fe",
-      "name": "Scene.mesh",
+      "id": "40b15",
+      "name": "Scene.001.mesh",
       "userData": {
         "gltfIndex": 0,
         "triangleCount": 188
@@ -19,22 +19,6 @@
       "imported": true,
       "files": [
         ".bin",
-        ".json"
-      ],
-      "subMetas": {}
-    },
-    "2d165": {
-      "importer": "gltf-material",
-      "uuid": "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@2d165",
-      "displayName": "",
-      "id": "2d165",
-      "name": "Tomato_Slice.material",
-      "userData": {
-        "gltfIndex": 0
-      },
-      "ver": "1.0.14",
-      "imported": true,
-      "files": [
         ".json"
       ],
       "subMetas": {}
@@ -81,13 +65,11 @@
     },
     "assetFinder": {
       "meshes": [
-        "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@a62fe"
+        "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@40b15"
       ],
       "skeletons": [],
       "textures": [],
-      "materials": [
-        "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@2d165"
-      ],
+      "materials": [],
       "scenes": [
         "8f8048c9-b4e5-4b64-9ac6-1697329a8b7c@7abe3"
       ]

@@ -2,7 +2,37 @@
 
 Tất cả các thay đổi quan trọng của dự án sẽ được ghi lại trong file này.
 
+## [Unreleased] - 2025-12-03
+
+### Added
+- Tạo **Steam/Smoke Shader** trong `SteamSmoke.effect` cho hiệu ứng khói nồi lẩu:
+  - Hiệu ứng khói nhẹ nhàng bốc lên sử dụng procedural noise (FBM)
+  - **Movement Settings**: `riseSpeed`, `swayAmount`, `swaySpeed` để điều chỉnh chuyển động khói
+  - **Noise Settings**: `noiseScale`, `noiseIntensity` để điều chỉnh hình dạng khói
+  - **Fade Settings**: `fadeBottom`, `fadeTop`, `edgeSoftness` để fade nhẹ nhàng
+  - **Wisp Settings**: `wispCount`, `wispSpread` để tạo nhiều lớp khói mỏng
+  - Sử dụng Fractal Brownian Motion (FBM) để tạo noise tự nhiên
+  - Alpha blending với `globalAlpha` để điều chỉnh độ trong suốt
+  - Wispy tendrils effect để tạo các sợi khói mỏng bay lên
+  - Tương thích với plane vuông, cull mode: none để hiển thị 2 mặt
+
 ## [Unreleased] - 2025-12-02
+
+### Added
+- Thêm GPU Instancing support vào `UnlitAsset.effect`:
+  - Checkbox **USE INSTANCING** trong Material Inspector
+  - Khai báo instanced attributes: `a_matWorld0`, `a_matWorld1`, `a_matWorld2`
+  - Conditional code: dùng instanced matrix khi bật, fallback về `cc_matWorld` khi tắt
+
+- Implement SceneTextureCapturer trong `SceneTextureCapturer.ts`:
+  - Quản lý capture camera **có sẵn** (không tạo camera mới)
+  - **Auto resize texture**: Tự động resize theo screen size, đảm bảo aspect ratio đúng trên mọi thiết bị
+  - **Auto assign**: Tự động gán texture vào water material (opaqueTexture) và capture camera
+  - **Frame skip**: Capture mỗi N frame (captureInterval) để tăng performance
+  - **Sync transform**: Tùy chọn sync transform với main camera
+  - Runtime methods: `setEnableCapture()`, `setCaptureInterval()`, `setResolutionScale()`, `forceResizeTexture()`
+  - Debug methods: `getPerformanceInfo()`, `getTextureInfo()` để kiểm tra aspect ratio matching
+  - Usage: Tạo camera riêng trong scene → assign vào script → script handle resize + assign
 
 ### Fixed
 - Sửa lỗi type mismatch trong `Boiling.effect` - "expected type is FLOAT3":

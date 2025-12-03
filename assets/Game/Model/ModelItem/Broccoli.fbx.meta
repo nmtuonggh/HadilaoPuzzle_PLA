@@ -5,12 +5,12 @@
   "uuid": "b7405401-488e-4815-83b6-07abfe2e9568",
   "files": [],
   "subMetas": {
-    "a62fe": {
+    "9ff0c": {
       "importer": "gltf-mesh",
-      "uuid": "b7405401-488e-4815-83b6-07abfe2e9568@a62fe",
+      "uuid": "b7405401-488e-4815-83b6-07abfe2e9568@9ff0c",
       "displayName": "",
-      "id": "a62fe",
-      "name": "Scene.mesh",
+      "id": "9ff0c",
+      "name": "Scene.007.mesh",
       "userData": {
         "gltfIndex": 0,
         "triangleCount": 548
@@ -19,65 +19,6 @@
       "imported": true,
       "files": [
         ".bin",
-        ".json"
-      ],
-      "subMetas": {}
-    },
-    "fd73d": {
-      "importer": "gltf-embeded-image",
-      "uuid": "b7405401-488e-4815-83b6-07abfe2e9568@fd73d",
-      "displayName": "",
-      "id": "fd73d",
-      "name": "DiffuseColor_Texture.image",
-      "userData": {
-        "gltfIndex": 0,
-        "fixAlphaTransparencyArtifacts": true,
-        "hasAlpha": true,
-        "type": "texture"
-      },
-      "ver": "1.0.3",
-      "imported": true,
-      "files": [
-        ".json",
-        ".png"
-      ],
-      "subMetas": {}
-    },
-    "4f17a": {
-      "importer": "texture",
-      "uuid": "b7405401-488e-4815-83b6-07abfe2e9568@4f17a",
-      "displayName": "",
-      "id": "4f17a",
-      "name": "DiffuseColor_Texture.texture",
-      "userData": {
-        "wrapModeS": "repeat",
-        "wrapModeT": "repeat",
-        "minfilter": "linear",
-        "magfilter": "linear",
-        "mipfilter": "none",
-        "anisotropy": 0,
-        "isUuid": true,
-        "imageUuidOrDatabaseUri": "b7405401-488e-4815-83b6-07abfe2e9568@fd73d"
-      },
-      "ver": "1.0.22",
-      "imported": true,
-      "files": [
-        ".json"
-      ],
-      "subMetas": {}
-    },
-    "a0fca": {
-      "importer": "gltf-material",
-      "uuid": "b7405401-488e-4815-83b6-07abfe2e9568@a0fca",
-      "displayName": "",
-      "id": "a0fca",
-      "name": "Brocoli.material",
-      "userData": {
-        "gltfIndex": 0
-      },
-      "ver": "1.0.14",
-      "imported": true,
-      "files": [
         ".json"
       ],
       "subMetas": {}
@@ -100,12 +41,7 @@
     }
   },
   "userData": {
-    "imageMetas": [
-      {
-        "name": "DiffuseColor_Texture",
-        "uri": "b7405401-488e-4815-83b6-07abfe2e9568@fd73d"
-      }
-    ],
+    "imageMetas": [],
     "fbx": {
       "smartMaterialEnabled": true
     },
@@ -129,15 +65,11 @@
     },
     "assetFinder": {
       "meshes": [
-        "b7405401-488e-4815-83b6-07abfe2e9568@a62fe"
+        "b7405401-488e-4815-83b6-07abfe2e9568@9ff0c"
       ],
       "skeletons": [],
-      "textures": [
-        "b7405401-488e-4815-83b6-07abfe2e9568@4f17a"
-      ],
-      "materials": [
-        "b7405401-488e-4815-83b6-07abfe2e9568@a0fca"
-      ],
+      "textures": [],
+      "materials": [],
       "scenes": [
         "b7405401-488e-4815-83b6-07abfe2e9568@ed949"
       ]
