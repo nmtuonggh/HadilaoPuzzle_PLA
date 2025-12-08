@@ -1,4 +1,6 @@
 import { _decorator, Component, EventTouch, Input, input, Label, Node } from 'cc';
+import { EventListener } from './EventListener';
+import { GameEvent } from './GameEvent';
 const { ccclass, property } = _decorator;
 
 @ccclass( 'TimeConcept' )
@@ -187,6 +189,7 @@ export class TimeConcept extends Component
         // - Hiện popup thua
         // - Gọi event
         // - Chuyển scene
+        EventListener.emit( GameEvent.ON_GAME_LOSE );
     }
     //#endregion
 }
