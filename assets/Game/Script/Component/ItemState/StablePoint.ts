@@ -49,7 +49,7 @@ export class StablePoint extends Component
 
     //#region Method
     //#region HandlePhysics
-    public handlePhysics (): void
+    public handlePhysics ( delta: number ): void
     {
         this.checkWaterStatus();
 
@@ -120,7 +120,7 @@ export class StablePoint extends Component
         // Áp dụng lực với độ lớn 6 (tương đương forceDir * 6)
         const force = forceDir.multiplyScalar( GameConfig.BOILING_FORCE_MULTIPLIER );
         // Áp dụng lực tại vị trí position
-        this.floatingItem.addForce( this.node.getWorldPosition(), force );
+        this.floatingItem.addForce( this.node.position, force );
         //log("Boiling");
     }
 
@@ -159,7 +159,7 @@ export class StablePoint extends Component
 
         // Áp dụng lực Archimedes với tỷ lệ ngập nước
         const buoyantForce = new Vec3( 0, GameConfig.ARCHIMEDES_FORCE_MULTIPLIER * submersionRatio, 0 );
-        this.floatingItem.addForce( this.node.getWorldPosition(), buoyantForce );
+        this.floatingItem.addForce( this.node.position, buoyantForce );
     }
 
     //#endregion
@@ -167,8 +167,14 @@ export class StablePoint extends Component
     //#region ApplyGravity
     private applyGravity (): void
     {
+        const rb = this.floatingItem?.RigidBody;
+        if ( rb && rb.useGravity )
+        {
+            return; // Đã dùng gravity thật của rigidbody
+        }
+
         const gravityForce = new Vec3( 0, - GameConfig.GRAVITY_MULTIPLIER, 0 );
-        this.floatingItem.addForce( this.node.getWorldPosition(), gravityForce );
+        this.floatingItem.addForce( this.node.position, gravityForce );
     }
     //#endregion
 

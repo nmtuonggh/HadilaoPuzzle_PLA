@@ -1,4 +1,4 @@
-import { _decorator, Component, MeshRenderer, Node, Material, Enum, Collider, ERigidBodyType, BoxCollider, SphereCollider, CylinderCollider, log, Sprite, SpriteFrame } from 'cc';
+import { _decorator, Component, MeshRenderer, Node, Material, Enum, Collider, ERigidBodyType, BoxCollider, SphereCollider, CylinderCollider, log, Sprite, SpriteFrame, Vec3 } from 'cc';
 import { BoxContainer } from './Container/BoxContainer';
 import { ShelfContainer } from './Container/ShelfContainer';
 import { GameConfig } from '../Core/GameConfig';
@@ -31,7 +31,7 @@ export class Item extends Component
 
     public linePost: LinePoint | null = null;
 
-    private floatingItem: FloatingItem;
+    private floatingItem: FloatingItem | null = null;
     //#endregion
 
     //#region Property
@@ -83,12 +83,17 @@ export class Item extends Component
 
     private handleItemMove ( slot: any ): void
     {
+        if ( !this.floatingItem || !this.floatingItem.isValid )
+        {
+            return;
+        }
+
         if ( GameManager.Instance.checkLastItemToStore() ) return;
         AudioManager.instance.playPickItem();
 
         this.switchState( ItemState.Moveving );
         slot.addItem( this, GameConfig.ITEM_MOVE_HEIGHT, GameConfig.ItemMovingScaleMulti );
-        this.linePost.onPickItem( this.node );
+        this.linePost?.onPickItem( this.node );
         LevelController.Instance.spawnNewItem();
         GameManager.Instance.pickedItem++;
 
@@ -98,36 +103,58 @@ export class Item extends Component
     //#region SwitchState
     public switchState ( state: ItemState ): void
     {
+        if ( !this.floatingItem || !this.floatingItem.isValid )
+        {
+            return;
+        }
+
         this.state = state;
+
+        const rigidBody = this.floatingItem.RigidBody;
+        if ( !rigidBody || !rigidBody.isValid )
+        {
+            return;
+        }
 
         switch ( this.state )
         {
             case ItemState.None:
-                this.floatingItem.RigidBody.type = ERigidBodyType.KINEMATIC;
+                rigidBody.setLinearVelocity( new Vec3() );
+                rigidBody.setAngularVelocity( new Vec3() );
+                rigidBody.type = ERigidBodyType.KINEMATIC;
+                rigidBody.useGravity = false;
+                rigidBody.allowSleep = true;
                 this.setColliderState( false );
                 this.floatingItem.enabled = false;
                 break;
             case ItemState.Sinking:
-                this.floatingItem.RigidBody.type = ERigidBodyType.KINEMATIC;
+                rigidBody.setLinearVelocity( new Vec3() );
+                rigidBody.setAngularVelocity( new Vec3() );
+                rigidBody.type = ERigidBodyType.KINEMATIC;
+                rigidBody.useGravity = false;
+                rigidBody.allowSleep = true;
                 this.setColliderState( false );
                 this.floatingItem.enabled = false;
-                this.floatingItem.RigidBody.angularDamping = GameConfig.ANGULAR_DAMPING_SINKING;
+                rigidBody.angularDamping = GameConfig.ANGULAR_DAMPING_SINKING;
                 break;
             case ItemState.Floating:
-                this.floatingItem.RigidBody.type = ERigidBodyType.DYNAMIC;
-                this.floatingItem.RigidBody.mass = GameConfig.MASS;
-                this.floatingItem.RigidBody.linearDamping = GameConfig.LINEAR_DAMPING;
-                this.floatingItem.RigidBody.angularDamping = GameConfig.ANGULAR_DAMPING;
-                this.floatingItem.RigidBody.useGravity = false;
-                this.floatingItem.RigidBody.linearFactor = GameConfig.LINEAR_FACTOR;
-                this.floatingItem.RigidBody.angularFactor = GameConfig.ANGULAR_FACTOR;
+                rigidBody.type = ERigidBodyType.DYNAMIC;
+                rigidBody.mass = GameConfig.MASS;
+                rigidBody.linearDamping = GameConfig.LINEAR_DAMPING;
+                rigidBody.angularDamping = GameConfig.ANGULAR_DAMPING;
+                rigidBody.useGravity = false;
+                rigidBody.linearFactor = GameConfig.LINEAR_FACTOR;
+                rigidBody.angularFactor = GameConfig.ANGULAR_FACTOR;
+                rigidBody.allowSleep = false;
                 this.setColliderState( true );
                 this.floatingItem.enabled = true;
                 //console.log( this.node.name + "Switch to Floating" );
                 break;
             case ItemState.Moveving:
-                if ( this.floatingItem.RigidBody ) this.floatingItem.RigidBody.destroy();
-                if ( this.floatingItem ) this.floatingItem.destroy();
+                if ( rigidBody && rigidBody.isValid ) rigidBody.destroy();
+                this.floatingItem.enabled = false;
+                this.floatingItem.destroy();
+                this.floatingItem = null;
                 this.setColliderState( false );
                 //console.log( this.node.name + "Switch to Moveving" );
                 break;

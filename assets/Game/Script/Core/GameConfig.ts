@@ -19,21 +19,21 @@ export class GameConfig
     //#endregion
 
     //#region Physics
-    public static ARCHIMEDES_FORCE_MULTIPLIER = 50;
+    public static ARCHIMEDES_FORCE_MULTIPLIER = 90;
     public static WATER_LEVEL = -3.3;
-    public static GRAVITY_MULTIPLIER = 10;
+    public static GRAVITY_MULTIPLIER = 12;
     // Tăng max velocity để cho phép chuyển động mượt mà hơn
     public static MAX_VELOCITY = 15;
-    public static MAX_ANGULAR_VELOCITY = 10;
+    public static MAX_ANGULAR_VELOCITY = 5;
     // Giảm boiling force để tạo chuyển động nhẹ nhàng thay vì giật cục
-    public static BOILING_FORCE_MULTIPLIER = 15;
+    public static BOILING_FORCE_MULTIPLIER = 20;
     //#endregion
 
     //#region RigidBodyDynamic
     // Tăng mass để vật ổn định hơn, không bị văng bởi force nhỏ
-    public static MASS = 50;
+    public static MASS = 20;
     // Tăng damping để smooth motion, giảm dao động
-    public static LINEAR_DAMPING = 0.7;
+    public static LINEAR_DAMPING = 0.5;
     public static ANGULAR_DAMPING = 0.999;
     public static ANGULAR_DAMPING_SINKING = 1;
 

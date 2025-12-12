@@ -1,4 +1,4 @@
-import { _decorator, Component, EventTouch, Input, input, Label, Node } from 'cc';
+import { _decorator, AudioClip, AudioSource, Color, Component, EventTouch, Input, input, Label, Node, Tween, Vec3, tween } from 'cc';
 import { EventListener } from './EventListener';
 import { GameEvent } from './GameEvent';
 const { ccclass, property } = _decorator;
@@ -9,6 +9,15 @@ export class TimeConcept extends Component
     //#region Properties
     @property( { type: Label, tooltip: 'Label hiển thị thời gian' } )
     timeLabel: Label = null;
+
+    @property( { type: Node, tooltip: 'Icon đếm thời gian' } )
+    icon: Node = null;
+
+    @property( { type: AudioSource, tooltip: 'AudioSource phát tick' } )
+    audioSource: AudioSource = null;
+
+    @property( { type: AudioClip, tooltip: 'Âm tick mỗi nhịp' } )
+    tickClip: AudioClip = null;
 
     @property( { tooltip: 'Tổng thời gian (giây)' } )
     totalTime: number = 60;
@@ -29,6 +38,27 @@ export class TimeConcept extends Component
 
     /** Đã bắt đầu lần đầu chưa */
     private _isStarted: boolean = false;
+
+    /** Ngưỡng kích hoạt hiệu ứng căng thẳng */
+    private _lowTimeThreshold: number = 30;
+
+    /** Đã kích hoạt hiệu ứng căng thẳng chưa */
+    private _lowTimeTriggered: boolean = false;
+
+    /** Giây nguyên gần nhất để biết khi nào nhịp đếm thay đổi */
+    private _lastSecond: number = 0;
+
+    /** Màu gốc của label thời gian */
+    private _initialLabelColor: Color = Color.WHITE.clone();
+
+    /** Góc quay gốc của icon */
+    private _iconBaseEuler: Vec3 = new Vec3( 0, 0, 0 );
+
+    /** Tween lắc icon */
+    private _iconShakeTween: Tween<{ z: number }> = null;
+
+    /** Tween nhịp đập label */
+    private _pulseTween: Tween<Node> = null;
     //#endregion
 
     //#region Getters
@@ -41,6 +71,16 @@ export class TimeConcept extends Component
 
     onLoad ()
     {
+        if ( this.timeLabel )
+        {
+            this._initialLabelColor = this.timeLabel.color.clone();
+        }
+
+        if ( this.icon )
+        {
+            this._iconBaseEuler = this.icon.eulerAngles.clone();
+        }
+
         // Đăng ký sự kiện touch toàn màn hình
         input.on( Input.EventType.TOUCH_START, this.onTouchStart, this );
     }
@@ -54,6 +94,7 @@ export class TimeConcept extends Component
     start ()
     {
         this._currentTime = this.totalTime;
+        this._lastSecond = Math.ceil( this._currentTime );
         this.updateLabel();
     }
 
@@ -63,6 +104,11 @@ export class TimeConcept extends Component
 
         this._currentTime -= deltaTime;
 
+        if ( !this._lowTimeTriggered && this._currentTime <= this._lowTimeThreshold )
+        {
+            this.startLowTimeEffects();
+        }
+
         if ( this._currentTime <= 0 )
         {
             this._currentTime = 0;
@@ -70,6 +116,13 @@ export class TimeConcept extends Component
             this.updateLabel();
             this.onLose();
             return;
+        }
+
+        const currentSecond = Math.ceil( this._currentTime );
+        if ( currentSecond !== this._lastSecond )
+        {
+            this._lastSecond = currentSecond;
+            this.playPulse();
         }
 
         this.updateLabel();
@@ -96,6 +149,9 @@ export class TimeConcept extends Component
         this._isRunning = true;
         this._isPaused = false;
         this._isStarted = true;
+        this._lowTimeTriggered = false;
+        this._lastSecond = Math.ceil( this._currentTime );
+        this.resetVisuals();
         this.updateLabel();
     }
 
@@ -133,6 +189,9 @@ export class TimeConcept extends Component
         this._isRunning = false;
         this._isPaused = false;
         this._isStarted = false;
+        this._lowTimeTriggered = false;
+        this._lastSecond = Math.ceil( this._currentTime );
+        this.resetVisuals();
         this.updateLabel();
     }
 
@@ -190,6 +249,115 @@ export class TimeConcept extends Component
         // - Gọi event
         // - Chuyển scene
         EventListener.emit( GameEvent.ON_GAME_LOSE );
+    }
+
+    /**
+     * Bắt đầu hiệu ứng khi gần hết thời gian
+     */
+    private startLowTimeEffects ()
+    {
+        this._lowTimeTriggered = true;
+
+        if ( this.timeLabel )
+        {
+            this.timeLabel.color = Color.RED;
+        }
+
+        this.startIconShake();
+    }
+
+    /**
+     * Lắc icon trên trục Z
+     */
+    private startIconShake ()
+    {
+        if ( !this.icon ) return;
+
+        this.stopIconShake();
+
+        const centerZ = this._iconBaseEuler.z;
+        const leftZ = centerZ - 10;
+        const rightZ = centerZ + 10;
+        const base = this._iconBaseEuler.clone();
+
+        // Tween trên giá trị z và áp vào icon, tránh lỗi không tween được eulerAngles trực tiếp
+        const zHolder = { z: centerZ };
+        this._iconShakeTween = tween( zHolder )
+            .to( 0.08, { z: rightZ }, {
+                onUpdate: () => this.icon.setRotationFromEuler( base.x, base.y, zHolder.z ),
+            } )
+            .to( 0.08, { z: leftZ }, {
+                onUpdate: () => this.icon.setRotationFromEuler( base.x, base.y, zHolder.z ),
+            } )
+            .to( 0.08, { z: centerZ }, {
+                onUpdate: () => this.icon.setRotationFromEuler( base.x, base.y, zHolder.z ),
+            } )
+            .repeatForever()
+            .start();
+    }
+
+    /**
+     * Dừng lắc và trả icon về trạng thái ban đầu
+     */
+    private stopIconShake ()
+    {
+        if ( this._iconShakeTween )
+        {
+            this._iconShakeTween.stop();
+            this._iconShakeTween = null;
+        }
+
+        if ( this.icon )
+        {
+            this.icon.eulerAngles = this._iconBaseEuler.clone();
+        }
+    }
+
+    /**
+     * Nhịp đập label mỗi giây
+     */
+    private playPulse ()
+    {
+        if ( !this.timeLabel ) return;
+
+        if ( this._pulseTween )
+        {
+            this._pulseTween.stop();
+        }
+
+        const target = this.timeLabel.node;
+        target.setScale( Vec3.ONE );
+
+        this._pulseTween = tween( target )
+            .to( 0.08, { scale: new Vec3( 1.12, 1.12, 1 ) } )
+            .to( 0.08, { scale: Vec3.ONE } )
+            .start();
+
+        this.playTickSound();
+    }
+
+    /**
+     * Phát âm tick nếu đủ điều kiện
+     */
+    private playTickSound ()
+    {
+        if ( !this.audioSource || !this.tickClip ) return;
+
+        this.audioSource.playOneShot( this.tickClip );
+    }
+
+    /**
+     * Trả về trạng thái hiển thị an toàn
+     */
+    private resetVisuals ()
+    {
+        if ( this.timeLabel )
+        {
+            this.timeLabel.color = this._initialLabelColor.clone();
+            this.timeLabel.node.setScale( Vec3.ONE );
+        }
+
+        this.stopIconShake();
     }
     //#endregion
 }

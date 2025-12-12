@@ -10,7 +10,13 @@ export class FloatingItem extends Component
     @property( [ StablePoint ] )
     public stablePoints: StablePoint[] = [];
 
-    private rigidbody: RigidBody;
+    @property( { tooltip: 'Giới hạn chiều cao tối đa (tùy chọn)' } )
+    public enableHeightLimit: boolean = false;
+
+    @property( { tooltip: 'Chiều cao tối đa cho item khi giới hạn bật' } )
+    public maxHeight: number = 0.6;
+
+    private rigidbody: RigidBody | null = null;
     //#endregion
   
     //#region Property
@@ -35,24 +41,33 @@ export class FloatingItem extends Component
 
     update ( delta: number ): void
     {
-        this.handlePhysics();
+        if ( !this.rigidbody || !this.rigidbody.isValid )
+        {
+            this.enabled = false;
+            return;
+        }
+
+        this.handlePhysics( delta );
         this.limitVelocity();
         this.limitAngularVelocity();
+        this.limitHeight();
     }
 
-    public addForce ( position: Vec3, force: Vec3 ): void
+    public addForce ( localPosition: Vec3, force: Vec3 ): void
     {
-        // Chuyển đổi position từ local space sang world space
-        const worldPosition = this.node.getWorldPosition().add( position );
+        if ( !this.rigidbody || !this.rigidbody.isValid ) return;
+        // Chuyển đổi position từ local space sang world space như Unity TransformPoint
+        const worldPosition = new Vec3();
+        Vec3.transformMat4( worldPosition, localPosition, this.node.getWorldMatrix() );
         // Áp dụng lực tại vị trí cụ thể
         this.rigidbody.applyForce( force, worldPosition );
     }
 
-    handlePhysics (): void
+    handlePhysics ( delta: number ): void
     {
         this.stablePoints.forEach( ( stablePoint ) =>
         {
-            stablePoint.handlePhysics();
+            stablePoint.handlePhysics( delta );
         } );
     }
 
@@ -88,6 +103,25 @@ export class FloatingItem extends Component
             const limitedAngularVelocity = normalizedAngularVelocity.multiplyScalar( GameConfig.MAX_ANGULAR_VELOCITY );
             this.rigidbody.setAngularVelocity( limitedAngularVelocity );
         }
+    }
+
+    limitHeight (): void
+    {
+        if ( !this.enableHeightLimit || !this.rigidbody || !this.rigidbody.isValid )
+        {
+            return;
+        }
+
+        const pos = this.node.getWorldPosition();
+        if ( pos.y <= this.maxHeight )
+        {
+            return;
+        }
+
+        const velocity = new Vec3();
+        this.rigidbody.getLinearVelocity( velocity );
+        velocity.y = Math.min( velocity.y, 0 );
+        this.rigidbody.setLinearVelocity( velocity );
     }
 }
 
