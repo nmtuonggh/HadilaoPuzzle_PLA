@@ -341,6 +341,8 @@ export class TimeConcept extends Component
      */
     private playTickSound ()
     {
+        // Chỉ kêu trong 30s cuối và khi đang chạy
+        if ( !this._lowTimeTriggered || !this._isRunning || this._isPaused ) return;
         if ( !this.audioSource || !this.tickClip ) return;
 
         this.audioSource.playOneShot( this.tickClip );
