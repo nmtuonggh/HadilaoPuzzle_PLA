@@ -29,6 +29,14 @@
     {
       "name": "BG",
       "value": 1
+    },
+    {
+      "name": "Anim2D",
+      "value": 8
+    },
+    {
+      "name": "Floor",
+      "value": 2
     }
   ]
 }
