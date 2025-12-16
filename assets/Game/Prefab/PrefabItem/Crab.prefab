@@ -585,7 +585,13 @@
     "__prefab": {
       "__id__": 39
     },
-    "stablePoints": [],
+    "stablePoints": [
+      null,
+      null,
+      null
+    ],
+    "enableHeightLimit": false,
+    "maxHeight": 0.6,
     "_id": ""
   },
   {
@@ -674,7 +680,17 @@
     },
     "fileId": "8d6nkBT9FHcZJxQ4bWYGpu",
     "instance": null,
-    "targetOverrides": [],
+    "targetOverrides": [
+      {
+        "__id__": 45
+      },
+      {
+        "__id__": 47
+      },
+      {
+        "__id__": 49
+      }
+    ],
     "nestedPrefabInstanceRoots": [
       {
         "__id__": 28
@@ -688,6 +704,75 @@
       {
         "__id__": 2
       }
+    ]
+  },
+  {
+    "__type__": "cc.TargetOverrideInfo",
+    "source": {
+      "__id__": 38
+    },
+    "sourceInfo": null,
+    "propertyPath": [
+      "stablePoints",
+      "0"
+    ],
+    "target": {
+      "__id__": 12
+    },
+    "targetInfo": {
+      "__id__": 46
+    }
+  },
+  {
+    "__type__": "cc.TargetInfo",
+    "localID": [
+      "aadcogPDhLrbfcRrUSEFWR"
+    ]
+  },
+  {
+    "__type__": "cc.TargetOverrideInfo",
+    "source": {
+      "__id__": 38
+    },
+    "sourceInfo": null,
+    "propertyPath": [
+      "stablePoints",
+      "1"
+    ],
+    "target": {
+      "__id__": 20
+    },
+    "targetInfo": {
+      "__id__": 48
+    }
+  },
+  {
+    "__type__": "cc.TargetInfo",
+    "localID": [
+      "aadcogPDhLrbfcRrUSEFWR"
+    ]
+  },
+  {
+    "__type__": "cc.TargetOverrideInfo",
+    "source": {
+      "__id__": 38
+    },
+    "sourceInfo": null,
+    "propertyPath": [
+      "stablePoints",
+      "2"
+    ],
+    "target": {
+      "__id__": 28
+    },
+    "targetInfo": {
+      "__id__": 50
+    }
+  },
+  {
+    "__type__": "cc.TargetInfo",
+    "localID": [
+      "aadcogPDhLrbfcRrUSEFWR"
     ]
   }
 ]

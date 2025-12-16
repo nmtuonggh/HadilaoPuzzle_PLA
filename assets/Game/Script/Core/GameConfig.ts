@@ -33,7 +33,7 @@ export class GameConfig
     // Tăng mass để vật ổn định hơn, không bị văng bởi force nhỏ
     public static MASS = 20;
     // Tăng damping để smooth motion, giảm dao động
-    public static LINEAR_DAMPING = 0.5;
+    public static LINEAR_DAMPING = 0.7;
     public static ANGULAR_DAMPING = 0.999;
     public static ANGULAR_DAMPING_SINKING = 1;
 

@@ -97,9 +97,10 @@ CCProgram unlit-fs %{
 	mediump vec2 uvNoise = PolarCoordinates(v_uv, 2.0);
 	
 	//Foam Visual
-    //mediump float foamMask = texture(opaqueTexture, v_screenPos.xy).a;
-	//foamMask = smoothstep(10.0/_foam.x, 10.0/_foam.x + 1.0/_foam.y, foamMask - v_screenPos.z*0.25);
-	
+  mediump float foamMask = texture(opaqueTexture, v_screenPos.xy).a;
+	foamMask = smoothstep((10.0/_foam.x)*1.0, (10.0/_foam.x + 1.0/_foam.y)*1.0,foamMask - v_screenPos.z*0.25);
+  foamMask = pow(foamMask, 1.0); // hoặc 2.5, 3.0 nếu vẫn bị lan
+
 	//Visual
 	mediump vec2 uv1 = v_uv*noiseControl.z + fract(noiseControl.xy*cc_time.x);
 	mediump vec2 uv2 = v_uv*noiseControl.z - fract(noiseControl.xy*cc_time.y);
@@ -129,8 +130,9 @@ CCProgram unlit-fs %{
 	uvCap.y = 1.0-fract(uvCap.y);
 	mediump float mc = texture(noiseTex,uvCap).a;
 	final.rgb += mc*1.0*final.rgb;
-	//final.rgb += foamMask*(final.rgb*3.0 + 0.1);
+	final.rgb += foamMask*(final.rgb*0.5 + 0.05);
 	
     return CCFragOutput(final);
+    //return CCFragOutput(vec4(foamMask, foamMask, foamMask, 1.0));
   }
 }%

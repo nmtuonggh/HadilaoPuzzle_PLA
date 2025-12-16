@@ -16,6 +16,8 @@ export class GameManager extends Component
     uiManager: UIManager = null!;
     @property( LevelController )
     levelController: LevelController = null!;
+    @property(Node)
+    forceStoreNode: Node = null!;
 
 
     totalItem: number = 0;
@@ -50,7 +52,7 @@ export class GameManager extends Component
     {
         if ( this.totalItem - this.pickedItem <= 2 )
         {
-            PLAConfig.Instance.ActiveForceStoreNode();
+            this.forceStoreNode.active = true;
             return true;
         }
         return false;

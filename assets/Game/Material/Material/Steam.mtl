@@ -25,8 +25,18 @@
   ],
   "_props": [
     {
-      "wispCount": 4,
-      "globalAlpha": 0.9
+      "steamColor": {
+        "__type__": "cc.Color",
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 255
+      },
+      "noiseScale": 0.5,
+      "fadeBottom": 0.21,
+      "fadeTop": 0.54,
+      "wispSpread": 0.96,
+      "globalAlpha": 0.72
     }
   ]
 }

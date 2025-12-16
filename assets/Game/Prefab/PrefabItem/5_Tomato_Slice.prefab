@@ -888,6 +888,8 @@
       null,
       null
     ],
+    "enableHeightLimit": false,
+    "maxHeight": 0.6,
     "_id": ""
   },
   {
